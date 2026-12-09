@@ -9,7 +9,10 @@ probabilities or confidence interval coverage.
 ## Usage
 
 ``` r
-aqt_detection_dropout_scenarios(tracks, p_missing, persistence = 0.5, draws = 100L, seed = 42L)
+aqt_detection_dropout_scenarios(
+  tracks, p_missing, persistence = 0.5,
+  draws = 100L, seed = 42L
+)
 ```
 
 ## Arguments
