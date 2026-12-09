@@ -3,6 +3,9 @@
 - Removes redundant wording from DESCRIPTION and adds methodological references.
 - Documents the return class, structure and interpretation of the three CSV
   import adapters, both in roxygen source and generated Rd files.
+- Declares the existing PNG test dependency, removes non-package research
+  files from the CRAN tarball (retained in Git), and wraps a long Rd usage line.
+- Synchronizes the website's native R source copy with the package source.
 - No analytical code or public function signatures changed relative to the
   parent source. Historical releases and evidence remain immutable.
 - Adds a version-specific CRAN candidate check; the historical v0.2.1 release

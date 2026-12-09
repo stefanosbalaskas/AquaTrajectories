@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "DESCRIPTION"
+      - ".Rbuildignore"
+      - "NEWS.md"
       - "R/**"
       - "man/**"
       - "NAMESPACE"
@@ -37,6 +39,7 @@ jobs:
         with:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::roxygen2, any::rcmdcheck
@@ -53,7 +56,8 @@ jobs:
       - name: Check source archive as CRAN
         shell: bash
         run: |
-          Rscript -e 'rcmdcheck::rcmdcheck("aquaTrajectories_0.2.2.tar.gz", args=c("--as-cran","--no-manual"), error_on="warning", check_dir="cran-check")'
+          Rscript -e 'x <- rcmdcheck::rcmdcheck("aquaTrajectories_0.2.2.tar.gz", args=c("--as-cran","--no-manual"), error_on="never", check_dir="cran-check"); stopifnot(length(x$errors)==0L, length(x$warnings)==0L); if(length(x$notes) && !all(grepl("checking CRAN incoming feasibility", x$notes, fixed=TRUE) & grepl("New submission", x$notes, fixed=TRUE))) stop("Unexpected CRAN notes: ", paste(x$notes,collapse="\n"))'
+          Rscript -e 'cat(digest::digest(file="aquaTrajectories_0.2.2.tar.gz",algo="sha256"), "  aquaTrajectories_0.2.2.tar.gz\n", sep="", file="SHA256SUMS.txt")'
       - name: Audit return documentation across explicit exports
         shell: Rscript {0}
         run: |
@@ -84,3 +88,4 @@ jobs:
           path: |
             aquaTrajectories_0.2.2.tar.gz
             cran-check/
+            SHA256SUMS.txt
