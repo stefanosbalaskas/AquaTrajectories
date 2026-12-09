@@ -85,6 +85,11 @@ print.aqt_tracks <- function(x, ...) {
 #' @param path CSV file path.
 #' @param units Coordinate units.
 #' @param coordinate_system image or tank.
+#' @return An object of class aqt_tracks, a data frame of time-stamped positions
+#'   sorted by session, camera, track and time. It contains character
+#'   identifiers, numeric time_s, x, y and z columns, an observed flag,
+#'   and attributes recording coordinate units, coordinate system and
+#'   dimensionality. Track identifiers are local to each session and camera.
 #' @export
 aqt_import_csv <- function(path, units="px", coordinate_system="image") {
   d <- .aqt_read_csv_preserving_ids(path,
@@ -105,6 +110,11 @@ aqt_import_csv <- function(path, units="px", coordinate_system="image") {
 #' @param camera_id Camera identifier.
 #' @param fps FPS if time_s is absent and frame is present.
 #' @param frame_origin Index representing zero seconds.
+#' @return An object of class aqt_tracks, a data frame of image-plane positions
+#'   in pixels sorted by session, camera, track and time. The exported
+#'   tracker identifiers are retained as character values; time_s is supplied
+#'   or calculated from frame, frame_origin and fps. The returned identifiers
+#'   are tracker labels, not independently verified animal identities.
 #' @export
 aqt_import_yolo <- function(path,session_id,camera_id,fps=NULL,frame_origin=0) {
   d <- .aqt_read_csv_preserving_ids(path,c("track_id","fish_id"))
@@ -125,6 +135,11 @@ aqt_import_yolo <- function(path,session_id,camera_id,fps=NULL,frame_origin=0) {
 #' @param path CSV path containing track_id, time_s, x, y.
 #' @param session_id Session identifier.
 #' @param camera_id Camera identifier.
+#' @return An object of class aqt_tracks, a data frame of image-plane positions
+#'   in pixels sorted by session, camera, track and time, with character
+#'   identifiers and observation and coordinate metadata. It represents
+#'   the supplied long-format tracker output; it does not independently
+#'   verify the biological identities of the animals.
 #' @export
 aqt_import_idtracker <- function(path,session_id,camera_id) {
   d <- .aqt_read_csv_preserving_ids(path,"track_id")

@@ -13,6 +13,13 @@ aqt_import_csv(path, units = "px", coordinate_system = "image")
 
 \item{coordinate_system}{image or tank.}
 }
+\value{
+An object of class aqt_tracks, a data frame of time-stamped positions
+  sorted by session, camera, track and time. It contains character
+  identifiers, numeric time_s, x, y and z columns, an observed flag,
+  and attributes recording coordinate units, coordinate system and
+  dimensionality. Track identifiers are local to each session and camera.
+}
 \description{
 Import a canonical long-format CSV
 }

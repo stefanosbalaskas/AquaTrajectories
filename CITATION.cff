@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "AquaTrajectories: Aquatic Animal Movement and Multiview Trajectories"
 type: software
-version: 0.2.1
+version: 0.2.2
 message: "If you use AquaTrajectories in research or teaching, please cite the software release you used."
 authors:
   - family-names: Balaskas
@@ -20,7 +20,9 @@ abstract: >-
   coordinate units, independent-unit interpretation, spatial support,
   measurement-geometry associations and descriptive falsification checks.
   Version 0.2.1 includes 100-percent real executed-code coverage qualification
-  and expanded boundary regressions. Its synthetic numerical oracles and cross-platform qualification do not
+  and expanded boundary regressions. Version 0.2.2 addresses CRAN documentation
+  feedback without changing analytical implementations. Synthetic numerical
+  oracles and cross-platform software qualification do not
   certify biological identity, real-video tracking generalization, physical
   underwater XYZ metrology, causal feeding responses, fish welfare outcomes
   or hardware safety.

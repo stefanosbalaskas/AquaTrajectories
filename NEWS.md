@@ -1,3 +1,13 @@
+# aquaTrajectories 0.2.2 (CRAN resubmission candidate)
+
+- Removes redundant wording from DESCRIPTION and adds methodological references.
+- Documents the return class, structure and interpretation of the three CSV
+  import adapters, both in roxygen source and generated Rd files.
+- No analytical code or public function signatures changed relative to the
+  parent source. Historical releases and evidence remain immutable.
+- Adds a version-specific CRAN candidate check; the historical v0.2.1 release
+  workflow is retained for manual reproduction only.
+
 # aquaTrajectories 0.2.1 (Source-frozen engineering qualification; 2026-11-23)
 
 This is a patch release of the existing analytical API, not a claim of
