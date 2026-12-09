@@ -1,0 +1,91 @@
+name: CRAN resubmission v0.2.2
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "DESCRIPTION"
+      - ".Rbuildignore"
+      - "NEWS.md"
+      - "R/**"
+      - "man/**"
+      - "NAMESPACE"
+      - "tests/**"
+      - "inst/**"
+      - ".github/workflows/cran-resubmission-v022.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cran-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            r: devel
+          - os: windows-latest
+            r: release
+          - os: macos-latest
+            r: release
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::roxygen2, any::rcmdcheck
+      - name: Verify generated documentation
+        shell: bash
+        run: |
+          Rscript -e 'roxygen2::roxygenise()'
+          git diff --exit-code -- NAMESPACE man
+          git show HEAD:DESCRIPTION > DESCRIPTION
+          Rscript -e 'stopifnot(read.dcf("DESCRIPTION")[1,"Version"] == "0.2.2")'
+      - name: Build exact source archive
+        shell: bash
+        run: R CMD build .
+      - name: Check source archive as CRAN
+        shell: bash
+        run: |
+          Rscript -e 'x <- rcmdcheck::rcmdcheck("aquaTrajectories_0.2.2.tar.gz", args=c("--as-cran","--no-manual"), error_on="never", check_dir="cran-check"); stopifnot(length(x$errors)==0L, length(x$warnings)==0L); if(length(x$notes) && !all(grepl("checking CRAN incoming feasibility", x$notes, fixed=TRUE) & grepl("New submission", x$notes, fixed=TRUE))) stop("Unexpected CRAN notes: ", paste(x$notes,collapse="\n"))'
+          Rscript -e 'cat(digest::digest(file="aquaTrajectories_0.2.2.tar.gz",algo="sha256"), "  aquaTrajectories_0.2.2.tar.gz\n", sep="", file="SHA256SUMS.txt")'
+      - name: Audit return documentation across explicit exports
+        shell: Rscript {0}
+        run: |
+          ns <- readLines("NAMESPACE")
+          exports <- sub("^export\\((.*)\\)$", "\\1", grep("^export\\(", ns, value=TRUE))
+          exports <- gsub('^"|"$', '', exports)
+          stopifnot(length(exports) == 188L)
+          values <- character()
+          for (p in list.files("man", pattern="\\.Rd$", full.names=TRUE)) {
+            rd <- tools::parse_Rd(p)
+            tags <- vapply(rd, function(x) {
+              tag <- attr(x, "Rd_tag")
+              if (is.null(tag)) "" else tag
+            }, "")
+            if (!any(tags == "\\value")) next
+            val <- paste(unlist(rd[tags == "\\value"]), collapse="")
+            if (!nzchar(trimws(val))) next
+            aliases <- vapply(rd[tags == "\\alias"], function(x) paste(unlist(x), collapse=""), "")
+            values <- c(values, trimws(aliases))
+          }
+          missing <- setdiff(exports, values)
+          if (length(missing)) stop("Missing return documentation: ", paste(missing, collapse=", "))
+          message("Return documentation present for ", length(exports), " explicit exports")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cran-v022-${{ matrix.os }}-${{ matrix.r }}
+          path: |
+            aquaTrajectories_0.2.2.tar.gz
+            cran-check/
+            SHA256SUMS.txt
