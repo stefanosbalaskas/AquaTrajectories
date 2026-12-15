@@ -164,9 +164,13 @@ test_that("camera overlay rejects invalid depth and viewer respects gaps", {
   html<-tempfile(fileext=".html")
   h<-aqt_habitat_view_html(scene,tr,"metric",html,1.1,max_scene_points=2L)
   expect_equal(h$scene_displayed,2L);expect_equal(h$path_runs,2L)
-  payload<-sub("^.*id=\"payload\">(.*)</script>$","\\1",
-    grep('id="payload"',readLines(html),value=TRUE))
-  decoded<-jsonlite::fromJSON(rawToChar(jsonlite::base64_dec(payload)),simplifyVector=FALSE)
+  payload_line<-grep('<script type="application/octet-stream" id="payload">',
+    readLines(html),value=TRUE,fixed=TRUE)
+  expect_length(payload_line,1L)
+  payload<-sub('^<script type="application/octet-stream" id="payload">','',payload_line)
+  payload<-sub('</script>$','',payload)
+  expect_match(payload,"^[A-Za-z0-9+/]+={0,2}$")
+  decoded<-jsonlite::parse_json(rawToChar(jsonlite::base64_dec(payload)),simplifyVector=FALSE)
   expect_equal(length(decoded$paths),2L)
   expect_equal(length(decoded$paths[[1L]]),3L)
   expect_equal(length(decoded$paths[[2L]]),2L)
