@@ -164,13 +164,13 @@ test_that("camera overlay rejects invalid depth and viewer respects gaps", {
   html<-tempfile(fileext=".html")
   h<-aqt_habitat_view_html(scene,tr,"metric",html,1.1,max_scene_points=2L)
   expect_equal(h$scene_displayed,2L);expect_equal(h$path_runs,2L)
-  payload_line<-grep('<script type="application/octet-stream" id="payload">',
+  payload_line<-grep('<script type="application/json" id="payload">',
     readLines(html),value=TRUE,fixed=TRUE)
   expect_length(payload_line,1L)
-  payload<-sub('^<script type="application/octet-stream" id="payload">','',payload_line)
+  payload<-sub('^<script type="application/json" id="payload">','',payload_line)
   payload<-sub('</script>$','',payload)
-  expect_match(payload,"^[A-Za-z0-9+/]+={0,2}$")
-  decoded<-jsonlite::parse_json(rawToChar(jsonlite::base64_dec(payload)),simplifyVector=FALSE)
+  expect_true(jsonlite::validate(payload))
+  decoded<-jsonlite::parse_json(payload,simplifyVector=FALSE)
   expect_equal(length(decoded$paths),2L)
   expect_equal(length(decoded$paths[[1L]]),3L)
   expect_equal(length(decoded$paths[[2L]]),2L)
@@ -197,4 +197,23 @@ test_that("indexed exact nearest distances agree with the brute oracle", {
   expect_equal(b$positions$distance_to_sampled_point,a$positions$distance_to_sampled_point)
   expect_equal(b$summary,a$summary)
   expect_equal(b$approximation_epsilon,0)
+})
+
+test_that("viewer payload contains complete XYZ arrays including singletons", {
+  tr<-hb_tracks()
+  tr$observed[]<-FALSE
+  tr$observed[2L]<-TRUE
+  scene<-aqt_habitat_scene(matrix(c(1,2,3),1L,3L),"metric","m","surface_sample")
+  h<-tempfile(fileext=".html")
+  aqt_habitat_view_html(scene,tr,"metric",h,1.1)
+  line<-grep('<script type="application/json" id="payload">',readLines(h),
+    value=TRUE,fixed=TRUE)
+  p<-sub('</script>$','',sub('^<script type="application/json" id="payload">','',line))
+  x<-jsonlite::parse_json(p,simplifyVector=FALSE)
+  expect_length(x$scene,1L)
+  expect_equal(unlist(x$scene[[1L]]),c(1,2,3))
+  expect_length(x$paths,1L)
+  expect_length(x$paths[[1L]],1L)
+  expect_equal(unlist(x$paths[[1L]][[1L]]),c(10,-4,7))
+  unlink(h)
 })

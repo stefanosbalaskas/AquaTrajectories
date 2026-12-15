@@ -103,8 +103,12 @@ aqt_habitat_view_html <- function(scene,tracks,track_frame,output_path,max_gap_s
   payload<-list(scene=unname(scene$points[ix,,drop=FALSE]),paths=paths,
     units=scene$units,representation=scene$representation,
     scene_total=nrow(scene$points),scene_displayed=length(ix))
-  data<-jsonlite::base64_enc(charToRaw(jsonlite::toJSON(payload,auto_unbox=TRUE,
-    digits=NA,matrix="rowmajor")))
+  # The payload contains only XYZ numbers, controlled enums and counts.
+  # Direct JSON avoids redundant binary encoding and decoder differences.
+  data<-as.character(jsonlite::toJSON(payload,auto_unbox=TRUE,
+    digits=NA,matrix="rowmajor"))
+  if(length(data)!=1L || !jsonlite::validate(data) || grepl("<",data,fixed=TRUE))
+    .aqt_hb_stop("Invalid or unsafe viewer payload")
   html<-c('<!doctype html><html lang="en"><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     '<title>AquaTrajectories habitat preview</title>',
@@ -112,8 +116,8 @@ aqt_habitat_view_html <- function(scene,tracks,track_frame,output_path,max_gap_s
     '<h1>Habitat and observed trajectories</h1><p id="info"></p>',
     '<p>Drag to rotate, use the wheel to zoom. Grey: sampled scene points. Coloured: observed trajectory runs. This is a geometric preview, not Gaussian-splat rendering or a calibrated surface.</p>',
     '<button id="reset">Reset view</button><canvas id="view" aria-label="Interactive habitat point preview"></canvas>',
-    paste0('<script type="application/octet-stream" id="payload">',data,'</script>'),
-    '<script>"use strict";const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(document.getElementById("payload").textContent),c=>c.charCodeAt(0))));',
+    paste0('<script type="application/json" id="payload">',data,'</script>'),
+    '<script>"use strict";const D=JSON.parse(document.getElementById("payload").textContent);',
     'const cv=document.getElementById("view"),ctx=cv.getContext("2d");let ax=.45,ay=.6,zoom=1,drag=null;',
     'document.getElementById("info").textContent=D.representation+"; "+D.scene_displayed+"/"+D.scene_total+" scene points displayed ("+D.units+"); "+D.paths.length+" observed path runs.";',
     'let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];function bounds(points){for(const p of points)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],p[k]);hi[k]=Math.max(hi[k],p[k])}}bounds(D.scene);for(const run of D.paths)bounds(run);const mid=lo.map((x,k)=>x/2+hi[k]/2),extent=Math.max(1e-12,...hi.map((x,k)=>x-lo[k]));',

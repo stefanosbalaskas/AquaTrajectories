@@ -100,12 +100,21 @@ def verify(root):
             close(r["u"],u);close(r["v"],v)
             equal(r["in_frame"],"TRUE" if 0<=u<100 and 0<=v<80 else "FALSE")
     html=(root/"view.html").read_text(encoding="utf-8")
-    payload=json.loads(base64.b64decode(re.search(r'id="payload">([^<]+)</script>',html).group(1)))
+    payload=json.loads(re.search(r'id="payload">([^<]+)</script>',html).group(1))
     equal([len(x) for x in payload["paths"]],[3,2])
     equal(payload["scene_displayed"],3)
+    for actual,expected in zip(payload["scene"],SCENE):
+        for a,b in zip(actual,metric(expected)):close(a,b)
+    expected_paths=[[metric(p) for p in TRACK[:3]],[metric(p) for p in TRACK[4:]]]
+    for actual,expected in zip(payload["paths"],expected_paths):
+        for point,truth in zip(actual,expected):
+            for a,b in zip(point,truth):close(a,b)
     svg=ET.parse(root/"overlay.svg").getroot()
     dots=svg.findall("{http://www.w3.org/2000/svg}circle");equal(len(dots),1)
     close(dots[0].attrib["cx"],60);close(dots[0].attrib["cy"],40)
+    embedded=svg.find("{http://www.w3.org/2000/svg}image").attrib["{http://www.w3.org/1999/xlink}href"]
+    equal(embedded.startswith("data:image/png;base64,"),True)
+    equal(base64.b64decode(embedded.split(",",1)[1],validate=True),(root/"synthetic.png").read_bytes())
     for r in rows(root,"SHA256.csv"):
         equal(hashlib.sha256((root/r["file"]).read_bytes()).hexdigest(),r["sha256"])
     print(f"AQT_HABITAT_INDEPENDENT_ORACLE_PASS {checks} assertions")

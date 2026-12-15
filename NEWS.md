@@ -1,5 +1,7 @@
 # aquaTrajectories 0.3.0.9000 (isolated habitat development)
 
+- Uses direct validated JSON in the offline viewer and checks full coordinates
+  and embedded PNG bytes in the independent oracle.
 - Adds twelve opt-in scene interoperability, frame registration, proximity,
   and visualization functions. No existing analytical exports are removed.
 - Adds a bounded legacy COLMAP binary converter and optional exact RANN
