@@ -1,3 +1,12 @@
+# aquaTrajectories 0.3.0.9000 (isolated habitat development)
+
+- Adds twelve opt-in scene interoperability, frame registration, proximity,
+  and visualization functions. No existing analytical exports are removed.
+- Includes source-hashed COLMAP text and PLY XYZ adapters, holdout-checked
+  similarity transforms, sampled-point proximity and external PNG overlays.
+- No independent underwater geometry, biological identity, rendering or
+  welfare validation is claimed. This is not a CRAN resubmission.
+
 # aquaTrajectories 0.2.2 (CRAN resubmission candidate)
 
 - Removes redundant wording from DESCRIPTION and adds methodological references.

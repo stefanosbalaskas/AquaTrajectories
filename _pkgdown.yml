@@ -265,6 +265,21 @@ reference:
       - aqt_placebo_boundaries
       - aqt_source_3axis_preview
       - aqt_spatial_support
+  - title: "Underwater habitat interoperability (development)"
+    desc: "Framed point scenes, camera poses, registration, proximity and visual overlays."
+  - contents:
+      - aqt_habitat_dataset_catalog
+      - aqt_habitat_archive_audit
+      - aqt_habitat_scene
+      - aqt_habitat_read_colmap
+      - aqt_habitat_read_ply
+      - aqt_habitat_register
+      - aqt_habitat_transform_points
+      - aqt_habitat_transform_scene
+      - aqt_habitat_proximity
+      - aqt_habitat_project_tracks
+      - aqt_habitat_overlay_svg
+      - aqt_habitat_view_html
 articles:
   - title: "Start here"
     contents:
