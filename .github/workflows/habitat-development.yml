@@ -54,6 +54,17 @@ jobs:
           python inst/python/habitat_colmap_binary.py habitat-evidence/binary_fixture habitat-evidence/converted
           Rscript inst/examples/habitat_demo.R habitat-evidence
           python scripts/habitat_oracle.py verify habitat-evidence
+      - name: End-to-end local field workflow (known truth and rejected holdout)
+        shell: bash
+        run: |
+          python scripts/habitat_field_oracle.py prepare habitat-evidence
+          Rscript inst/examples/habitat_field_workflow.R habitat-evidence/field_inputs/config.json habitat-evidence/field_output
+          if Rscript inst/examples/habitat_field_workflow.R habitat-evidence/field_inputs/bad_config.json habitat-evidence/field_rejected > habitat-evidence/rejected.log 2>&1; then
+            echo "Invalid holdout was accepted"
+            exit 1
+          fi
+          grep -F "Holdout gate failed" habitat-evidence/rejected.log
+          python scripts/habitat_field_oracle.py verify habitat-evidence
       - name: Measure actual package-test coverage
         shell: bash
         run: |

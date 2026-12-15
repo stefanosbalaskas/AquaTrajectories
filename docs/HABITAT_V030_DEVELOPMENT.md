@@ -81,3 +81,37 @@ physical targets and repeat captures in the deployment optical medium.
 
 Do not infer biological identity, continuous habitat contact, causal effects
 or welfare from point-cloud proximity, image overlays or synthetic tests.
+
+
+## Local field-data entry point
+
+A noninteractive runner is installed with the package under
+examples/habitat_field_workflow.R. It accepts a JSON configuration and a
+new output directory. It does not execute external code or modify input files.
+
+    Rscript inst/examples/habitat_field_workflow.R config.json NEW_OUTPUT_DIRECTORY
+
+The configuration requires scene_ply, landmarks_csv, tracks_csv,
+source_frame, metric_frame, metric_units (m or cm), representation,
+reference_basis (explicit description of the source of the reference),
+max_holdout_rmse, max_holdout_error, proximity_threshold, max_gap_s,
+allow_proxy, and engine (brute or kd_tree). Relative input paths resolve
+against the configuration directory. The CSV landmark schema is:
+
+    landmark_id,role,source_x,source_y,source_z,target_x,target_y,target_z
+
+Use distinct training and holdout landmarks. The tracks CSV follows the
+canonical aqt_tracks schema and must already contain metric XYZ positions.
+Optional colmap_directory and image_id enable camera projection; optional
+render_png, render_time_s, render_tolerance_s and render_session_id enable
+a PNG overlay. Caller declarations must be true; the runner cannot verify
+that two independent reconstructions share a physical coordinate frame.
+
+Outputs are registration residuals, row-level proximity, scoped summaries,
+an offline point viewer, optional projection/overlay, and a JSON manifest
+with source/output SHA-256, registration thresholds, reference basis and
+explicit unverified physical/biological claims. Failed holdout gates
+publish no result directory. Existing output directories are never
+overwritten. The cross-platform synthetic integration exercise is
+scripts/habitat_field_oracle.py; it verifies known-answer output and rejects
+a deliberately corrupted holdout. It does not substitute for field evidence.

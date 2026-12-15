@@ -1,5 +1,7 @@
 # aquaTrajectories 0.3.0.9000 (isolated habitat development)
 
+- Adds a local configuration-driven field workflow with source/output hashes,
+  holdout rejection, optional projection and a complete integration oracle.
 - Uses direct validated JSON in the offline viewer and checks full coordinates
   and embedded PNG bytes in the independent oracle.
 - Adds twelve opt-in scene interoperability, frame registration, proximity,
