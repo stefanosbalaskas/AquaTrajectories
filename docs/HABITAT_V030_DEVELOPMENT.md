@@ -1,0 +1,78 @@
+# Habitat-aware aquatic movement: isolated development, v0.3.0.9000
+
+This branch is separate from the qualified CRAN 0.2.2 source. It adds
+12 documented native R exports (200 total). It does not publish a release,
+change a historic tag, submit to CRAN or deploy the development site.
+
+## Upstream and interoperability
+
+- Wang et al. (2026), OceanXL, DOI 10.1145/3829340.3842316.
+  Project: https://wanghaoran16.github.io/OceanXL-Large-scale-Underwater-3D-Gaussian-Splatting/
+- Upstream pipeline: https://github.com/WangHaoran16/OceanXL-Large-scale-Underwater-3D-Gaussian-Splatting-via-Block-Partitioning-and-Adaptive-Pruning
+  Its documentation specifies CUDA training, COLMAP input and a merged PLY output.
+  No upstream implementation is copied or bundled.
+- Abyssal (ISRO/KWAJ), https://doi.org/10.5281/zenodo.21824088 (3.0 GB ZIP).
+- OceanXplore (Komodo/Amirantes1/Amirantes2),
+  https://doi.org/10.5281/zenodo.22960167 (2.3 GB ZIP).
+  The public records specify CC BY 4.0. Images, videos and calibration models
+  are not distributed or downloaded by package tests.
+- COLMAP format: https://colmap.github.io/format.html
+
+## End-to-end workflow
+
+1. Download the datasets yourself under their terms, or use your own
+   reconstructed scene. Use aqt_habitat_dataset_catalog() and
+   aqt_habitat_archive_audit() to verify the published archive MD5 and
+   record local SHA-256 and member inventory. No automatic extraction.
+2. Run OceanXL externally in a suitable CUDA environment if desired.
+   Alternatively supply a local ASCII or binary scalar-vertex PLY.
+   For a binary COLMAP model, use COLMAP's model_converter to export TXT:
+   colmap model_converter --input_path /path/to/sparse/0 --output_path /path/to/txt --output_type TXT
+3. Use aqt_habitat_read_colmap() and aqt_habitat_read_ply() with the same
+   frame identifier only when they genuinely share the reconstruction frame.
+   The source scale is arbitrary by default. PLY loads XYZ centres only.
+4. Survey at least seven distinct corresponding landmarks; use at least
+   four noncoplanar fit landmarks and three disjoint holdouts. Prespecify
+   tolerances in the physical target units, then fit aqt_habitat_register().
+   Retain original data and check holdout residuals, not just fit error.
+5. Apply aqt_habitat_transform_scene() after passing the holdout thresholds.
+   Use actual 3D metric tracks in the same frame and units. Do not equate
+   scene point distance to distance from a mesh surface.
+6. Use aqt_habitat_proximity() with explicit threshold and maximum gap.
+   The result contains one row per supplied track observation plus per-scope
+   sample fractions and time support. Gaussian or sparse point proxies
+   require explicit allow_proxy=TRUE. No continuous dwell is inferred.
+7. Export an offline point preview with aqt_habitat_view_html().
+   For a real externally rendered PNG corresponding to an undistorted
+   PINHOLE/SIMPLE_PINHOLE image, use aqt_habitat_project_tracks() and
+   aqt_habitat_overlay_svg(). Image-time and occlusion are not established.
+
+## Reproducible known-truth demonstration
+
+After installing this development branch:
+
+    python scripts/habitat_oracle.py prepare habitat-evidence
+    Rscript inst/examples/habitat_demo.R habitat-evidence
+    python scripts/habitat_oracle.py verify habitat-evidence
+
+The independent Python oracle creates ASCII and mixed-type little-/big-endian
+PLY inputs, checks a known proper similarity, nearest-point distances,
+missingness and time support, perspective projection, HTML path segmentation,
+SVG point location and SHA-256 provenance. The PNG is a synthetic flat image.
+No real reconstruction or animal data are represented by these fixtures.
+
+## Scope and next empirical gates
+
+M11 metadata/archive interoperability, M12 COLMAP text adapter, M13 PLY XYZ
+adapter, M14 similarity registration, M15 sampled-point metrics and M16
+geometric preview/external-render overlay are implemented. They are bounded
+engineering modules; full native Gaussian rasterization, streaming large
+scene nearest-neighbour indexing, dynamic fish reconstruction (M17),
+multi-scene GPU training, depth-based occlusion and independent underwater
+physical metrology (M18) are not established. The registration holdout
+gate is implemented, but caller-supplied reference truth is not independently
+verified by software. Full empirical M18 requires independently surveyed
+physical targets and repeat captures in the deployment optical medium.
+
+Do not infer biological identity, continuous habitat contact, causal effects
+or welfare from point-cloud proximity, image overlays or synthetic tests.
