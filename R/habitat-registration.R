@@ -116,7 +116,7 @@ aqt_habitat_transform_scene <- function(scene,registration) {
 #' Measure distance to sampled habitat points without inferring surfaces
 #' @export
 aqt_habitat_proximity <- function(tracks,scene,track_frame,threshold,
-    max_gap_s,allow_proxy=FALSE,max_pairs=50000000) {
+    max_gap_s,allow_proxy=FALSE,max_pairs=50000000,engine="brute") {
   .aqt_hb_track_check(tracks,scene,track_frame)
   threshold <- .aqt_hb_number(threshold,"threshold",0)
   max_gap_s <- .aqt_hb_number(max_gap_s,"max_gap_s",0,strict=TRUE)
@@ -128,10 +128,20 @@ aqt_habitat_proximity <- function(tracks,scene,track_frame,threshold,
   d<-as.data.frame(tracks)
   p<-as.matrix(d[,c("x","y","z")])
   valid<-d$observed & apply(p,1L,function(x)all(is.finite(x)))
-  if(as.double(sum(valid))*nrow(scene$points)>max_pairs)
+  engine<-match.arg(engine,c("brute","kd_tree"))
+  if(engine=="brute" && as.double(sum(valid))*nrow(scene$points)>max_pairs)
     .aqt_hb_stop("Exact distance computation exceeds pair budget")
   distance<-rep(NA_real_,nrow(d));nearest<-rep(NA_integer_,nrow(d))
-  for(i in which(valid)) {
+  if(engine=="kd_tree" && !requireNamespace("RANN",quietly=TRUE))
+    .aqt_hb_stop("Optional RANN package required for kd_tree")
+  if(engine=="kd_tree" && any(valid)) {
+    nn<-RANN::nn2(scene$points,p[valid,,drop=FALSE],k=1L,
+      treetype="kd",searchtype="standard",eps=0)
+    if(any(!is.finite(nn$nn.dists)) || any(nn$nn.idx<1L | nn$nn.idx>nrow(scene$points)))
+      .aqt_hb_stop("Invalid indexed nearest-neighbour result")
+    nearest[valid]<-as.integer(nn$nn.idx[,1L]);distance[valid]<-nn$nn.dists[,1L]
+  }
+  if(engine=="brute") for(i in which(valid)) {
     sq <- rowSums(sweep(scene$points,2L,p[i,],"-")^2)
     if(any(!is.finite(sq))) .aqt_hb_stop("Nonfinite squared distance")
     j<-which.min(sq);nearest[i]<-j;distance[i]<-sqrt(sq[j])
@@ -159,6 +169,7 @@ aqt_habitat_proximity <- function(tracks,scene,track_frame,threshold,
   structure(list(positions=detail,summary=summary,frame_id=scene$frame_id,
     units=scene$units,representation=scene$representation,
     metric_basis=scene$metric_basis,threshold=threshold,max_gap_s=max_gap_s,
+    engine=engine,approximation_epsilon=0,
     metric="Euclidean distance to nearest supplied point; not surface distance",
     time_interpretation="Observed adjacent interval endpoints; not continuous dwell time",
     physical_validation=FALSE),class="aqt_habitat_proximity")

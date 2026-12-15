@@ -2,6 +2,8 @@
 
 - Adds twelve opt-in scene interoperability, frame registration, proximity,
   and visualization functions. No existing analytical exports are removed.
+- Adds a bounded legacy COLMAP binary converter and optional exact RANN
+  indexed nearest-point distances.
 - Includes source-hashed COLMAP text and PLY XYZ adapters, holdout-checked
   similarity transforms, sampled-point proximity and external PNG overlays.
 - No independent underwater geometry, biological identity, rendering or

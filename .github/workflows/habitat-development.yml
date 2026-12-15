@@ -33,7 +33,7 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::roxygen2, any::rcmdcheck, any::covr
+          extra-packages: any::roxygen2, any::rcmdcheck, any::covr, any::RANN
       - name: Verify namespace and reference documentation
         shell: bash
         run: |
@@ -51,6 +51,7 @@ jobs:
         shell: bash
         run: |
           python scripts/habitat_oracle.py prepare habitat-evidence
+          python inst/python/habitat_colmap_binary.py habitat-evidence/binary_fixture habitat-evidence/converted
           Rscript inst/examples/habitat_demo.R habitat-evidence
           python scripts/habitat_oracle.py verify habitat-evidence
       - name: Measure actual package-test coverage

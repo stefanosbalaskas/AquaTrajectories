@@ -26,7 +26,9 @@ change a historic tag, submit to CRAN or deploy the development site.
    record local SHA-256 and member inventory. No automatic extraction.
 2. Run OceanXL externally in a suitable CUDA environment if desired.
    Alternatively supply a local ASCII or binary scalar-vertex PLY.
-   For a binary COLMAP model, use COLMAP's model_converter to export TXT:
+   For legacy binary COLMAP inputs, use the included bounded stdlib converter:
+   python inst/python/habitat_colmap_binary.py /path/to/sparse/0 /path/to/txt
+   For newer unsupported camera models, use COLMAP's model_converter to export TXT:
    colmap model_converter --input_path /path/to/sparse/0 --output_path /path/to/txt --output_type TXT
 3. Use aqt_habitat_read_colmap() and aqt_habitat_read_ply() with the same
    frame identifier only when they genuinely share the reconstruction frame.
@@ -42,6 +44,8 @@ change a historic tag, submit to CRAN or deploy the development site.
    The result contains one row per supplied track observation plus per-scope
    sample fractions and time support. Gaussian or sparse point proxies
    require explicit allow_proxy=TRUE. No continuous dwell is inferred.
+   For large scenes, engine="kd_tree" uses optional RANN exact search (eps=0);
+   the default bounded brute search remains the numerical reference.
 7. Export an offline point preview with aqt_habitat_view_html().
    For a real externally rendered PNG corresponding to an undistorted
    PINHOLE/SIMPLE_PINHOLE image, use aqt_habitat_project_tracks() and
@@ -52,6 +56,7 @@ change a historic tag, submit to CRAN or deploy the development site.
 After installing this development branch:
 
     python scripts/habitat_oracle.py prepare habitat-evidence
+    python inst/python/habitat_colmap_binary.py habitat-evidence/binary_fixture habitat-evidence/converted
     Rscript inst/examples/habitat_demo.R habitat-evidence
     python scripts/habitat_oracle.py verify habitat-evidence
 
@@ -66,7 +71,7 @@ No real reconstruction or animal data are represented by these fixtures.
 M11 metadata/archive interoperability, M12 COLMAP text adapter, M13 PLY XYZ
 adapter, M14 similarity registration, M15 sampled-point metrics and M16
 geometric preview/external-render overlay are implemented. They are bounded
-engineering modules; full native Gaussian rasterization, streaming large
+engineering modules; full native Gaussian rasterization, out-of-core large
 scene nearest-neighbour indexing, dynamic fish reconstruction (M17),
 multi-scene GPU training, depth-based occlusion and independent underwater
 physical metrology (M18) are not established. The registration holdout

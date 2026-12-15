@@ -48,6 +48,16 @@ for (name in c("scene_le.ply","scene_be.ply")) {
     utils::write.csv(x$points,file.path(out,paste0(name,".csv")),row.names=FALSE)
   }
 }
+converted<-file.path(out,"converted")
+if(dir.exists(converted)) {
+  binary_model<-aqt_habitat_read_colmap(converted,"sfm")
+  utils::write.csv(binary_model$points,file.path(out,"binary_model_points.csv"),row.names=FALSE)
+}
+if(requireNamespace("RANN",quietly=TRUE)) {
+  indexed<-aqt_habitat_proximity(tracks,metric_scene,"metric",1.01,1.1,engine="kd_tree")
+  stopifnot(isTRUE(all.equal(indexed$positions$distance_to_sampled_point,
+    v$positions$distance_to_sampled_point,tolerance=1e-10)))
+}
 files<-list.files(out,recursive=TRUE,full.names=TRUE)
 files<-files[basename(files)!="SHA256.csv"]
 utils::write.csv(data.frame(file=substring(files,nchar(out)+2L),

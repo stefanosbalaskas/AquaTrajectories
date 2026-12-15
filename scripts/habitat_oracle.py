@@ -25,6 +25,12 @@ def prepare(root):
     (p/"points3D.txt").write_text("1 0 0 2 10 20 30 .1 1 0\n2 1 0 2 255 0 0 .2\n3 0 1 2 0 255 0 0\n",encoding="ascii")
     header="ply\nformat {} 1.0\nelement vertex 3\nproperty float x\nproperty uchar red\nproperty double y\nproperty float z\nend_header\n"
     (p/"scene.ply").write_text(header.format("ascii")+"".join(f"{x} 255 {y} {z}\n" for x,y,z in SCENE),encoding="ascii")
+    b=root/"binary_fixture";b.mkdir()
+    pid=9007199254740997
+    (b/"cameras.bin").write_bytes(struct.pack("<QIiQQ4d",1,1,1,100,80,40,40,50,40))
+    (b/"images.bin").write_bytes(struct.pack("<QI7dI",1,1,1,0,0,0,0,0,0,1)
+        +b"synthetic.png\0"+struct.pack("<QddQ",1,50,40,pid))
+    (b/"points3D.bin").write_bytes(struct.pack("<QQdddBBBdQII",1,pid,0,0,2,10,20,30,.1,1,1,0))
     for endian,label in [("<","le"),(">","be")]:
         fmt="binary_little_endian" if endian=="<" else "binary_big_endian"
         (p/f"scene_{label}.ply").write_bytes(header.format(fmt).encode("ascii")+
@@ -53,6 +59,16 @@ def verify(root):
     def close(a,b):
         nonlocal checks
         near(a,b);checks+=1
+    binary=rows(root,"binary_model_points.csv")
+    equal(len(binary),1)
+    equal(binary[0]["point_id"],"9007199254740997")
+    for a,b in zip(xyz(binary[0]),(0,0,2)):close(a,b)
+    manifest=json.loads((root/"converted"/"conversion_manifest.json").read_text())
+    equal(manifest["counts"],{"cameras":1,"images":1,"points":1,"observations":1,"track_references":1})
+    for name,value in manifest["source_sha256"].items():
+        equal(hashlib.sha256((root/"binary_fixture"/name).read_bytes()).hexdigest(),value)
+    for name,value in manifest["output_sha256"].items():
+        equal(hashlib.sha256((root/"converted"/name).read_bytes()).hexdigest(),value)
     for name in ("scene_le.ply.csv","scene_be.ply.csv"):
         rr=rows(root,name);equal(len(rr),3)
         for actual,expected in zip(rr,SCENE):

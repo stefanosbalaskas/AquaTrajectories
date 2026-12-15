@@ -182,3 +182,15 @@ test_that("camera overlay rejects invalid depth and viewer respects gaps", {
     unlink(c(im,svg))
   }
 })
+
+test_that("indexed exact nearest distances agree with the brute oracle", {
+  skip_if_not_installed("RANN")
+  tr<-hb_tracks()
+  s<-aqt_habitat_scene(hb_metric(rbind(c(0,0,2),c(1,0,2),c(0,1,2))),
+    "metric","m","surface_sample")
+  a<-aqt_habitat_proximity(tr,s,"metric",1.01,1.1)
+  b<-aqt_habitat_proximity(tr,s,"metric",1.01,1.1,engine="kd_tree")
+  expect_equal(b$positions$distance_to_sampled_point,a$positions$distance_to_sampled_point)
+  expect_equal(b$summary,a$summary)
+  expect_equal(b$approximation_epsilon,0)
+})
