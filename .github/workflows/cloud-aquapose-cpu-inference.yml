@@ -1,0 +1,46 @@
+name: Cloud AquaPose actual CPU detector inference
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/aquapose_cpu_inference/**"
+      - ".github/workflows/cloud-aquapose-cpu-inference.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - run: python -m pip install numpy==2.2.6 opencv-python==4.12.0.88 ultralytics==8.4.28
+      - name: Acquire published archive in temporary runner storage
+        shell: bash
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 600 --max-filesize 314572800 -o "$RUNNER_TEMP/aquapose.zip" https://zenodo.org/records/22264079/files/aquapose-tutorial-data.zip
+      - name: Actual CPU inference on fixed original-resolution frames
+        env:
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/aqt-yolo-config
+          WANDB_MODE: disabled
+        shell: bash
+        run: |
+          mkdir -p inference-evidence
+          python research/aquapose_cpu_inference/audit.py "$RUNNER_TEMP/aquapose.zip" inference-evidence/cpu-inference.json
+          python -m pip freeze > inference-evidence/python-requirements.txt
+          git rev-parse HEAD > inference-evidence/source-commit.txt
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/aquapose.zip"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquapose-actual-cpu-inference
+          path: inference-evidence/
+          if-no-files-found: warn
+          retention-days: 30
