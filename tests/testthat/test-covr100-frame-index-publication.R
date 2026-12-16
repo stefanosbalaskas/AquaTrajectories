@@ -122,22 +122,10 @@ test_that("frame-index publisher rejects malformed serialized SVG rather than tr
 })
 
 test_that("frame-index publisher qualifies native SVG and PNG fallbacks",{
- if(identical(Sys.info()[["sysname"]],"Darwin") ||
-    !capabilities("cairo") || !capabilities("png"))
-   testthat::skip("Native Cairo SVG/PNG devices unavailable")
- can_plot <- tryCatch({
-   f <- tempfile(fileext=".svg")
-   grDevices::svg(f)
-   graphics::plot.new()
-   grDevices::dev.off()
-   ok <- file.exists(f) && file.info(f)$size>100
-   unlink(f)
-   isTRUE(ok)
- },error=function(e){
-   try(grDevices::dev.off(),silent=TRUE)
-   FALSE
- })
- if(!can_plot)testthat::skip("Native SVG graphics device unavailable")
+ if(!capabilities("cairo") || !capabilities("png"))
+   testthat::skip("Native Cairo SVG/PNG capability unavailable")
+ if(!.cov100_native_device_works("svg") || !.cov100_native_device_works("png"))
+   testthat::skip("Native SVG/PNG device failed actual rendering probe")
  study <- .cov100_frame_index_study()
  parent <- tempfile("cov100_native_frame_");base::dir.create(parent)
  on.exit(unlink(parent,recursive=TRUE,force=TRUE),add=TRUE)
