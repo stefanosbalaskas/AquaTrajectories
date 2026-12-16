@@ -40,7 +40,7 @@ jobs:
           Rscript -e 'roxygen2::roxygenise()'
           git diff --exit-code -- NAMESPACE man
           git show HEAD:DESCRIPTION > DESCRIPTION
-          Rscript -e 'stopifnot(read.dcf("DESCRIPTION")[1,"Version"]=="0.3.0.9000",length(grep("^export",readLines("NAMESPACE")))==200L)'
+          Rscript -e 'stopifnot(read.dcf("DESCRIPTION")[1,"Version"]=="0.3.0.9000",length(grep("^export",readLines("NAMESPACE")))==202L)'
       - name: Build and check entire package (existing and new tests)
         shell: bash
         run: |

@@ -16,7 +16,7 @@ Description: Imports and validates time-stamped two- and three-dimensional
     Yao, Muller and Wang (2005) <doi:10.1198/016214504000001745>.
     Provides framed underwater point-scene interoperability, similarity
     registration with holdout residuals, sampled-point proximity and
-    external-render trajectory overlays.
+    external-render trajectory overlays and bounded Gaussian previews.
     Optional integration scripts support externally configured video trackers.
     Provides source-preserving trajectory quality control, estimator
     sensitivity, measurement-unit contracts, checks of independent

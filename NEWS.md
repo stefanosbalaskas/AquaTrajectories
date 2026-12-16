@@ -4,6 +4,8 @@
   holdout rejection, optional projection and a complete integration oracle.
 - Uses direct validated JSON in the offline viewer and checks full coordinates
   and embedded PNG bytes in the independent oracle.
+- Adds a bounded native R conventional Gaussian DC-colour CPU renderer;
+  OceanXL CUDA and DoG parity are not claimed.
 - Adds twelve opt-in scene interoperability, frame registration, proximity,
   and visualization functions. No existing analytical exports are removed.
 - Adds a bounded legacy COLMAP binary converter and optional exact RANN
