@@ -1,0 +1,35 @@
+name: Cloud remote FishSizing ZIP inventory
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/remote_zip/**"
+      - ".github/workflows/cloud-remote-zip-inventory.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        record: [19408363,19476620,19535330,19552820,19557524]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python research/remote_zip/test_range_inventory.py
+      - run: |
+          mkdir -p range-evidence
+          python research/remote_zip/range_inventory.py ${{ matrix.record }} range-evidence/inventory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remote-fishsizing-inventory-${{ matrix.record }}
+          path: range-evidence/
+          if-no-files-found: warn
+          retention-days: 30
