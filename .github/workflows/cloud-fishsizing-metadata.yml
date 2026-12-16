@@ -1,0 +1,28 @@
+name: Cloud FishSizing physical reference inventory
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/fishsizing_metadata/**"
+      - ".github/workflows/cloud-fishsizing-metadata.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          mkdir -p fishsizing-evidence
+          python research/fishsizing_metadata/audit.py fishsizing-evidence/metadata.json
+          git rev-parse HEAD > fishsizing-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fishsizing-physical-reference-inventory
+          path: fishsizing-evidence/
+          retention-days: 30
