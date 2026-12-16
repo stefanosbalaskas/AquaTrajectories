@@ -10,7 +10,7 @@ Tutorial: https://aquapose.readthedocs.io/en/latest/getting-started/tutorial.htm
 This dataset contains a real 30-second 12-camera sequence and published
 reference midlines. The workflow downloads the approximately 206 MB archive
 into ephemeral GitHub Actions storage, validates every manifest file and
-extracts only the reference HDF5 into a temporary directory. It reports
+extracts only the published reference_outputs/outputs.h5 (spline-derived midlines) into a temporary directory. It reports
 identity/frame support, missing geometry, reprojection residuals and
 source-derived polyline length in native units; no raw footage or weights
 are uploaded to artifacts. The published output is algorithm-derived, not

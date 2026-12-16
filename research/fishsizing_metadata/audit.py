@@ -1,5 +1,5 @@
 """Small pinned metadata audit, no video downloads and no inferred measurements."""
-import argparse,csv,hashlib,io,json,math,pathlib,urllib.request
+import argparse,base64,csv,hashlib,io,json,math,pathlib,urllib.request
 REF="69a365f4513c4e3fd3d634bd98c73b933ddd94c1"
 ROOT="https://raw.githubusercontent.com/Caterina1996/fish_sizing/"+REF+"/paper/paper_dataset/dataset_to_zenodo/"
 FILES={
@@ -16,10 +16,16 @@ FILES={
 "calibrations/dataset_2/2025_08_21/left.yaml":"b1de0623073081c66a08bf01cd652ee6b9397b27",
 "calibrations/dataset_2/2025_08_21/right.yaml":"00bf1145d9bd8e468a7fd996c23cb27b54a189b0"}
 def retrieve(name):
-    with urllib.request.urlopen(ROOT+name,timeout=30) as f:b=f.read(65537)
-    if len(b)>65536:raise ValueError("metadata byte budget")
+    url="https://api.github.com/repos/Caterina1996/fish_sizing/git/blobs/"+FILES[name]
+    req=urllib.request.Request(url,headers={"Accept":"application/vnd.github+json","User-Agent":"AquaTrajectories-reference-audit"})
+    with urllib.request.urlopen(req,timeout=30) as f:raw=f.read(131073)
+    if len(raw)>131072:raise ValueError("metadata response byte budget")
+    obj=json.loads(raw)
+    if obj["sha"]!=FILES[name] or obj["encoding"]!="base64":raise ValueError("unexpected blob response "+name)
+    b=base64.b64decode("".join(obj["content"].split()),validate=True)
+    if len(b)>65536 or len(b)!=obj["size"]:raise ValueError("metadata byte budget or length mismatch")
     git=hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()
-    if git!=FILES[name]:raise ValueError("source blob mismatch "+name)
+    if git!=FILES[name]:raise ValueError("source blob mismatch "+name+" computed="+git)
     return b,hashlib.sha256(b).hexdigest()
 def num(s):
     v=float(s.replace(",","."))

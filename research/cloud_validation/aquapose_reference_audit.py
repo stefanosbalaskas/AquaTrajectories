@@ -62,11 +62,11 @@ def verify_archive(path):
             if actual!=digest.lower():raise ValueError("checksum mismatch: "+n)
             verified[n]=actual
         if set(verified)!=set(members)-{m}:raise ValueError("manifest coverage mismatch")
-        h5=[n for n in verified if "reference_outputs" in pathlib.PurePosixPath(n).parts and pathlib.PurePosixPath(n).name=="midlines.h5"]
+        h5=[n for n in verified if "reference_outputs" in pathlib.PurePosixPath(n).parts and pathlib.PurePosixPath(n).name=="outputs.h5"]
         if len(h5)!=1:
-            raise ValueError("expected one unsmoothed reference midlines.h5; available HDF5: "+str([n for n in verified if n.endswith(".h5")]))
+            raise ValueError("expected one published reference outputs.h5; available HDF5: "+str([n for n in verified if n.endswith(".h5")]))
         with tempfile.TemporaryDirectory() as d:
-            hpath=pathlib.Path(d)/"midlines.h5"
+            hpath=pathlib.Path(d)/"outputs.h5"
             with z.open(h5[0]) as src,hpath.open("wb") as dst:
                 for block in iter(lambda:src.read(1024*1024),b""):dst.write(block)
             result=audit_h5(hpath)
