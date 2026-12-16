@@ -1,7 +1,7 @@
 # Habitat-aware aquatic movement: isolated development, v0.3.0.9000
 
 This branch is separate from the qualified CRAN 0.2.2 source. It adds
-12 documented native R exports (200 total). It does not publish a release,
+17 documented native R exports (205 total). It does not publish a release,
 change a historic tag, submit to CRAN or deploy the development site.
 
 ## Upstream and interoperability
@@ -72,7 +72,7 @@ M11 metadata/archive interoperability, M12 COLMAP text adapter, M13 PLY XYZ
 adapter, M14 similarity registration, M15 sampled-point metrics and M16
 geometric preview/external-render overlay are implemented. They are bounded
 engineering modules; full native Gaussian rasterization, out-of-core large
-scene nearest-neighbour indexing, dynamic fish reconstruction (M17),
+scene nearest-neighbour indexing, automatic dynamic fish mesh tracking (M17),
 multi-scene GPU training, depth-based occlusion and independent underwater
 physical metrology (M18) are not established. The registration holdout
 gate is implemented, but caller-supplied reference truth is not independently
@@ -120,15 +120,17 @@ a deliberately corrupted holdout. It does not substitute for field evidence.
 ## Extended development: Gaussian previews, body keypoints and physical gate
 
 The native CPU reference renderer reads conventional Gaussian PLY parameters
-and renders anisotropic projected ellipses with DC-only colour and alpha
-compositing. Its deliberately bounded cost, centre-depth ordering and omitted
-higher harmonics/DoG are not full OceanXL rendering parity.
+and renders anisotropic projected ellipses with DC colour or optional real
+spherical harmonics through degree three and signed DoG. The independent
+full-image Python oracle uses Legendre recursion and projected principal axes.
+The reference renderer is bounded and not full OceanXL CUDA parity.
 
 The dynamic anatomical-keypoint module reconstructs externally reviewed paired
 fish landmarks across declared frames, retains failures due to missingness,
 time skew or weak geometry, and computes only explicitly defined skeleton
-edge lengths. No segmentation, automatic landmark detection, mesh or
-biological identity is inferred.
+edge lengths. No segmentation, automatic landmark detection or biological
+identity is inferred. A separate NumPy pinhole visual hull accepts reviewed
+synchronized silhouette masks and exports a bounded voxel mesh per frame.
 
 Use the existing target-trial benchmark and new aqt_habitat_physical_gate()
 to prespecify per-trial RMSE, maximum target error, validity fraction, tank
@@ -141,3 +143,9 @@ two public archives, checks their published MD5 values, hashes actual
 source models and tests native import of one COLMAP model per scene. It
 uploads aggregate evidence only; it does not redistribute images or models.
 It does not train OceanXL or independently validate physical geometry.
+
+See HABITAT_CPU_GAUSSIANS.md and HABITAT_CPU_VISUAL_HULL.md. The optional
+geometry-only COLMAP conversion retains original hashes and counts while
+omitting bulky correspondence arrays from derivative text files. Independent
+CPU scaling experiments report exact proximity parity, timings, voxel hull
+runtime and synthetic sphere overlap, not physical fish accuracy.

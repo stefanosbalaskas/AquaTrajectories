@@ -8,8 +8,9 @@
 2. **Rendering:** compare a pinned upstream CUDA build and the native bounded
    reference renderer on identical camera matrices, Gaussian fields and image
    sizes. Report pixel RMSE, PSNR, SSIM, wall time and peak memory, separately
-   for DC-only, higher-order SH and DoG. The current R renderer deliberately
-   omits the latter two; do not describe it as a reproduction of OceanXL.
+   for DC-only, higher-order SH and DoG. The bounded R renderer supports
+   these as reference modes, but independent CPU numerical agreement is
+   not CUDA renderer parity or a reproduction of OceanXL training.
 3. **Dynamic anatomy:** externally reviewed simultaneous keypoint annotations
    in at least two calibrated cameras, explicit identity and missingness,
    and independently measured anatomical distances where available.

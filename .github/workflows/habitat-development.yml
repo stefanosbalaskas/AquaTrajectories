@@ -72,6 +72,9 @@ jobs:
           python scripts/habitat_gaussian_oracle.py prepare habitat-evidence/gaussian-parity
           Rscript inst/examples/habitat_gaussian_oracle.R habitat-evidence/gaussian-parity
           python scripts/habitat_gaussian_oracle.py verify habitat-evidence/gaussian-parity
+      - name: Bounded exact proximity scalability benchmark
+        shell: bash
+        run: Rscript inst/examples/habitat_scalability.R habitat-evidence/proximity-scalability.csv
       - name: Measure actual package-test coverage
         shell: bash
         run: |

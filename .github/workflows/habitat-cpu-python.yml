@@ -5,6 +5,7 @@ on:
     paths:
       - "inst/python/habitat_visual_hull.py"
       - "scripts/test_habitat_visual_hull.py"
+      - "scripts/habitat_visual_hull_benchmark.py"
       - ".github/workflows/habitat-cpu-python.yml"
   workflow_dispatch:
 permissions:
@@ -23,3 +24,8 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install numpy==2.2.6
       - run: python scripts/test_habitat_visual_hull.py
+      - run: python scripts/habitat_visual_hull_benchmark.py visual-hull-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-hull-benchmark-${{ matrix.os }}
+          path: visual-hull-benchmark.json

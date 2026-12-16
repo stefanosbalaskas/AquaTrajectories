@@ -6,8 +6,11 @@
   and embedded PNG bytes in the independent oracle.
 - Adds reviewed dynamic anatomical keypoint reconstruction and edge metrics,
   with timestamp, ray-angle, missingness and physical holdout gates.
-- Adds a bounded native R conventional Gaussian DC-colour CPU renderer;
-  OceanXL CUDA and DoG parity are not claimed.
+- Adds a bounded native R Gaussian CPU reference renderer with optional
+  degree-three spherical harmonics and signed DoG; CUDA parity is not claimed.
+- Adds an independent full-image numerical oracle and bounded scaling tests.
+- Adds a NumPy visual-hull and voxel mesh runner for reviewed pinhole masks.
+- Adds source-hashed geometry-only legacy COLMAP conversion for large models.
 - Adds twelve opt-in scene interoperability, frame registration, proximity,
   and visualization functions. No existing analytical exports are removed.
 - Adds a bounded legacy COLMAP binary converter and optional exact RANN
