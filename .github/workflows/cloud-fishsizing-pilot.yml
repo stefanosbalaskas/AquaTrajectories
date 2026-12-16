@@ -56,6 +56,8 @@ jobs:
             if [ "$result" = "success" ]; then passed=true; fi
           done
           test "$passed" = true
+          preflight=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/49887813763" --jq '.conclusion')
+          test "$preflight" = "success"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
