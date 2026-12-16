@@ -83,13 +83,15 @@ def main(out):
             "rectification_max_orthogonality_error":max(l[4],r[4]),"rectified_baseline_native_units":baseline,
             "independent_metric_scale_verified":False})
     annotations=json.loads(data["gt_annotations_and_samples/model_tracking_annotations.json"])
-    known={key[1] for key in lengths};mapped=0;nonfish=0
+    known={key[1] for key in lengths};mapped=0;nonfish=0;unresolved=0;unrecognized={}
     for day,bags in annotations["multiple_fish_tracks"].items():
         for bag,tracks in bags.items():
             for track,label in tracks.items():
-                if label=="not_a_fish":nonfish+=1
-                elif label in known:mapped+=1
-                else:raise ValueError("unknown annotated fish identity "+str(label))
+                if label is None or label=="":unresolved+=1
+                elif label=="not_a_fish":nonfish+=1
+                elif isinstance(label,str) and label in known:mapped+=1
+                else:
+                    key=str(label);unrecognized[key]=unrecognized.get(key,0)+1
     # Select smallest eligible recording per physical identity, never per frame.
     best={}
     for r in sorted(candidates,key=lambda x:(x["declared_gb"],x["source_bag_name"])):
@@ -97,7 +99,7 @@ def main(out):
     result={"source_commit":REF,"source_sha256":hashes,"dataset_doi":"10.5281/zenodo.19408363",
         "manual_reference_fish":len(lengths),"manual_length_range_cm":[min(lengths.values()),max(lengths.values())],
         "recording_index_counts":all_counts,"eligible_single_fish_recordings":len(candidates),
-        "calibration_geometry":calibrations,"mapped_upstream_track_ids":mapped,"not_a_fish_track_ids":nonfish,
+        "calibration_geometry":calibrations,"mapped_upstream_track_ids":mapped,"not_a_fish_track_ids":nonfish,"unresolved_track_ids":unresolved,"unrecognized_track_labels":unrecognized,
         "smallest_candidate_per_identity":list(best.values()),"excluded_metadata_rows":excluded,
         "raw_recordings_downloaded":False,"physical_accuracy_test_executed":False,
         "qualification_note":"Selection from declared metadata only; bag availability, timestamps, calibration suitability and length endpoint need subsequent verification."}

@@ -82,20 +82,22 @@ class RemoteZip(io.RawIOBase):
 def inventory(url,max_transfer=32*1024**2,inventory_without_validator=False):
     with RemoteZip(url,max_transfer=max_transfer,inventory_without_validator=inventory_without_validator) as remote:
         with zipfile.ZipFile(remote) as z:
-            seen=set();bags=[];directory=[]
+            seen=set();bags=[];directory=[];files=[]
             for x in z.infolist():
                 p=pathlib.PurePosixPath(x.filename)
                 if p.is_absolute() or ".." in p.parts or "\\" in x.filename or x.filename in seen:
                     raise ValueError("unsafe or duplicate ZIP path")
                 seen.add(x.filename)
                 directory.append([x.filename,x.header_offset,x.compress_size,x.file_size,x.CRC,x.compress_type,x.flag_bits,x.external_attr,list(x.date_time)])
-                if not x.is_dir() and x.filename.lower().endswith(".bag"):
-                    bags.append({"member":x.filename,"compressed_bytes":x.compress_size,
+                if not x.is_dir():
+                    row={"member":x.filename,"compressed_bytes":x.compress_size,
                         "uncompressed_bytes":x.file_size,"crc32":f"{x.CRC:08x}",
-                        "method":x.compress_type})
+                        "method":x.compress_type,"header_offset":x.header_offset}
+                    files.append(row)
+                    if x.filename.lower().endswith(".bag"):bags.append(row)
             return {"archive_bytes":remote.length,"range_transfer_bytes":remote.transferred,
                 "range_requests":remote.requests,"validator":remote.validator,
-                "members":len(seen),"bag_members":bags,
+                "members":len(seen),"bag_members":bags,"file_inventory":files,
                 "directory_fingerprint_sha256":hashlib.sha256(json.dumps(directory,ensure_ascii=True,separators=(",",":")).encode()).hexdigest(),
                 "whole_archive_checksum_verified":False,"member_contents_read":False}
 
