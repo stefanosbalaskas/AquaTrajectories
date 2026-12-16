@@ -1,0 +1,35 @@
+name: Cloud FishSizing encoding prefix probe
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - ".github/workflows/cloud-fishsizing-encoding-prefix.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  encoding:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Execute bounded encoding prefix probe once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Synthetic ROS record parser checks
+        run: python research/segmentation_diagnostics/encoding_prefix.py --self-test
+      - name: Inspect bounded original recording prefix
+        run: |
+          mkdir -p encoding-evidence
+          python research/segmentation_diagnostics/encoding_prefix.py encoding-evidence/encoding.json
+          git rev-parse HEAD > encoding-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-encoding-prefix
+          path: encoding-evidence/
+          if-no-files-found: warn
+          retention-days: 30
