@@ -21,5 +21,5 @@ aqt_habitat_render_gaussians(gaussians, model, image_id,
 Invisibly a list with PNG path and hash, dimensions, rendered and rejected counts, workload and approximation metadata.
 }
 \description{
-Projects anisotropic covariance with the pinhole Jacobian, adds a 0.3 pixel squared covariance floor, uses DC-only colour and front-to-back centre-depth alpha compositing. This is a bounded CPU reference preview, not full OceanXL training, DoG, underwater appearance, occlusion truth or GPU parity.
+Projects anisotropic covariance with the pinhole Jacobian, adds a 0.3 pixel squared covariance floor, uses DC or optional degree-one to degree-three view-dependent colour and front-to-back centre-depth compositing. Optional signed DoG subtracts two independently truncated projected kernels; final RGB is clipped for PNG. This is a bounded CPU reference preview, not full OceanXL training, rasterizer parity, underwater appearance or occlusion truth.
 }

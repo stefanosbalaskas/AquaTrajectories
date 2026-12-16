@@ -2,7 +2,7 @@
 #' Import conventional Gaussian parameters from a PLY scene
 #' @export
 aqt_habitat_read_gaussians <- function(path,frame_id,max_vertices=100000L,
-                                      max_bytes=512*1024^2) {
+                                      max_bytes=512*1024^2,sh_degree=0L,dog=FALSE) {
   bytes<-.aqt_hb_file(path,max_bytes)
   frame_id<-.aqt_hb_string(frame_id,"frame_id")
   max_vertices<-.aqt_hb_number(max_vertices,"max_vertices",1,integer=TRUE)
@@ -10,6 +10,18 @@ aqt_habitat_read_gaussians <- function(path,frame_id,max_vertices=100000L,
   h<-.aqt_hb_ply_header(con)
   fields<-c("x","y","z","f_dc_0","f_dc_1","f_dc_2","opacity",
     paste0("scale_",0:2),paste0("rot_",0:3))
+  sh_degree<-.aqt_hb_number(sh_degree,"sh_degree",0,integer=TRUE)
+  if(sh_degree>3) .aqt_hb_stop("Reference SH degree must be at most three")
+  if(!is.logical(dog)||length(dog)!=1L||is.na(dog)) .aqt_hb_stop("dog must be logical")
+  sh_names<-grep("^f_rest_[0-9]+$",h$names,value=TRUE)
+  sh_n<-length(sh_names)/3
+  if(sh_degree>0) {
+    if(!sh_n %in% c(3,8,15)||sh_n<(sh_degree+1)^2-1 ||
+       !setequal(sh_names,paste0("f_rest_",seq_len(3*sh_n)-1L)))
+      .aqt_hb_stop("Incomplete or unsupported channel-major SH fields")
+    fields<-c(fields,paste0("f_rest_",seq_len(3*sh_n)-1L))
+  }
+  if(dog) fields<-c(fields,"dog_opacity",paste0("dog_scale_",0:2))
   ix<-match(fields,h$names)
   if(anyNA(ix)) .aqt_hb_stop("Conventional 3DGS properties are missing")
   if(h$n>max_vertices || h$n>.Machine$integer.max || length(h$names)>256L)
@@ -50,13 +62,43 @@ aqt_habitat_read_gaussians <- function(path,frame_id,max_vertices=100000L,
   if(any(!is.finite(norm)|norm<=0)) .aqt_hb_stop("Invalid Gaussian quaternion")
   color<-0.5+0.28209479177387814*out[,paste0("f_dc_",0:2),drop=FALSE]
   color[]<-pmax(0,pmin(1,color))
+  sh<-NULL;dog_scale<-NULL;dog_alpha<-NULL
+  if(sh_degree>0) {
+    use<-(sh_degree+1)^2-1
+    sh<-array(0,c(n,use+1L,3L))
+    sh[,1L,]<-out[,paste0("f_dc_",0:2),drop=FALSE]
+    for(ch in seq_len(3L))
+      sh[,seq_len(use)+1L,ch]<-out[,paste0("f_rest_",(ch-1L)*sh_n+seq_len(use)-1L),drop=FALSE]
+  }
+  alpha<-unname(stats::plogis(out[,"opacity"]))
+  if(dog) {
+    dog_scale<-scales*exp(out[,paste0("dog_scale_",0:2),drop=FALSE])
+    dog_alpha<-alpha*unname(stats::plogis(out[,"dog_opacity"]))
+    if(any(!is.finite(dog_scale)|dog_scale<=0)) .aqt_hb_stop("Invalid DoG scales")
+  }
   structure(list(points=out[,1:3,drop=FALSE],scales=scales,
-    rotations=q/norm,alpha=unname(stats::plogis(out[,"opacity"])),
+    rotations=q/norm,alpha=alpha,sh=sh,sh_degree=sh_degree,
+    dog=dog,dog_scale=dog_scale,dog_alpha=dog_alpha,
     color=color,
     frame_id=frame_id,source_sha256=.aqt_hb_sha(path),
     ignored_properties=setdiff(h$names,fields),
-    approximation="conventional Gaussian components, spherical-harmonic DC colour only; no DoG",
+    approximation="bounded CPU Gaussian reference; optional SH and signed DoG",
     physical_validation=FALSE),class="aqt_habitat_gaussians")
+}
+
+# Real orthonormal SH basis in conventional 3DGS order, degree 0--3.
+.aqt_hb_sh_basis <- function(direction,degree) {
+  d<-direction/sqrt(sum(direction^2));x<-d[1L];y<-d[2L];z<-d[3L]
+  a<-1/sqrt(4*pi)
+  if(degree>=1) a<-c(a,sqrt(3/(4*pi))*c(-y,z,-x))
+  if(degree>=2) a<-c(a,sqrt(15/(4*pi))*x*y,-sqrt(15/(4*pi))*y*z,
+    sqrt(5/(16*pi))*(3*z*z-1),-sqrt(15/(4*pi))*x*z,
+    sqrt(15/(16*pi))*(x*x-y*y))
+  if(degree>=3) a<-c(a,-sqrt(35/(32*pi))*y*(3*x*x-y*y),
+    sqrt(105/(4*pi))*x*y*z,-sqrt(21/(32*pi))*y*(5*z*z-1),
+    sqrt(7/(16*pi))*z*(5*z*z-3),-sqrt(21/(32*pi))*x*(5*z*z-1),
+    sqrt(105/(16*pi))*z*(x*x-y*y),-sqrt(35/(32*pi))*x*(x*x-3*y*y))
+  a
 }
 
 #' Render a bounded CPU reference image of conventional Gaussian components
@@ -98,6 +140,18 @@ aqt_habitat_render_gaussians <- function(gaussians,model,image_id,
      !is.numeric(gaussians$alpha)||length(gaussians$alpha)!=n||
      any(!is.finite(gaussians$alpha)|gaussians$alpha<0|gaussians$alpha>1))
     .aqt_hb_stop("Invalid Gaussian arrays")
+  degree<-gaussians$sh_degree
+  if(is.null(degree)) degree<-0L
+  degree<-.aqt_hb_number(degree,"sh_degree",0,integer=TRUE)
+  if(degree>3) .aqt_hb_stop("Reference SH degree must be at most three")
+  if(degree>0 && (!is.numeric(gaussians$sh)||
+      !identical(dim(gaussians$sh),as.integer(c(n,(degree+1)^2,3)))||
+      any(!is.finite(gaussians$sh)))) .aqt_hb_stop("Invalid SH coefficient array")
+  dog<-isTRUE(gaussians$dog)
+  if(dog && (!shape(gaussians$dog_scale,3L)||any(gaussians$dog_scale<=0)||
+      !is.numeric(gaussians$dog_alpha)||length(gaussians$dog_alpha)!=n||
+      any(!is.finite(gaussians$dog_alpha)|gaussians$dog_alpha<0|
+          gaussians$dog_alpha>gaussians$alpha))) .aqt_hb_stop("Invalid DoG arrays")
   xyz<-sweep(p%*%t(im$R_w2c),2L,im$t_w2c,"+")
   if(any(!is.finite(xyz))) .aqt_hb_stop("Nonfinite camera coordinates")
   # Near-to-far centre-depth ordering, no full per-pixel ray ordering.
@@ -119,6 +173,13 @@ aqt_habitat_render_gaussians <- function(gaussians,model,image_id,
     V<-J%*%C%*%t(J)+diag(.3,2L)
     if(any(!is.finite(V))||any(diag(V)<=0)) .aqt_hb_stop("Invalid projected covariance")
     radius<-sigma_cutoff*sqrt(diag(V))
+    if(dog) {
+      Cd<-R%*%diag(gaussians$dog_scale[i,]^2,3L)%*%t(R)
+      Cd<-im$R_w2c%*%Cd%*%t(im$R_w2c)
+      Vd<-J%*%Cd%*%t(J)+diag(.3,2L)
+      if(any(!is.finite(Vd))||any(diag(Vd)<=0)) .aqt_hb_stop("Invalid DoG covariance")
+      radius<-pmax(radius,sigma_cutoff*sqrt(diag(Vd)))
+    }
     lo<-pmax(c(0,0),ceiling(c(u,v)-radius))
     hi<-pmin(c(w-1,h-1),floor(c(u,v)+radius))
     if(any(!is.finite(c(lo,hi)))) .aqt_hb_stop("Nonfinite projected extent")
@@ -132,18 +193,35 @@ aqt_habitat_render_gaussians <- function(gaussians,model,image_id,
     q<-inv[1,1]*dx^2+2*inv[1,2]*dx*dy+inv[2,2]*dy^2
     a<-matrix(ifelse(q<=sigma_cutoff^2,pmin(.99,gaussians$alpha[i]*exp(-q/2)),0),
       length(ys),length(xs))
+    if(dog) {
+      invd<-solve(Vd)
+      qd<-invd[1,1]*dx^2+2*invd[1,2]*dx*dy+invd[2,2]*dy^2
+      ad<-matrix(ifelse(qd<=sigma_cutoff^2,pmin(.99,gaussians$dog_alpha[i]*exp(-qd/2)),0),
+        length(ys),length(xs))
+      a<-a-ad
+    }
+    rgb<-gaussians$color[i,]
+    if(degree>0) {
+      direction<-p[i,]-im$center
+      basis<-.aqt_hb_sh_basis(direction,degree)
+      rgb<-pmax(0,0.5+as.vector(crossprod(basis,matrix(gaussians$sh[i,,],ncol=3L))))
+    }
     yy<-ys+1L;xx<-xs+1L
     T<-trans[yy,xx,drop=FALSE];weight<-T*a
     for(ch in seq_len(3L))
-      image[yy,xx,ch]<-image[yy,xx,ch]+weight*gaussians$color[i,ch]
+      image[yy,xx,ch]<-image[yy,xx,ch]+weight*rgb[ch]
     trans[yy,xx]<-T*(1-a)
+    if(any(!is.finite(trans[yy,xx]))) .aqt_hb_stop("Nonfinite signed transmittance")
     rendered<-rendered+1L
   }
   for(ch in seq_len(3L)) image[,,ch]<-image[,,ch]+trans*background[ch]
+  if(any(!is.finite(image))) .aqt_hb_stop("Nonfinite rendered image")
+  image[]<-pmax(0,pmin(1,image))
   png::writePNG(image,output_path)
   invisible(list(path=output_path,sha256=.aqt_hb_sha(output_path),
     width=w,height=h,n_input=n,n_rendered=rendered,n_behind=behind,n_offscreen=offscreen,
-    pixel_work=work,model="CPU DC-only Gaussian reference preview",
+    pixel_work=work,model="CPU bounded Gaussian reference preview",sh_degree=degree,dog=dog,
+    signed_dog=dog,final_rgb_clipped=TRUE,
     pixel_covariance_floor=.3,alpha_cap=.99,sigma_cutoff=sigma_cutoff,
     ignored_properties=gaussians$ignored_properties,
     oceanxl_renderer_parity=FALSE,physical_validation=FALSE))
