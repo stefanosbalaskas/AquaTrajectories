@@ -66,6 +66,12 @@ jobs:
           fi
           grep -F "Holdout gate failed" habitat-evidence/rejected.log
           python scripts/habitat_field_oracle.py verify habitat-evidence
+      - name: Independent full-image SH and DoG numerical parity
+        shell: bash
+        run: |
+          python scripts/habitat_gaussian_oracle.py prepare habitat-evidence/gaussian-parity
+          Rscript inst/examples/habitat_gaussian_oracle.R habitat-evidence/gaussian-parity
+          python scripts/habitat_gaussian_oracle.py verify habitat-evidence/gaussian-parity
       - name: Measure actual package-test coverage
         shell: bash
         run: |
