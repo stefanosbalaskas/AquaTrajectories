@@ -275,6 +275,9 @@ reference:
       - aqt_habitat_read_ply
       - aqt_habitat_read_gaussians
       - aqt_habitat_render_gaussians
+      - aqt_habitat_body_reconstruct
+      - aqt_habitat_body_metrics
+      - aqt_habitat_physical_gate
       - aqt_habitat_register
       - aqt_habitat_transform_points
       - aqt_habitat_transform_scene

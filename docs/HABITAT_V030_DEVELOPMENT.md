@@ -115,3 +115,29 @@ publish no result directory. Existing output directories are never
 overwritten. The cross-platform synthetic integration exercise is
 scripts/habitat_field_oracle.py; it verifies known-answer output and rejects
 a deliberately corrupted holdout. It does not substitute for field evidence.
+
+
+## Extended development: Gaussian previews, body keypoints and physical gate
+
+The native CPU reference renderer reads conventional Gaussian PLY parameters
+and renders anisotropic projected ellipses with DC-only colour and alpha
+compositing. Its deliberately bounded cost, centre-depth ordering and omitted
+higher harmonics/DoG are not full OceanXL rendering parity.
+
+The dynamic anatomical-keypoint module reconstructs externally reviewed paired
+fish landmarks across declared frames, retains failures due to missingness,
+time skew or weak geometry, and computes only explicitly defined skeleton
+edge lengths. No segmentation, automatic landmark detection, mesh or
+biological identity is inferred.
+
+Use the existing target-trial benchmark and new aqt_habitat_physical_gate()
+to prespecify per-trial RMSE, maximum target error, validity fraction, tank
+and trial support. An externally verified survey and held-out physical
+captures are mandatory for empirical validation. A synthetic pass does not
+satisfy this condition.
+
+The real OceanXL archive CI audit is a distinct workflow that downloads the
+two public archives, checks their published MD5 values, hashes actual
+source models and tests native import of one COLMAP model per scene. It
+uploads aggregate evidence only; it does not redistribute images or models.
+It does not train OceanXL or independently validate physical geometry.
