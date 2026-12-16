@@ -217,3 +217,133 @@ test_that("viewer payload contains complete XYZ arrays including singletons", {
   expect_equal(unlist(x$paths[[1L]][[1L]]),c(10,-4,7))
   unlink(h)
 })
+
+# Boundary regressions against the actual executed-coverage gap ledger.
+test_that("habitat scalar and scene contracts reject malformed inputs", {
+  expect_error(aqt_habitat_scene(data.frame(x=1,y=2,z=3),"f",units="bad"))
+  expect_equal(unname(aqt_habitat_scene(data.frame(x=1,y=2,z=3),"f")$points),
+    matrix(c(1,2,3),1,3))
+  expect_error(aqt_habitat_read_ply("bad","f",max_bytes=0),"max_bytes")
+  expect_error(aqt_habitat_transform_scene(list(),hb_reg()),"Expected")
+  s<-aqt_habitat_scene(matrix(1,1,3),"sfm")
+  s$representation<-"invalid"
+  expect_error(aqt_habitat_transform_scene(s,hb_reg()),"metadata")
+})
+
+test_that("COLMAP malformed camera, image and landmark records fail closed", {
+  d<-hb_colmap();on.exit(unlink(d,recursive=TRUE))
+  cp<-file.path(d,"cameras.txt");ip<-file.path(d,"images.txt")
+  pp<-file.path(d,"points3D.txt")
+  camera<-readLines(cp);image<-readLines(ip);points<-readLines(pp)
+  for(case in list(
+    list("1 PINHOLE 100","Malformed"),
+    list("0 PINHOLE 100 80 40 40 50 40","camera ID"),
+    list("1 PINHOLE 0 80 40 40 50 40","dimensions"),
+    list("1 PINHOLE 100 80 40 50","parameter count"),
+    list("1 PINHOLE 100 80 -40 40 50 40","focal"),
+    list("# none","No COLMAP cameras"),
+    list(rep(camera,2),"Duplicate camera"))) {
+    writeLines(case[[1]],cp)
+    expect_error(aqt_habitat_read_colmap(d,"sfm"),case[[2]])
+  }
+  writeLines(camera,cp)
+  for(case in list(
+    list("1 1 0","Malformed"),
+    list(c(image[2:3],image[2:3]),"Duplicate image"),
+    list(c(image[2],"50 40"),"triples"),
+    list(c(image[2],"50 40 bad"),"point IDs"),
+    list("# none","No COLMAP images"))) {
+    writeLines(case[[1]],ip)
+    expect_error(aqt_habitat_read_colmap(d,"sfm"),case[[2]])
+  }
+  writeLines(c("",image),ip)
+  expect_length(aqt_habitat_read_colmap(d,"sfm")$images,2)
+  writeLines(image,ip)
+  for(case in list(
+    list("1 0 0","Malformed"),
+    list("1 0 0 2 256 0 0 0","colour"),
+    list("1 0 0 2 0 0 0 0 999 0","reference"),
+    list(rep(points[1],2),"Duplicate point"))) {
+    writeLines(case[[1]],pp)
+    expect_error(aqt_habitat_read_colmap(d,"sfm"),case[[2]])
+  }
+})
+
+test_that("PLY header and ASCII payload validation covers malformed records", {
+  p<-tempfile();on.exit(unlink(p))
+  h<-c("ply","format ascii 1.0","element vertex 1",
+    "property float x","property float y","property float z","end_header")
+  for(case in list(
+    list("ply","Incomplete"),
+    list(c("notply",h[-1]),"Not a PLY"),
+    list(c("ply","end_header"),"Incomplete"),
+    list(replace(h,2,"format strange 1.0"),"Unsupported PLY format"),
+    list(replace(h,3,"element vertex"),"Malformed PLY element"),
+    list(replace(h,3,"element face 1"),"Vertex element"),
+    list(append(h,"element vertex 1",after=3),"Duplicate vertex"),
+    list(replace(h,4,"property list uchar int x"),"scalar"),
+    list(append(h,"unknown entry",after=3),"Unsupported PLY header"),
+    list(c(h[1:3],"end_header"),"Missing PLY vertices"),
+    list(replace(h,4,"property float q"),"Missing or duplicate"),
+    list(replace(h,4,"property imaginary x"),"Unsupported scalar"),
+    list(h,"Truncated ASCII"),
+    list(c(h,"1 2"),"Malformed ASCII"))) {
+    writeLines(case[[1]],p)
+    expect_error(aqt_habitat_read_ply(p,"sfm"),case[[2]])
+  }
+  writeLines(c(h[1:3],paste("property float extra",1:257,sep=""),h[4:7],"1"),p)
+  # Construct legal distinct property names to exercise the size gate.
+  writeLines(c(h[1:3],paste0("property float extra",1:257),h[4:7],"1"),p)
+  expect_error(aqt_habitat_read_ply(p,"sfm"),"property budget")
+  for(e in c("little","big")) {
+    con<-file(p,"wb")
+    fmt<-if(e=="little") "binary_little_endian" else "binary_big_endian"
+    writeBin(charToRaw(paste0(paste(c("ply",paste("format",fmt,"1.0"),
+      "element vertex 1","property short x","property uint y",
+      "property char z","end_header"),collapse="\n"),"\n")),con)
+    writeBin(-2L,con,size=2,endian=e)
+    writeBin(65536L,con,size=4,endian=e)
+    writeBin(-3L,con,size=1,endian=e)
+    close(con)
+    expect_equal(unname(aqt_habitat_read_ply(p,"sfm")$points),
+      matrix(c(-2,65536,-3),1,3))
+  }
+})
+
+test_that("registration and projection reject invalid frames and transforms", {
+  s<-hb_landmarks();b<-hb_metric(s)
+  expect_error(aqt_habitat_register(s,b[-1,],1:4,5:7,"sfm","metric","m",1,1),"correspond")
+  expect_error(aqt_habitat_register(s,b,1:3,5:7,"sfm","metric","m",1,1),"indices")
+  expect_error(aqt_habitat_register(s,b,1:4,5:7,"sfm","sfm","m",1,1),"differ")
+  flat<-s;flat[4,]<-c(1,1,0)
+  expect_error(aqt_habitat_register(flat,b,1:4,5:7,"sfm","metric","m",1,1),"span")
+  reg<-hb_reg()
+  expect_error(aqt_habitat_transform_points(s,reg,"sfm",inverse=NA),"inverse")
+  bad<-reg;bad$rotation[1,1]<-99
+  expect_error(aqt_habitat_transform_points(s,bad,"sfm"),"proper")
+  tr<-hb_tracks()
+  scene<-aqt_habitat_scene(matrix(c(10,-5,7),1,3),"metric","m","surface_sample")
+  expect_error(aqt_habitat_proximity(tr,scene,"metric",1,1,allow_proxy=NA),"allow_proxy")
+  one<-aqt_tracks(as.data.frame(tr)[1,,drop=FALSE],"m","tank")
+  expect_equal(aqt_habitat_proximity(one,scene,"metric",1,1)$summary$supported_interval_s,0)
+  p<-hb_colmap();on.exit(unlink(p,recursive=TRUE))
+  model<-aqt_habitat_read_colmap(p,"sfm")
+  expect_error(aqt_habitat_project_tracks(tr,list(),"1",reg,"metric"),"Expected")
+  expect_error(aqt_habitat_project_tracks(tr,model,"1",reg,"wrong"),"registered")
+  expect_error(aqt_habitat_project_tracks(tr,model,"999",reg,"metric"),"Unknown")
+  model$cameras[["1"]]$model<-"SIMPLE_PINHOLE"
+  model$cameras[["1"]]$params<-c(40,50,40)
+  expect_equal(aqt_habitat_project_tracks(tr,model,"1",reg,"metric")$positions$u[1],50)
+  expect_error(aqt_habitat_view_html(scene,tr,"metric",tempfile(),1,max_track_points=1),"budget")
+  expect_error(aqt_habitat_overlay_svg("none",list(),tempfile(),1),"Expected")
+  projection<-aqt_habitat_project_tracks(tr,model,"1",reg,"metric")
+  expect_error(aqt_habitat_overlay_svg("none",projection,tempfile(),NA),"time")
+  if(requireNamespace("png",quietly=TRUE)) {
+    im<-tempfile(fileext=".png");on.exit(unlink(im),add=TRUE)
+    png::writePNG(matrix(.4,2,2),im)
+    expect_error(aqt_habitat_overlay_svg(im,projection,tempfile(),1),"dimensions")
+    png::writePNG(matrix(.4,80,100),im)
+    projection$positions$session_id[1]<-"another"
+    expect_error(aqt_habitat_overlay_svg(im,projection,tempfile(),1),"session")
+  }
+})
