@@ -25,3 +25,11 @@ have succeeded. The pilot can be launched manually, or through an intentional
 single commit touching this README with exact message `Execute qualified
 FishSizing pilot once` (one line). Regular pushes run geometry tests only.
 Large-data intake is now manual-only to avoid duplicate acquisition on edits.
+
+Biological scope: Fish 0 belongs to Dataset A, recorded post-mortem to
+simulate swimming (source Dataset_description.md, pinned upstream commit).
+Do not treat this pilot as live-fish behavioral validation. The separate
+model/calibration preflight must pass before starting the expensive real pilot.
+The preflight loads the pinned segmentation checkpoint, runs one synthetic
+raster and checks actual source-calibration maps and stereo matcher APIs.
+It does not measure fish or establish segmentation quality.

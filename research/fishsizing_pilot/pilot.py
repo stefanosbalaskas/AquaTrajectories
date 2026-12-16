@@ -89,6 +89,7 @@ def mask(model,image):
 
 def analyze(path,intake,out,work,model,weight_hash):
     maps,P,calhash=calibration()
+    if not hasattr(cv2,"ximgproc"):raise RuntimeError("required OpenCV contrib stereo backend absent")
     matcher=cv2.StereoSGBM_create(minDisparity=20,numDisparities=96,blockSize=7,
         P1=8*7**2,P2=24*7**2,disp12MaxDiff=1,uniquenessRatio=25,
         speckleWindowSize=100,speckleRange=2,mode=cv2.STEREO_SGBM_MODE_HH)
@@ -117,7 +118,7 @@ def analyze(path,intake,out,work,model,weight_hash):
     accepted=[r["extent_cm"] for r in rows if r["status"]=="accepted"]
     # Ground truth is revealed only for the descriptive discrepancy calculation.
     manual=intake["reference"]["manual_total_length_cm"]
-    result={"physical_id":"Fish 0","manual_total_length_cm":manual,"planned_frames":len(SAMPLES),
+    result={"physical_id":"Fish 0","biological_context":"Dataset A post-mortem simulated swimming","manual_total_length_cm":manual,"planned_frames":len(SAMPLES),
         "frame_results":rows,"accepted_frames":len(accepted),"independent_fish_n":1,
         "endpoint":"1st-to-99th percentile span along leading 3D PCA axis; not reviewed anatomical total length",
         "median_extent_cm":float(np.median(accepted)) if accepted else None,
