@@ -48,7 +48,7 @@ jobs:
           for d in local-models/*/source; do
             scene="$(basename "$(dirname "$d")")"
             if [ -f "$d/cameras.bin" ]; then
-              python inst/python/habitat_colmap_binary.py "$d" "$d-txt" --max-points 5000000 --max-observations 50000000
+              python inst/python/habitat_colmap_binary.py "$d" "$d-txt" --max-points 5000000 --max-observations 50000000 --geometry-only
               cp "$d-txt/conversion_manifest.json" "real-evidence/$scene-conversion.json"
               d="$d-txt"
             fi

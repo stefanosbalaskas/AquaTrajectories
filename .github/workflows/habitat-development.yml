@@ -52,6 +52,7 @@ jobs:
         run: |
           python scripts/habitat_oracle.py prepare habitat-evidence
           python inst/python/habitat_colmap_binary.py habitat-evidence/binary_fixture habitat-evidence/converted
+          python inst/python/habitat_colmap_binary.py habitat-evidence/binary_fixture habitat-evidence/converted_geometry --geometry-only
           Rscript inst/examples/habitat_demo.R habitat-evidence
           python scripts/habitat_oracle.py verify habitat-evidence
       - name: End-to-end local field workflow (known truth and rejected holdout)

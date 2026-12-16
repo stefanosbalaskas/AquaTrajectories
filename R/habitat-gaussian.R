@@ -51,7 +51,7 @@ aqt_habitat_read_gaussians <- function(path,frame_id,max_vertices=100000L,
   color<-0.5+0.28209479177387814*out[,paste0("f_dc_",0:2),drop=FALSE]
   color[]<-pmax(0,pmin(1,color))
   structure(list(points=out[,1:3,drop=FALSE],scales=scales,
-    rotations=q/norm,alpha=stats::plogis(out[,"opacity"]),
+    rotations=q/norm,alpha=unname(stats::plogis(out[,"opacity"])),
     color=color,
     frame_id=frame_id,source_sha256=.aqt_hb_sha(path),
     ignored_properties=setdiff(h$names,fields),

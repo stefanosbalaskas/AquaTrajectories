@@ -65,6 +65,18 @@ def verify(root):
     for a,b in zip(xyz(binary[0]),(0,0,2)):close(a,b)
     manifest=json.loads((root/"converted"/"conversion_manifest.json").read_text())
     equal(manifest["counts"],{"cameras":1,"images":1,"points":1,"observations":1,"track_references":1})
+    geom=root/"converted_geometry"
+    gm=json.loads((geom/"conversion_manifest.json").read_text())
+    equal(gm["geometry_only"],True)
+    equal(gm["observation_rows_retained"],False)
+    equal(gm["point_track_references_retained"],False)
+    equal(gm["counts"],manifest["counts"])
+    equal(gm["source_sha256"],manifest["source_sha256"])
+    equal((geom/"images.txt").read_text().splitlines()[1],"")
+    equal(len((geom/"points3D.txt").read_text().split()),8)
+    equal((geom/"points3D.txt").read_text().split()[0],"9007199254740997")
+    for name,value in gm["output_sha256"].items():
+        equal(hashlib.sha256((geom/name).read_bytes()).hexdigest(),value)
     for name,value in manifest["source_sha256"].items():
         equal(hashlib.sha256((root/"binary_fixture"/name).read_bytes()).hexdigest(),value)
     for name,value in manifest["output_sha256"].items():

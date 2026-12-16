@@ -75,7 +75,7 @@ def sha256(path):
     return h.hexdigest()
 
 def convert(source, output, max_bytes=512*1024**2, max_points=2_000_000,
-            max_observations=20_000_000, max_images=100_000):
+            max_observations=20_000_000, max_images=100_000, geometry_only=False):
     source, output = pathlib.Path(source), pathlib.Path(output)
     if min(max_bytes,max_points,max_observations,max_images) < 1:
         raise ValueError("budgets must be positive")
@@ -116,7 +116,10 @@ def convert(source, output, max_bytes=512*1024**2, max_points=2_000_000,
                 dst.write(f"{image} {numbers(rec[1:8])} {camera} {name}\n")
                 for j in range(n):
                     x,y,point=take(src,"ddQ")
-                    dst.write(("" if j==0 else " ")+numbers((x,y))+" "+str(-1 if point==2**64-1 else point))
+                    if not math.isfinite(x) or not math.isfinite(y):
+                        raise ValueError("nonfinite numeric observation")
+                    if not geometry_only:
+                        dst.write(("" if j==0 else " ")+numbers((x,y))+" "+str(-1 if point==2**64-1 else point))
                 dst.write("\n")
             eof(src)
         with paths["points3D"].open("rb") as src,(stage/"points3D.txt").open("w",encoding="utf-8",newline="\n") as dst:
@@ -134,7 +137,8 @@ def convert(source, output, max_bytes=512*1024**2, max_points=2_000_000,
                     image,idx=take(src,"II")
                     if image not in image_counts or idx>=image_counts[image]:
                         raise ValueError("invalid point-to-image reference")
-                    dst.write(f" {image} {idx}")
+                    if not geometry_only:
+                        dst.write(f" {image} {idx}")
                 dst.write("\n")
             eof(src)
         if not camera_ids or not image_counts or not point_ids:
@@ -145,6 +149,9 @@ def convert(source, output, max_bytes=512*1024**2, max_points=2_000_000,
             "output_sha256":{n+".txt":sha256(stage/(n+".txt")) for n in NAMES},
             "counts":{"cameras":len(camera_ids),"images":len(image_counts),
                       "points":len(point_ids),"observations":observations,"track_references":tracks},
+            "geometry_only":geometry_only,
+            "observation_rows_retained":not geometry_only,
+            "point_track_references_retained":not geometry_only,
             "physical_validation":False,
             "full_observation_bijection_checked":False,
         }
@@ -163,8 +170,9 @@ def main():
     p.add_argument("--max-points",type=int,default=2_000_000)
     p.add_argument("--max-observations",type=int,default=20_000_000)
     p.add_argument("--max-images",type=int,default=100_000)
+    p.add_argument("--geometry-only",action="store_true",help="Validate and count all source observations and track references, omit them from derivative text")
     a=p.parse_args()
-    print(json.dumps(convert(a.source,a.output,a.max_bytes,a.max_points,a.max_observations,a.max_images),indent=2))
+    print(json.dumps(convert(a.source,a.output,a.max_bytes,a.max_points,a.max_observations,a.max_images,a.geometry_only),indent=2))
 
 if __name__=="__main__":
     main()

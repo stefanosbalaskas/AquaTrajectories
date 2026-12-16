@@ -4,10 +4,14 @@ args<-commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)==3L)
 model<-aqt_habitat_read_colmap(args[1L],args[2L],max_points=5000000L)
 p<-model$points
+manifest_file<-file.path(args[1L],"conversion_manifest.json")
+conversion<-if(file.exists(manifest_file))jsonlite::read_json(manifest_file,simplifyVector=TRUE) else NULL
+if(!is.null(conversion))stopifnot(conversion$counts$points==nrow(p),
+  conversion$counts$images==length(model$images),conversion$counts$cameras==length(model$cameras))
 centers<-do.call(rbind,lapply(model$images,function(im)im$center))
 rot_error<-vapply(model$images,function(im)
   max(abs(crossprod(im$R_w2c)-diag(3))),0.0)
-out<-list(scene=args[2L],cameras=length(model$cameras),
+out<-list(scene=args[2L],conversion=conversion,cameras=length(model$cameras),
   images=length(model$images),points=nrow(p),
   camera_models=as.list(table(vapply(model$cameras,function(x)x$model,""))),
   point_coordinate_range=apply(model$scene$points,2,range),
