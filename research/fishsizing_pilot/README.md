@@ -19,3 +19,9 @@ population performance from one fish. Native aquaTrajectories DLT and
 independent rectified disparity coordinates must agree on accepted matches.
 No tuning to the reference, no model/video/point data artifacts. If no frames
 pass, report no estimate; this is a valid negative result.
+
+Execution gate: prior selective intake run 49883889946 or 49885267342 must
+have succeeded. The pilot can be launched manually, or through an intentional
+single commit touching this README with exact message `Execute qualified
+FishSizing pilot once` (one line). Regular pushes run geometry tests only.
+Large-data intake is now manual-only to avoid duplicate acquisition on edits.

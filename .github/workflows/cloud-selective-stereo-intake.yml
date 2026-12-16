@@ -1,11 +1,5 @@
 name: Cloud selective FishSizing stereo intake
 on:
-  push:
-    branches: [research/cloud-validation-v030]
-    paths:
-      - "research/remote_zip/selective_bag_intake.py"
-      - "research/remote_zip/test_selective_bag_intake.py"
-      - ".github/workflows/cloud-selective-stereo-intake.yml"
   workflow_dispatch:
 permissions:
   contents: read

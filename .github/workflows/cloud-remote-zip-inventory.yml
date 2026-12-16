@@ -3,7 +3,8 @@ on:
   push:
     branches: [research/cloud-validation-v030]
     paths:
-      - "research/remote_zip/**"
+      - "research/remote_zip/range_inventory.py"
+      - "research/remote_zip/test_range_inventory.py"
       - ".github/workflows/cloud-remote-zip-inventory.yml"
   workflow_dispatch:
 permissions:
