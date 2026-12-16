@@ -134,7 +134,7 @@ def audit_rosbag(path):
             "max_observed_pair_skew_ms":max(skew) if skew else None,
             "clock_independently_verified":False}
 
-def run(out):
+def run(out,after_intake=None):
     ref=verify_source_record()
     record,archive,member=TARGETS[0];meta=file_meta(record,archive)
     a=probe_once(record,archive,member);b=probe_once(record,archive,member)
@@ -171,6 +171,7 @@ def run(out):
         out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
         result["rosbag"]=audit_rosbag(path)
         out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        if after_intake is not None:after_intake(path,result)
     print("AQT_FISHSIZING_SELECTIVE_STEREO_INTAKE_PASS",content["uncompressed_bytes"],"bytes")
 
 if __name__=="__main__":

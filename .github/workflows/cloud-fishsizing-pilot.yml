@@ -1,0 +1,56 @@
+name: Cloud FishSizing bounded length pilot
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/fishsizing_pilot/**"
+      - ".github/workflows/cloud-fishsizing-pilot.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy==2.2.6
+      - run: python research/fishsizing_pilot/test_geometry.py
+  pilot:
+    if: github.event_name == 'workflow_dispatch'
+    needs: geometry-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("jsonlite","digest"))'
+      - run: R CMD INSTALL .
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - run: python -m pip install numpy==2.2.6 PyYAML==6.0.2 rosbags==0.10.11 ultralytics==8.4.28 opencv-contrib-python==4.12.0.88
+      - name: Bounded real recording pilot
+        env:
+          TMPDIR: ${{ runner.temp }}
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/aqt-yolo-config
+          WANDB_MODE: disabled
+        run: |
+          python research/fishsizing_pilot/pilot.py pilot-evidence
+          python -m pip freeze > pilot-evidence/python-requirements.txt
+          git rev-parse HEAD > pilot-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-bounded-pilot
+          path: pilot-evidence/
+          if-no-files-found: warn
+          retention-days: 30
