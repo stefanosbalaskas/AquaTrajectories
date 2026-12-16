@@ -37,7 +37,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Execute qualified FishSizing pilot once'
     needs: geometry-tests
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     concurrency:
       group: fishsizing-bounded-pilot
       cancel-in-progress: false
@@ -50,12 +50,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          passed=false
-          for run_id in 49883889946 49885267342; do
-            result=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$run_id" --jq '.conclusion')
-            if [ "$result" = "success" ]; then passed=true; fi
-          done
-          test "$passed" = true
+          intake=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/49883889946" --jq '.conclusion')
+          test "$intake" = "success"
           preflight=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/49887813763" --jq '.conclusion')
           test "$preflight" = "success"
       - uses: actions/setup-python@v5

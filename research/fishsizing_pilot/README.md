@@ -33,3 +33,15 @@ model/calibration preflight must pass before starting the expensive real pilot.
 The preflight loads the pinned segmentation checkpoint, runs one synthetic
 raster and checks actual source-calibration maps and stereo matcher APIs.
 It does not measure fish or establish segmentation quality.
+
+## Executed prerequisites
+
+Intake 49883889946 passed, 2,228,761,641 bytes, CRC32 996dd5a3,
+SHA256 5b4fcb3e099ebe7fa946f3a94bef87855b29aeef2d75626a62fcc30748c6b374.
+485 images per camera, 30/30 initial header-time pairs within 20 ms,
+median 0.502735 ms and maximum 3.162953 ms. Preflight 49887813763 passed
+actual checkpoint load, rectification and disparity API tests, 600
+known-answer depths; native fixture 49887940165 passed 3000 coordinate
+comparisons. The single real pilot is now authorized. Reacquired member,
+checkpoint and calibration must match prior verified hashes exactly.
+No sampling, estimator or acceptance threshold is changed.

@@ -88,7 +88,11 @@ def mask(model,image):
     return m
 
 def analyze(path,intake,out,work,model,weight_hash):
+    if intake["member_integrity"]["sha256"]!="5b4fcb3e099ebe7fa946f3a94bef87855b29aeef2d75626a62fcc30748c6b374":
+        raise ValueError("recording differs from verified intake")
     maps,P,calhash=calibration()
+    if calhash!={"left":"455cad0870f9f14250aff032bc3894899cee224c09700670206f38c247def138","right":"d9cace325f54c078b6b88cc43afadf85a50661be3cd6b8e906d0d9c3eda79ae3"}:
+        raise ValueError("calibration differs from qualified preflight")
     if not hasattr(cv2,"ximgproc"):raise RuntimeError("required OpenCV contrib stereo backend absent")
     matcher=cv2.StereoSGBM_create(minDisparity=20,numDisparities=96,blockSize=7,
         P1=8*7**2,P2=24*7**2,disp12MaxDiff=1,uniquenessRatio=25,
@@ -142,6 +146,7 @@ def main(out):
     torch.set_num_threads(2);cv2.setNumThreads(1)
     with tempfile.TemporaryDirectory(prefix="aqt-pilot-") as d:
         work=pathlib.Path(d);w=work/"last.pt";h=weights(w)
+        if h!="7d1e41de1b55c0c3b7cccd4a17547fa547b34ad53a3a7a0132f58b2b008c55ad":raise ValueError("checkpoint differs from qualified preflight")
         model=YOLO(str(w),task="segment")
         run(out/"intake.json",after_intake=lambda p,r:analyze(p,r,out,work,model,h))
 if __name__=="__main__":
