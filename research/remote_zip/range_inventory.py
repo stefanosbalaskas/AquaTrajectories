@@ -7,6 +7,7 @@ Uses Python zipfile's ZIP64 support through a seekable remote file.
 import argparse
 import collections
 import io
+import hashlib
 import json
 import pathlib
 import re
@@ -15,12 +16,13 @@ import urllib.request
 import zipfile
 
 class RemoteZip(io.RawIOBase):
-    def __init__(self,url,max_transfer=32*1024**2,block_size=256*1024,max_cache=8):
+    def __init__(self,url,max_transfer=32*1024**2,block_size=256*1024,max_cache=8,inventory_without_validator=False):
         super().__init__()
         self.url=url;self.budget=max_transfer;self.block_size=block_size
         self.max_cache=max_cache;self.cache=collections.OrderedDict()
         self.transferred=0;self.pos=0;self.requests=0;self.length=None
-        self.validator=None
+        self.validator=None;self.inventory_without_validator=inventory_without_validator
+        self.validator_initialized=False
         self._request(0,0)
     def readable(self):return True
     def seekable(self):return True
@@ -34,7 +36,7 @@ class RemoteZip(io.RawIOBase):
         if size<1 or self.transferred+size>self.budget or self.requests>=4096:
             raise ValueError("remote transfer/request budget exceeded")
         headers={"Range":f"bytes={start}-{end}","Accept-Encoding":"identity","User-Agent":"AquaTrajectories-range-audit"}
-        if self.validator:headers["If-Range"]=self.validator[1]
+        if self.validator and self.validator[0]!="absent":headers["If-Range"]=self.validator[1]
         req=urllib.request.Request(self.url,headers=headers)
         self.requests+=1
         with urllib.request.urlopen(req,timeout=40) as response:
@@ -50,9 +52,10 @@ class RemoteZip(io.RawIOBase):
             etag=response.headers.get("ETag")
             if etag and not etag.startswith("W/"):validator=("ETag",etag)
             elif response.headers.get("Last-Modified"):validator=("Last-Modified",response.headers["Last-Modified"])
+            elif self.inventory_without_validator:validator=("absent",None)
             else:raise ValueError("no stable remote object validator")
-            if self.validator and validator!=self.validator:raise ValueError("remote object validator changed")
-            self.validator=validator
+            if self.validator_initialized and validator!=self.validator:raise ValueError("remote object validator changed")
+            self.validator=validator;self.validator_initialized=True
             # Account for the exact requested bytes even when response is short.
             self.transferred+=size
             data=response.read(size+1)
@@ -76,15 +79,16 @@ class RemoteZip(io.RawIOBase):
             out.extend(buf[offset:offset+take]);self.pos+=take;n-=take
         return bytes(out)
 
-def inventory(url,max_transfer=32*1024**2):
-    with RemoteZip(url,max_transfer=max_transfer) as remote:
+def inventory(url,max_transfer=32*1024**2,inventory_without_validator=False):
+    with RemoteZip(url,max_transfer=max_transfer,inventory_without_validator=inventory_without_validator) as remote:
         with zipfile.ZipFile(remote) as z:
-            seen=set();bags=[]
+            seen=set();bags=[];directory=[]
             for x in z.infolist():
                 p=pathlib.PurePosixPath(x.filename)
                 if p.is_absolute() or ".." in p.parts or "\\" in x.filename or x.filename in seen:
                     raise ValueError("unsafe or duplicate ZIP path")
                 seen.add(x.filename)
+                directory.append([x.filename,x.header_offset,x.compress_size,x.file_size,x.CRC,x.compress_type,x.flag_bits,x.external_attr,list(x.date_time)])
                 if not x.is_dir() and x.filename.lower().endswith(".bag"):
                     bags.append({"member":x.filename,"compressed_bytes":x.compress_size,
                         "uncompressed_bytes":x.file_size,"crc32":f"{x.CRC:08x}",
@@ -92,6 +96,7 @@ def inventory(url,max_transfer=32*1024**2):
             return {"archive_bytes":remote.length,"range_transfer_bytes":remote.transferred,
                 "range_requests":remote.requests,"validator":remote.validator,
                 "members":len(seen),"bag_members":bags,
+                "directory_fingerprint_sha256":hashlib.sha256(json.dumps(directory,ensure_ascii=True,separators=(",",":")).encode()).hexdigest(),
                 "whole_archive_checksum_verified":False,"member_contents_read":False}
 
 # Known version records. Discover additional explicit related identifiers from
@@ -115,9 +120,26 @@ def audit(record):
         if not name or "/" in name or "\\" in name:raise ValueError("invalid archive key")
         url=f"https://zenodo.org/records/{record}/files/"+urllib.parse.quote(name,safe="")+"?download=1"
         try:
-            inv=inventory(url)
+            # Only directory metadata, never member bytes, may use the
+            # weaker repeated-read mode for immutable version records.
+            if not isinstance(item.get("checksum"),str) or not re.fullmatch(r"md5:[a-f0-9]{32}",item["checksum"]):
+                raise ValueError("missing published version checksum")
+            inv=inventory(url,max_transfer=16*1024**2,inventory_without_validator=True)
             if int(item["size"])!=inv["archive_bytes"]:raise ValueError("published archive length mismatch")
-            inv.update({"name":name,"published_checksum":item.get("checksum"),"url":url})
+            if inv["validator"][0]=="absent":
+                repeat=inventory(url,max_transfer=16*1024**2,inventory_without_validator=True)
+                if repeat["validator"]!=inv["validator"] or repeat["archive_bytes"]!=inv["archive_bytes"] or repeat["directory_fingerprint_sha256"]!=inv["directory_fingerprint_sha256"]:
+                    raise ValueError("independent directory inventory mismatch")
+                inv["range_transfer_bytes"]+=repeat["range_transfer_bytes"]
+                inv["range_requests"]+=repeat["range_requests"]
+                inv["identity_evidence"]="two matching directory reads; version metadata only; HTTP validator absent"
+            else:inv["identity_evidence"]="stable HTTP object validator and version metadata"
+            after=record_meta(record)
+            matches=[x for x in after.get("files",[]) if x.get("key")==name]
+            if len(matches)!=1 or any(matches[0].get(k)!=item.get(k) for k in ("key","size","checksum","id")):
+                raise ValueError("version file metadata changed")
+            inv.update({"name":name,"published_checksum":item.get("checksum"),"url":url,
+                "version_metadata_rechecked":True,"member_extraction_authorized_by_inventory":False})
             result["archives"].append(inv)
         except (ValueError,OSError,zipfile.BadZipFile) as e:
             result["failures"].append({"name":name,"reason":str(e)})

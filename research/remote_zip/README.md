@@ -12,3 +12,11 @@ independently verified FishSizing metadata and calibration, and verify extracted
 member CRC and SHA-256 before any analysis. The initial workflow only lists
 members and never extracts video bytes. Test fixtures use a genuine ZIP served
 by a local HTTP server, including rejected range, version change and budget.
+
+Zenodo versioned files may omit HTTP validators. For inventory only, the
+reader can perform two independent directory reads under a combined 32 MiB
+cap, require identical directory fingerprints and unchanged published file
+metadata before/after, and mark the HTTP validator absent. This is weaker
+than authenticated complete-file verification; it authorizes no extraction
+or empirical result. The strict remote reader default still rejects missing
+validators.

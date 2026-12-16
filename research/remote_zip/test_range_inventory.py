@@ -15,7 +15,7 @@ class Handler(BaseHTTPRequestHandler):
         a,b=map(int,self.headers["Range"][6:].split("-"))
         self.send_response(206)
         self.send_header("Content-Range",f"bytes {a}-{b}/{len(blob)}")
-        self.send_header("ETag",'"changed"' if self.server.changed else '"fixture-v1"')
+        if not self.server.no_validator:self.send_header("ETag",'"changed"' if self.server.changed else '"fixture-v1"')
         self.send_header("Content-Length",str(b-a+1));self.end_headers()
         self.wfile.write(blob[a:b+1])
 
@@ -26,7 +26,7 @@ class RangeTest(unittest.TestCase):
             z.writestr("a/video.bag",b"x"*1024*1024)
             z.writestr("b/calibration.yaml","test")
         self.server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
-        self.server.blob=buf.getvalue();self.server.ignore=False;self.server.changed=False
+        self.server.blob=buf.getvalue();self.server.ignore=False;self.server.changed=False;self.server.no_validator=False
         self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start()
         self.url=f"http://127.0.0.1:{self.server.server_port}/fixture.zip"
     def tearDown(self):
@@ -44,6 +44,14 @@ class RangeTest(unittest.TestCase):
         with RemoteZip(self.url) as x:
             self.server.changed=True
             with self.assertRaisesRegex(ValueError,"validator"):x.read(1)
+    def test_missing_validator_is_inventory_only(self):
+        self.server.no_validator=True
+        with self.assertRaisesRegex(ValueError,"stable remote"):RemoteZip(self.url)
+        a=inventory(self.url,inventory_without_validator=True)
+        b=inventory(self.url,inventory_without_validator=True)
+        self.assertEqual(a["validator"],("absent",None))
+        self.assertEqual(a["directory_fingerprint_sha256"],b["directory_fingerprint_sha256"])
+        self.assertFalse(a["member_contents_read"])
     def test_budget(self):
         with self.assertRaisesRegex(ValueError,"budget"):
             with RemoteZip(self.url,max_transfer=32) as x:x.read(1)
