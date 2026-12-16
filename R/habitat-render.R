@@ -66,7 +66,11 @@ aqt_habitat_overlay_svg <- function(image_path,projection,output_path,time_s,
   if(nrow(d)>10000L) .aqt_hb_stop("Overlay point budget exceeded")
   raw<-readBin(image_path,"raw",n=as.integer(nbytes))
   if(length(raw)!=nbytes) .aqt_hb_stop("Incomplete PNG read")
-  b64<-jsonlite::base64_enc(raw)
+  # XML attribute normalization must not introduce whitespace into a data URI.
+  b64<-gsub("[[:space:]]", "", jsonlite::base64_enc(raw))
+  if(!grepl("^[A-Za-z0-9+/]+={0,2}$",b64) ||
+     nchar(b64,type="bytes")!=4*ceiling(length(raw)/3))
+    .aqt_hb_stop("Invalid PNG base64 encoding")
   dots<-sprintf('<circle cx="%.8f" cy="%.8f" r="4" fill="#ffb000" stroke="#111" stroke-width="1"/>',d$u,d$v)
   svg<-c(sprintf('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="%d" height="%d" viewBox="0 0 %d %d">',w,h,w,h),
     '<title>Projected observations; occlusion and image timing not verified</title>',
