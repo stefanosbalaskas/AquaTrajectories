@@ -64,7 +64,7 @@ aqt_habitat_overlay_svg <- function(image_path,projection,output_path,time_s,
   .aqt_hb_string(session_id,"session_id")
   d<-d[d$session_id==session_id & d$in_frame & abs(d$time_s-time_s)<=tolerance_s,,drop=FALSE]
   if(nrow(d)>10000L) .aqt_hb_stop("Overlay point budget exceeded")
-  raw<-readBin(image_path,"raw",n=as.integer(nbytes))
+  raw<-.aqt_habitat_read_bin(image_path,"raw",n=as.integer(nbytes))
   if(length(raw)!=nbytes) .aqt_hb_stop("Incomplete PNG read")
   # XML attribute normalization must not introduce whitespace into a data URI.
   b64<-gsub("[[:space:]]", "", jsonlite::base64_enc(raw))

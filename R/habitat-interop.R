@@ -207,7 +207,7 @@ aqt_habitat_read_colmap <- function(directory,frame_id,max_points=2000000L,
 .aqt_hb_ply_header <- function(con) {
   lines <- character(); total<-0L; bytes<-raw()
   repeat {
-    b <- readBin(con,"raw",1L);total<-total+1L
+    b <- .aqt_habitat_read_bin(con,"raw",1L);total<-total+1L
     if(!length(b) || total>65536L) .aqt_hb_stop("Incomplete or oversized PLY header")
     if(b==as.raw(10L)) {
       line <- sub("\\r$","",rawToChar(bytes))
@@ -255,7 +255,7 @@ aqt_habitat_read_colmap <- function(directory,frame_id,max_points=2000000L,
 }
 .aqt_hb_ply_decode <- function(raw,type,size,endian) {
   if(type %in% c("float","float32","double","float64"))
-    return(readBin(raw,"double",n=length(raw)/size,size=size,endian=endian))
+    return(.aqt_habitat_read_bin(raw,"double",n=length(raw)/size,size=size,endian=endian))
   b <- matrix(as.integer(raw),nrow=size)
   if(endian=="big") b<-b[rev(seq_len(size)),,drop=FALSE]
   v <- as.vector(crossprod(256^(seq_len(size)-1L),b))
@@ -301,7 +301,7 @@ aqt_habitat_read_ply <- function(path,frame_id,units="arbitrary",
                     k,m,byrow=TRUE)
       p[start:(start+k-1L),] <- mat[,xyz,drop=FALSE]
     } else {
-      raw <- readBin(con,"raw",n=k*row_bytes)
+      raw <- .aqt_habitat_read_bin(con,"raw",n=k*row_bytes)
       if(length(raw)!=k*row_bytes) .aqt_hb_stop("Truncated binary PLY")
       b <- matrix(raw,nrow=row_bytes)
       endian <- if(h$format=="binary_little_endian") "little" else "big"
@@ -319,3 +319,6 @@ aqt_habitat_read_ply <- function(path,frame_id,units="arbitrary",
     ignored_non_xyz=TRUE,mesh_faces_used=FALSE)
   scene
 }
+
+# Internal I/O seam for deterministic short-read fault injection.
+.aqt_habitat_read_bin <- function(...) base::readBin(...)

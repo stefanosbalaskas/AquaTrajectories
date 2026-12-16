@@ -22,7 +22,7 @@ test_that("a short binary read after the initial size check is rejected", {
   testthat::with_mocked_bindings({
     expect_error(aqt_habitat_read_ply(p,"scene"),"Truncated binary PLY")
     expect_error(aqt_habitat_read_gaussians(p,"scene"),"Truncated Gaussian binary payload")
-  },readBin=short_read,.package="aquaTrajectories")
+  },.aqt_habitat_read_bin=short_read,.package="aquaTrajectories")
 })
 
 test_that("degenerate numerical scale and empty metric trajectories fail closed", {
@@ -84,7 +84,7 @@ test_that("overlay and viewer reject truncated reads and corrupt encoded payload
   out<-file.path(d,"out.svg")
   testthat::with_mocked_bindings({
     expect_error(aqt_habitat_overlay_svg(p,projection,out,0),"Incomplete PNG read")
-  },readBin=function(con,what,n=1L,...) {
+  },.aqt_habitat_read_bin=function(con,what,n=1L,...) {
     x<-base::readBin(con,what,n=n,...)
     if(identical(what,"raw") && n>1L && length(x)) x[-length(x)] else x
   },.package="aquaTrajectories")

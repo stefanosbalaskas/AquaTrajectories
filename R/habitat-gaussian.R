@@ -42,7 +42,7 @@ aqt_habitat_read_gaussians <- function(path,frame_id,max_vertices=100000L,
         k,m,byrow=TRUE)
       out[rows,]<-val[,ix,drop=FALSE]
     } else {
-      raw<-readBin(con,"raw",n=k*stride)
+      raw<-.aqt_habitat_read_bin(con,"raw",n=k*stride)
       if(length(raw)!=k*stride) .aqt_hb_stop("Truncated Gaussian binary payload")
       raw<-matrix(raw,nrow=stride)
       endian<-if(h$format=="binary_little_endian")"little" else "big"
