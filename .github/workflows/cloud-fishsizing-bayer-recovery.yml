@@ -1,0 +1,47 @@
+name: Cloud FishSizing Bayer recovery
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - ".github/workflows/cloud-fishsizing-bayer-recovery.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Execute bounded Bayer recovery once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: fishsizing-bounded-pilot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - run: python -m pip install numpy==2.2.6 PyYAML==6.0.2 rosbags==0.10.11 ultralytics==8.4.28 opencv-python==4.12.0.88 matplotlib==3.10.1
+      - name: Known-answer colour reconstruction and parser qualification
+        run: |
+          python research/bayer_recovery/decode.py
+          python research/segmentation_diagnostics/encoding_prefix.py --self-test
+          python -m py_compile research/bayer_recovery/*.py
+      - name: Paired inference on verified 32 MiB recording prefix
+        env:
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/aqt-yolo-config
+          WANDB_MODE: disabled
+        run: |
+          mkdir -p "$YOLO_CONFIG_DIR"
+          python research/bayer_recovery/experiment.py bayer-evidence
+          python -m pip freeze > bayer-evidence/python-requirements.txt
+          git rev-parse HEAD > bayer-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-bayer-recovery
+          path: bayer-evidence/
+          if-no-files-found: warn
+          retention-days: 30
