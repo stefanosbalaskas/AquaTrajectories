@@ -28,6 +28,7 @@ jobs:
         run: |
           python research/bayer_recovery/decode.py
           python research/segmentation_diagnostics/encoding_prefix.py --self-test
+          python research/bayer_recovery/test_prefix.py
           python -m py_compile research/bayer_recovery/*.py
       - name: Paired inference on verified 32 MiB recording prefix
         env:
