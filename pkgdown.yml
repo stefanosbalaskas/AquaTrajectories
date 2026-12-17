@@ -7,6 +7,7 @@ articles:
   articles/aquaTrajectories: aquaTrajectories.html
   articles/behavioural-models: behavioural-models.html
   articles/capabilities-and-validation: capabilities-and-validation.html
+  articles/cloud-validation: cloud-validation.html
   articles/experiment-starter-kit: experiment-starter-kit.html
   articles/experimental-design: experimental-design.html
   articles/five-figure-workbook: five-figure-workbook.html
@@ -31,7 +32,7 @@ articles:
   articles/video-tracking: video-tracking.html
   articles/visualization-gallery: visualization-gallery.html
   articles/workflows-atlas: workflows-atlas.html
-last_built: 2026-11-21T22:45Z
+last_built: 2026-12-17T10:18Z
 urls:
   reference: https://stefanosbalaskas.github.io/AquaTrajectories/reference
   article: https://stefanosbalaskas.github.io/AquaTrajectories/articles

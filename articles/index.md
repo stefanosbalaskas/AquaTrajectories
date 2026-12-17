@@ -75,6 +75,12 @@
   analytical replay, and independent biological and physical validation
   boundaries.
 
+- [Cloud validation and habitat
+  development](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.md):
+
+  Version-specific software qualification, paired FishSizing
+  segmentation evidence, and explicit physical-measurement limitations.
+
 ### From pixels to trajectories
 
 - [Fish video tracking and time-faithful data

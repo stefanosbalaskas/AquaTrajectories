@@ -16,6 +16,14 @@ replay**, and both from biological or physical validation.
 
 **M10 frozen-input R replay**65/65 R–Python comparisons · Windows
 
+> **Development evidence (17 December 2026):** The separate [cloud
+> validation and habitat development
+> dashboard](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.md)
+> reports 205 development exports, exact-source coverage qualification,
+> 48 paired CPU inferences and the negative 0/6 physical-reference
+> stereo outcome. The released-version evidence below is intentionally
+> unchanged.
+
 ### 1. What the exact v0.2.1 source release establishes
 
 The released source archive passed strict `R CMD check` without errors,

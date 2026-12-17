@@ -17,8 +17,8 @@ lab](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.md)[
 your
 experiment](https://stefanosbalaskas.github.io/AquaTrajectories/articles/plan-your-experiment.md)
 
-v0.2.1 · 188 documented R exports15 reference categories100% measured R
-expression coverageLinux · Windows · macOS qualified
+v0.2.1 · 188 documented R exports15 reference categories in v0.2.1100%
+measured R expression coverageLinux · Windows · macOS qualified
 
 **Current software:** The [AquaTrajectories v0.2.1 GitHub
 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
@@ -65,6 +65,42 @@ source provenance and
 limitations](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md).
 Released v0.2.1 coverage and qualification do not transfer to
 development code.
+
+## Explore the development research
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.md)
+
+Development · empirical evidence
+
+### Cloud validation and habitat research
+
+48 actual paired CPU inferences, source hashes and a transparent
+negative physical-reference result.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_scene.md)
+
+Development · scene analysis
+
+### Underwater habitat interoperability
+
+Point scenes, holdout registration, proximity, Gaussian previews and
+reviewed anatomical geometry.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.md)
+
+Development · API
+
+### 205 documented R functions
+
+Explore the complete development reference, including 17 habitat
+additions; released v0.2.1 has 188 exports.
+
+![Bilateral segmentation eligibility in six stereo pairs increased from
+2/6 in baseline to 5/6 in configuration D; final physical acceptance was
+0/6.](cloud-validation-eligibility.svg)
+
+Actual same-specimen exploratory segmentation experiment, not labelled
+detection or physical measurement accuracy.
 
 ## Evidence safeguards — know what your trajectory data can support
 
@@ -121,8 +157,8 @@ manifests from a source-linked synthetic research example.
 
 [Read the evidence-safeguards
 guide](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md)[Browse
-all 188 released
-functions](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)[View
+the development reference (205
+functions)](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)[View
 verified
 implementation](https://github.com/stefanosbalaskas/AquaTrajectories/pull/109)
 
@@ -449,7 +485,7 @@ analysis](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstar
 **Explore**[Complete workflow
 atlas](https://stefanosbalaskas.github.io/AquaTrajectories/articles/workflows-atlas.md)
 
-**Reference**[188-function v0.2.1 guided
+**Reference**[205-function development guided
 index](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.md)
 
 **Research**[Evidence and validation
