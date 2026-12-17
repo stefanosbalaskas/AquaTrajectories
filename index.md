@@ -55,6 +55,17 @@ interpretation; they do not independently establish a fish’s biological
 identity or a causal response. [Methods and
 assumptions](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md).
 
+**Development source 0.3.0.9000:** 205 documented R exports, including
+habitat interoperability and reviewed anatomical geometry. This is not a
+new qualified release or CRAN publication. Exploratory FishSizing
+processing increased bilateral segmentation eligibility to 5/6 pairs,
+but all six failed final measurement acceptance. No physical length
+estimate or biological accuracy is established. [Development evidence,
+source provenance and
+limitations](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md).
+Released v0.2.1 coverage and qualification do not transfer to
+development code.
+
 ## Evidence safeguards — know what your trajectory data can support
 
 The new evidence layer is designed to expose specification sensitivity,

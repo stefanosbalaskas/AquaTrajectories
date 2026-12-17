@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AquaTrajectories — aquatic movement science</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,22 @@
       <small>Source: <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.0.9000" id="aquatrajectories-0309000-habitat-and-cloud-validation-development">aquaTrajectories 0.3.0.9000 (habitat and cloud-validation development)<a class="anchor" aria-label="anchor" href="#aquatrajectories-0309000-habitat-and-cloud-validation-development"></a></h2>
+<ul><li>Records bounded public-data cloud experiments, including paired Bayer segmentation recovery and a negative physical-reference stereo pilot (0/6 accepted). Research scripts remain outside the R source archive. See <code>docs/V030_CLOUD_INTEGRATION.md</code>.</li>
+<li>Preserves the v0.2.2 CRAN candidate on its dedicated ref; no new release or CRAN submission is implied.</li>
+<li>Adds a local configuration-driven field workflow with source/output hashes, holdout rejection, optional projection and a complete integration oracle.</li>
+<li>Uses direct validated JSON in the offline viewer and checks full coordinates and embedded PNG bytes in the independent oracle.</li>
+<li>Adds reviewed dynamic anatomical keypoint reconstruction and edge metrics, with timestamp, ray-angle, missingness and physical holdout gates.</li>
+<li>Adds a bounded native R Gaussian CPU reference renderer with optional degree-three spherical harmonics and signed DoG; CUDA parity is not claimed.</li>
+<li>Adds an independent full-image numerical oracle and bounded scaling tests.</li>
+<li>Adds a NumPy visual-hull and voxel mesh runner for reviewed pinhole masks.</li>
+<li>Adds source-hashed geometry-only legacy COLMAP conversion for large models.</li>
+<li>Adds twelve opt-in scene interoperability, frame registration, proximity, and visualization functions. No existing analytical exports are removed.</li>
+<li>Adds a bounded legacy COLMAP binary converter and optional exact RANN indexed nearest-point distances.</li>
+<li>Includes source-hashed COLMAP text and PLY XYZ adapters, holdout-checked similarity transforms, sampled-point proximity and external PNG overlays.</li>
+<li>No independent underwater geometry, biological identity, rendering or welfare validation is claimed. This is not a CRAN resubmission.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.2" id="aquatrajectories-022-cran-resubmission-candidate">aquaTrajectories 0.2.2 (CRAN resubmission candidate)<a class="anchor" aria-label="anchor" href="#aquatrajectories-022-cran-resubmission-candidate"></a></h2>
 <ul><li>Removes redundant wording from DESCRIPTION and adds methodological references.</li>

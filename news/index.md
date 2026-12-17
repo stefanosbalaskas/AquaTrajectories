@@ -1,5 +1,41 @@
 # Changelog
 
+## aquaTrajectories 0.3.0.9000 (habitat and cloud-validation development)
+
+- Records bounded public-data cloud experiments, including paired Bayer
+  segmentation recovery and a negative physical-reference stereo pilot
+  (0/6 accepted). Research scripts remain outside the R source archive.
+  See `docs/V030_CLOUD_INTEGRATION.md`.
+- Preserves the v0.2.2 CRAN candidate on its dedicated ref; no new
+  release or CRAN submission is implied.
+- Adds a local configuration-driven field workflow with source/output
+  hashes, holdout rejection, optional projection and a complete
+  integration oracle.
+- Uses direct validated JSON in the offline viewer and checks full
+  coordinates and embedded PNG bytes in the independent oracle.
+- Adds reviewed dynamic anatomical keypoint reconstruction and edge
+  metrics, with timestamp, ray-angle, missingness and physical holdout
+  gates.
+- Adds a bounded native R Gaussian CPU reference renderer with optional
+  degree-three spherical harmonics and signed DoG; CUDA parity is not
+  claimed.
+- Adds an independent full-image numerical oracle and bounded scaling
+  tests.
+- Adds a NumPy visual-hull and voxel mesh runner for reviewed pinhole
+  masks.
+- Adds source-hashed geometry-only legacy COLMAP conversion for large
+  models.
+- Adds twelve opt-in scene interoperability, frame registration,
+  proximity, and visualization functions. No existing analytical exports
+  are removed.
+- Adds a bounded legacy COLMAP binary converter and optional exact RANN
+  indexed nearest-point distances.
+- Includes source-hashed COLMAP text and PLY XYZ adapters,
+  holdout-checked similarity transforms, sampled-point proximity and
+  external PNG overlays.
+- No independent underwater geometry, biological identity, rendering or
+  welfare validation is claimed. This is not a CRAN resubmission.
+
 ## aquaTrajectories 0.2.2 (CRAN resubmission candidate)
 
 - Removes redundant wording from DESCRIPTION and adds methodological

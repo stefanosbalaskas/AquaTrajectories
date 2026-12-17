@@ -532,3 +532,43 @@ reporting.
   axes
 - [`aqt_spatial_support()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_spatial_support.md)
   : Compare spatial occupancy with explicit equal-window coverage checks
+
+## Underwater habitat interoperability (development)
+
+Framed point scenes, camera poses, registration, proximity and visual
+overlays.
+
+- [`aqt_habitat_dataset_catalog()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_dataset_catalog.md)
+  : Published OceanXL dataset catalogue
+- [`aqt_habitat_archive_audit()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_archive_audit.md)
+  : Audit a locally downloaded OceanXL archive
+- [`aqt_habitat_scene()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_scene.md)
+  : Construct a framed habitat point representation
+- [`aqt_habitat_read_colmap()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_colmap.md)
+  : Import a COLMAP text reconstruction
+- [`aqt_habitat_read_ply()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_ply.md)
+  : Import PLY vertex centres
+- [`aqt_habitat_read_gaussians()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_gaussians.md)
+  : Import conventional Gaussian parameters from PLY
+- [`aqt_habitat_render_gaussians()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_render_gaussians.md)
+  : Render a bounded CPU conventional Gaussian preview
+- [`aqt_habitat_body_reconstruct()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_reconstruct.md)
+  : Reconstruct paired anatomical keypoints
+- [`aqt_habitat_body_metrics()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_metrics.md)
+  : Measure declared anatomical skeleton edges
+- [`aqt_habitat_physical_gate()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_physical_gate.md)
+  : Evaluate prespecified physical target holdout limits
+- [`aqt_habitat_register()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_register.md)
+  : Fit and hold out a proper 3D similarity transform
+- [`aqt_habitat_transform_points()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_transform_points.md)
+  : Transform framed XYZ points
+- [`aqt_habitat_transform_scene()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_transform_scene.md)
+  : Register a habitat scene
+- [`aqt_habitat_proximity()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_proximity.md)
+  : Sampled habitat-point proximity
+- [`aqt_habitat_project_tracks()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_project_tracks.md)
+  : Project registered observations into a COLMAP image
+- [`aqt_habitat_overlay_svg()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_overlay_svg.md)
+  : Overlay projected observations on an external render
+- [`aqt_habitat_view_html()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_view_html.md)
+  : Offline interactive habitat point preview

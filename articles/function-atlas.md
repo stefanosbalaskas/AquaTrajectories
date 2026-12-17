@@ -1,4 +1,4 @@
-# Atlas of all 188 R functions
+# Atlas of all 205 development R functions
 
 ## Complete R function atlas
 
@@ -8,10 +8,12 @@ than a second implementation of API documentation. Each link opens the
 current pkgdown-rendered function reference, including the authoritative
 arguments, value description and examples drawn from the package source.
 
-**Coverage:** 188 exported functions in 15 mutually exclusive research
-families (including the nine new evidence safeguards). An automated
-website build audit compares the reference index against `NAMESPACE` and
-verifies that an `.Rd` manual exists for every export.
+**Coverage:** 205 exported functions in 16 mutually exclusive research
+families in development source 0.3.0.9000. The immutable v0.2.1 release
+has 188 exports in 15 families; the 17 habitat functions are development
+additions. An automated website build audit compares the reference index
+against `NAMESPACE` and verifies that an `.Rd` manual exists for every
+export.
 
 [Browse the reference
 index](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)
@@ -301,6 +303,31 @@ metric reconstruction.
 - [`aqt_placebo_boundaries()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_placebo_boundaries.md)
 - [`aqt_source_3axis_preview()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_source_3axis_preview.md)
 - [`aqt_spatial_support()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_spatial_support.md)
+
+### 16. Underwater habitat interoperability (17, development)
+
+Framed point scenes, camera poses, similarity registration with holdout
+residuals, sampled-point proximity, bounded rendering and reviewed
+anatomical geometry. These development APIs are not part of the v0.2.1
+release, and do not establish independently verified physical accuracy.
+
+- [`aqt_habitat_archive_audit()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_archive_audit.md)
+- [`aqt_habitat_body_metrics()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_metrics.md)
+- [`aqt_habitat_body_reconstruct()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_reconstruct.md)
+- [`aqt_habitat_dataset_catalog()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_dataset_catalog.md)
+- [`aqt_habitat_overlay_svg()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_overlay_svg.md)
+- [`aqt_habitat_physical_gate()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_physical_gate.md)
+- [`aqt_habitat_project_tracks()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_project_tracks.md)
+- [`aqt_habitat_proximity()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_proximity.md)
+- [`aqt_habitat_read_colmap()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_colmap.md)
+- [`aqt_habitat_read_gaussians()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_gaussians.md)
+- [`aqt_habitat_read_ply()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_read_ply.md)
+- [`aqt_habitat_register()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_register.md)
+- [`aqt_habitat_render_gaussians()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_render_gaussians.md)
+- [`aqt_habitat_scene()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_scene.md)
+- [`aqt_habitat_transform_points()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_transform_points.md)
+- [`aqt_habitat_transform_scene()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_transform_scene.md)
+- [`aqt_habitat_view_html()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_view_html.md)
 
 ------------------------------------------------------------------------
 
