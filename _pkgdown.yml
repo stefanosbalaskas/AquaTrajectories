@@ -299,6 +299,7 @@ articles:
       - articles/capabilities-and-validation
       - articles/reproducible-research-release
       - articles/research-evidence-dashboard
+      - articles/cloud-validation
   - title: "From pixels to trajectories"
     contents:
       - articles/video-tracking

@@ -25,6 +25,8 @@ const pages = [
   "articles/experiment-starter-kit.html",
   "articles/identity-occlusion-tutorial.html",
   "articles/research-evidence-dashboard.html",
+  "articles/cloud-validation.html",
+  "articles/function-atlas.html",
   "articles/reproducible-research-release.html",
   "articles/all-plot-functions.html",
   "articles/publication-visualization-v2.html",
@@ -62,7 +64,8 @@ const extras = [
   "research-inspector.mjs",
   "synthetic-experiment-protocol.md",
   "synthetic-session-manifest.csv",
-  "synthetic-explorer.css"
+  "synthetic-explorer.css",
+  "cloud-validation-eligibility.svg"
 ];
 const read = p => fs.readFileSync(path.join(site,p), "utf8");
 for(const f of [...pages,...extras]) {
@@ -87,6 +90,22 @@ assert.match(home,/quickstart-five-minutes/);
 assert.match(home,/articles\/reproducible-research-release\.html/);
 assert.match(home,/experiment-starter-kit/);
 assert.match(home,/capabilities-and-validation/);
+// New development evidence is separately scoped to the exact integration commit.
+// Pandoc wraps prose at arbitrary column boundaries. Normalize whitespace only;
+// preserve exact claim text and all link/asset checks.
+const cloud=read("articles/cloud-validation.html").replace(/\s+/g," ");
+for(const claim of [/0\.3\.0\.9000/,/205 documented exports/,/8,768 instrumented records/,/48 actual CPU inferences/,/0\/6 accepted frames/,/No frame was accepted/,/one independent specimen/,/not detection precision/i]) {
+  assert.match(cloud,claim,"Missing bounded development evidence: "+claim);
+}
+assert.match(home,/articles\/cloud-validation\.html/);
+assert.match(home,/cloud-validation-eligibility\.svg/);
+assert.match(read("articles/research-evidence-dashboard.html"),/cloud-validation\.html/);
+for(const fn of ["aqt_habitat_scene","aqt_habitat_register","aqt_habitat_render_gaussians","aqt_habitat_body_reconstruct","aqt_habitat_physical_gate"]) {
+  assert.ok(fs.existsSync(path.join(site,"reference",fn+".html")),"Missing habitat reference: "+fn);
+}
+assert.match(read("articles/function-atlas.html").replace(/\s+/g," "),/205 exported functions/);
+assert.match(read("cloud-validation-eligibility.svg"),/0\/6 accepted/);
+
 const releaseGuide=read("articles/reproducible-research-release.html");
 for(const claim of [/100\.0000%/,/17 rows/,/24 workloads/,/10 cm/,/macOS/,/Windows/,/Linux/,/v0\.2\.1/,/65\/65/]) {
   assert.match(releaseGuide, claim, "Missing exact-source release evidence: "+claim);

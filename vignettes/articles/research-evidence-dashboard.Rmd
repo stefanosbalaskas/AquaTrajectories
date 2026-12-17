@@ -13,6 +13,8 @@ description: "AquaTrajectories v0.2.1 release qualification, M10 exact-version R
 <div><strong>M10 frozen-input R replay</strong><span>65/65 R–Python comparisons · Windows</span></div>
 </div>
 
+> **Development evidence (17 December 2026):** The separate [cloud validation and habitat development dashboard](cloud-validation.html) reports 205 development exports, exact-source coverage qualification, 48 paired CPU inferences and the negative 0/6 physical-reference stereo outcome. The released-version evidence below is intentionally unchanged.
+
 ## 1. What the exact v0.2.1 source release establishes
 
 The released source archive passed strict `R CMD check` without errors, warnings or notes on **Ubuntu/Linux, Windows and macOS**. The release gate also verified **188 documented R exports**, **100.0000% covr-measured instrumented R expression coverage** (zero uncovered expressions), a frozen **17-row synthetic** QC-to-report example independently recalculated by Python, and 24 measured 2D/3D workloads per operating system. Source and output hashes and executable qualification details are attached to the [official v0.2.1 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1).
