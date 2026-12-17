@@ -1,0 +1,29 @@
+{
+  "keypoint_draft_template": 1,
+  "target": "one identified fish",
+  "prompt": "Label only the designated individual, using the supplied frame as displayed. Place points on visible anatomy, never on a shadow or another fish. Do not infer hidden or out-of-frame landmarks. Snout, fork and caudal tips are distinct; if the fork is absent or not visible, mark it invisible. Species-specific definitions must be approved before annotation. For independent reference work, use manual mode and do not run the model or view its predictions.",
+  "keypoints": [
+    {
+      "name": "snout_tip",
+      "definition": "Anterior-most visible anatomical point of the snout, not a projected mouth opening."
+    },
+    {
+      "name": "caudal_fork",
+      "definition": "Visible deepest central notch of a forked caudal fin; unavailable for unforked or hidden tails."
+    },
+    {
+      "name": "caudal_tip_dorsal",
+      "definition": "Visible distal extremity of the dorsal caudal lobe; not a guessed extended fin position."
+    },
+    {
+      "name": "caudal_tip_ventral",
+      "definition": "Visible distal extremity of the ventral caudal lobe; not a guessed extended fin position."
+    },
+    {
+      "name": "caudal_peduncle",
+      "definition": "Visible center of the narrow caudal peduncle immediately anterior to the fin base; omit if obscured."
+    }
+  ],
+  "estimate_occluded": false,
+  "report_confidence": false
+}
