@@ -1,0 +1,30 @@
+name: BezierFusion annotation schema audit
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths: [".github/workflows/physical-validation-bezier-labels.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test schema and audit source labels
+        run: |
+          python research/physical_validation/bezier_labels.py --self-test
+          python research/physical_validation/bezier_labels.py bezier-label-evidence/audit.json
+          git rev-parse HEAD > bezier-label-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-validation-bezier-labels
+          path: bezier-label-evidence/
+          if-no-files-found: warn
