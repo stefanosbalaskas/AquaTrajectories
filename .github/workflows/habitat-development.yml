@@ -1,7 +1,18 @@
 name: Habitat v0.3.0 development qualification
 on:
   push:
-    branches: [development/habitat-v030]
+    branches: [development/habitat-v030, integration/v030-main-20261217]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'DESCRIPTION'
+      - 'R/**'
+      - 'man/**'
+      - 'NAMESPACE'
+      - 'tests/**'
+      - 'inst/**'
+      - 'scripts/habitat*.py'
+      - '.github/workflows/habitat-development.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +34,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
