@@ -1,0 +1,35 @@
+name: Keypoint Draft optional annotation interoperability
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths:
+      - "research/keypoint_draft/**"
+      - ".github/workflows/keypoint-draft-interop.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned external tool, no model credentials
+        run: |
+          python -m pip install numpy==2.2.6 "keypoint-draft @ git+https://github.com/gen21kawa/keypoint-draft.git@e1cf2cf0e5926ffb2a15c45ae95759eb334ce46f"
+      - name: Execute offline upstream project-to-AQT measurement interoperability
+        run: |
+          python research/keypoint_draft/test_interop.py keypoint-evidence
+          git rev-parse HEAD > keypoint-evidence/source-commit.txt
+          python -m pip freeze > keypoint-evidence/python-requirements.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keypoint-draft-interop
+          path: keypoint-evidence/
+          if-no-files-found: warn
