@@ -25,6 +25,19 @@ An open-source **R-first scientific-analysis and visualization package for traje
 > [!NOTE]
 > **Research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
 
+## Development research — v0.3.0.9000
+
+| Research milestone | Verified outcome |
+|:--|:--|
+| Development R API | 205 documented exports, 17 habitat additions |
+| Exact integration source `7c46f61` | 100.0000% instrumented expression coverage; zero uncovered records |
+| Real-image paired CPU inference | 48 calls; bilateral eligibility 2/6 → 5/6 under combined changes |
+| Frozen physical-reference stereo pilot | 0/6 accepted; no anatomical length estimate |
+
+**[Development research page](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.html)** · **[Source evidence and limitations](docs/V030_CLOUD_INTEGRATION.md)** · **[Development function atlas](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.html)** · **[Integration checks](https://github.com/stefanosbalaskas/AquaTrajectories/pull/119/checks)**.
+
+The published v0.2.1 release remains distinct from the development source. The v0.2.2 CRAN candidate is preserved on its own branch. These same-specimen segmentation and geometry results do not establish independently validated fish-length accuracy.
+
 > [!IMPORTANT]
 > **Scientific accuracy and welfare claims require independent validation.** Implemented software and synthetic checks do **not** establish independently verified fish identities, real-video accuracy across species, physically calibrated underwater XYZ accuracy, biological welfare or stress states, empirically validated joint uncertainty, or safe hardware actuation. The video runner requires **externally supplied fish-trained weights**; multiview workflows require measured calibration, clock evidence and justified correspondences. Read the [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [release audit](docs/RELEASE_CANDIDATE_0_1_0.md).
 
