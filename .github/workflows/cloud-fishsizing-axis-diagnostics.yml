@@ -47,6 +47,7 @@ jobs:
       # Known-angle fixtures use exactly orthogonal perturbations and endpoint-stable diagnostics.
       - name: Known-answer geometry and diagnostic qualification
         run: |
+          python research/physical_validation/replay_axis.py --self-test
           python research/physical_validation/axis_diagnostics.py
           python research/bayer_recovery/decode.py
           python research/bayer_recovery/test_prefix.py
