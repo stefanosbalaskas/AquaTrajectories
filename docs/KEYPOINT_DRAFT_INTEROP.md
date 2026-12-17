@@ -67,3 +67,13 @@ The assembler checks exact frame plan agreement, source hashes and timestamps, c
 The hosted test creates four actual upstream local projects on synthetic images, applies manual edits and reviewed flags via the upstream Project interface, imports all planned landmarks, assembles the paired review, and runs the existing specimen-level audit. No provider API keys, paid API calls, fish video, or GPU are used. See [workflow](../.github/workflows/keypoint-draft-interop.yml) and [test](../research/keypoint_draft/test_interop.py). Synthetic reviewer IDs and synthetic references are explicitly labelled as fixtures.
 
 Keep the v0.3.0 feature freeze: this is an optional input adapter rather than a new graphical interface or a claim that a vision-language model accurately measures fish.
+
+### Executed qualification (17 December 2026)
+
+[Hosted run 50165972530](https://github.com/stefanosbalaskas/AquaTrajectories/actions/runs/50165972530) completed successfully at AquaTrajectories source commit `9960ecf607706b66536aa307d2c0193e3a750e73`. The installed Keypoint Draft Git commit was verified as `e1cf2cf0e5926ffb2a15c45ae95759eb334ce46f`.
+
+Four actual upstream projects were created programmatically, each containing four synthetic image frames and five planned landmarks per frame. The adapter retained 80 landmark records in total, with 24 observed landmarks and null usable coordinates for the other 56. Three of four planned stereo pairs passed the existing fork-chord audit; the unreviewed fourth pair abstained. The synthetic known-answer chord was reconstructed as 200 mm, with a deliberately set synthetic reference of 198 mm (2 mm bias/MAE/RMSE for one fixture specimen). These numbers demonstrate data interchange and arithmetic, not physical measurement performance. Four source-hash rejections and nine assembly rejection cases passed. No vision-provider API was invoked.
+
+Artifact ID 17166728172; ZIP SHA-256 `fc78e36f5cdc27bb2095e247eb14b21e29c0264e3530377bbce362557bcb76eb`. The downloaded archive was independently checksum-verified and its 19 entries checked, including all four CSV ledgers, manifest and review snapshots, calibration and reference fixtures, audit input/output, source commit and requirements. Artifacts may expire; the tests and results are documented here.
+
+This completes the bounded optional interoperability implementation. Real fish annotation performance, reviewer independence, camera synchronization and independently measured biological dimensions remain external validation requirements. No R API or published release was changed.
