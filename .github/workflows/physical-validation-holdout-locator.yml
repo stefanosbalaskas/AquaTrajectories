@@ -1,0 +1,34 @@
+name: Bounded unused FishSizing member discovery
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths: [".github/workflows/physical-validation-holdout-locator.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: fishsizing-bounded-pilot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate stored and deflated nested ZIP fixtures
+        run: python research/physical_validation/locate_holdout.py --self-test
+      - name: Locate prespecified holdout members only
+        run: |
+          python research/physical_validation/locate_holdout.py holdout-evidence/locator.json
+          git rev-parse HEAD > holdout-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-validation-holdout-locator
+          path: holdout-evidence/
+          if-no-files-found: warn
