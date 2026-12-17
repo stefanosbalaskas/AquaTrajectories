@@ -11,13 +11,13 @@ def summary(points,xy):
     a=v[0]; fraction=s*s/np.sum(s*s)
     d=q[:,0]-q[:,2]; z=p[:,2]
     ic=q[:,:2]-q[:,:2].mean(0);_,si,vi=np.linalg.svd(ic,full_matrices=False)
-    return dict(n=len(p),angle_from_rectified_image_plane_deg=float(np.degrees(np.arcsin(np.clip(abs(a[2]),0,1)))),
+    return dict(n=len(p),angle_from_rectified_image_plane_deg=float(np.degrees(np.arctan2(abs(a[2]),np.hypot(a[0],a[1])))),
         abs_axis_components=np.abs(a).tolist(),axis_variance_fractions=fraction.tolist(),
         leading_variance_ratio=float((s[0]/s[1])**2) if s[1]>0 else None,
         depth_m_quantiles=np.quantile(z,[0,.05,.25,.5,.75,.95,1]).tolist(),
         disparity_px_quantiles=np.quantile(d,[0,.05,.25,.5,.75,.95,1]).tolist(),
         camera_xyz_sd_m=p.std(0).tolist(),
-        image_plane_axis_from_horizontal_deg=float(np.degrees(np.arcsin(np.clip(abs(vi[0,1]),0,1)))) if si[0]>0 else None)
+        image_plane_axis_from_horizontal_deg=float(np.degrees(np.arctan2(abs(vi[0,1]),abs(vi[0,0])))) if si[0]>0 else None)
 
 def diagnostics(points,xy):
     from scipy.spatial import cKDTree
