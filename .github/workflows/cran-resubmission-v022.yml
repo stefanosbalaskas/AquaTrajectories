@@ -1,18 +1,8 @@
 name: CRAN resubmission v0.2.2
 
+# Version-specific historical qualification; run on cran/resubmission-0.2.2.
+# Development PRs use the separate Habitat v0.3.0 qualification.
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "DESCRIPTION"
-      - ".Rbuildignore"
-      - "NEWS.md"
-      - "R/**"
-      - "man/**"
-      - "NAMESPACE"
-      - "tests/**"
-      - "inst/**"
-      - ".github/workflows/cran-resubmission-v022.yml"
   workflow_dispatch:
 
 permissions:

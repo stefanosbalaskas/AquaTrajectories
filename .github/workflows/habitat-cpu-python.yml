@@ -1,0 +1,31 @@
+name: Habitat bounded CPU reference algorithms
+on:
+  push:
+    branches: [development/habitat-v030]
+    paths:
+      - "inst/python/habitat_visual_hull.py"
+      - "scripts/test_habitat_visual_hull.py"
+      - "scripts/habitat_visual_hull_benchmark.py"
+      - ".github/workflows/habitat-cpu-python.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-hull:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy==2.2.6
+      - run: python scripts/test_habitat_visual_hull.py
+      - run: python scripts/habitat_visual_hull_benchmark.py visual-hull-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-hull-benchmark-${{ matrix.os }}
+          path: visual-hull-benchmark.json

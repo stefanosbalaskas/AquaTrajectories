@@ -1,0 +1,42 @@
+test_that("reviewed moving anatomical keypoints retain missingness and known lengths", {
+  K<-diag(3)
+  a<-aqt_refractive_camera(K,diag(3),c(-1,0,0),c(0,0,1),c(0,0,1),1,1,"m")
+  b<-aqt_refractive_camera(K,diag(3),c(1,0,0),c(0,0,1),c(0,0,1),1,1,"m")
+  xyz<-rbind(c(0,0,4),c(0,1,4),c(.5,0,5),c(.5,1,5))
+  p<-data.frame(session_id="s",fish_id="001",frame_id=rep(c("f0","f1"),each=2),
+    keypoint_id=rep(c("head","tail"),2),source_id_a=paste0("a",1:4),
+    source_id_b=paste0("b",1:4),time_a_s=rep(0:1,each=2),time_b_s=rep(0:1,each=2),
+    a_u_px=(xyz[,1]+1)/xyz[,3],a_v_px=xyz[,2]/xyz[,3],
+    b_u_px=(xyz[,1]-1)/xyz[,3],b_v_px=xyz[,2]/xyz[,3],observed_a=TRUE,observed_b=TRUE)
+  body<-aqt_habitat_body_reconstruct(p,a,b,"tank",.01,1e-8,1)
+  expect_equal(body$n_valid,4L)
+  expect_equal(unname(as.matrix(body$landmarks[,c("x","y","z")])),xyz,tolerance=1e-10)
+  edge<-data.frame(edge_id="body",from="head",to="tail")
+  m<-aqt_habitat_body_metrics(body,edge,.01)
+  expect_equal(m$frames$edge_sum,c(1,1),tolerance=1e-10)
+  p$observed_a[2]<-FALSE
+  p$time_b_s[4]<-1.1
+  body<-aqt_habitat_body_reconstruct(p,a,b,"tank",.01,1e-8,1)
+  expect_equal(body$landmarks$reason,c("accepted","missing_source","accepted","time_skew"))
+  expect_true(all(is.na(aqt_habitat_body_metrics(body,edge,.01)$frames$edge_sum)))
+  weak<-aqt_habitat_body_reconstruct(p,a,b,"tank",.01,1e-8,80)
+  expect_equal(weak$n_valid,0L)
+  expect_false(weak$physical_validation)
+  p$source_id_a[2]<-p$source_id_a[1]
+  expect_error(aqt_habitat_body_reconstruct(p,a,b,"tank",.01,1e-8,1),"reused")
+})
+
+test_that("physical gate rejects a failed trial or insufficient independent support", {
+  d<-data.frame(trial_id=c("a","b"),tank_id=c("A","B"),n_holdout_targets=c(5,5),
+    n_valid=c(5,4),n_invalid=c(0,1),valid_fraction=c(1,.8),
+    rmse_3d=c(.01,.02),max_error_3d=c(.02,.04))
+  bench<-structure(list(per_trial=d,units="m"),class="aqt_target_holdout_audit")
+  g<-aqt_habitat_physical_gate(bench,.03,.05,.8,2,2)
+  expect_true(g$passed)
+  expect_false(g$physical_validation)
+  expect_false(aqt_habitat_physical_gate(bench,.03,.05,.9,2,2)$passed)
+  expect_false(aqt_habitat_physical_gate(bench,.03,.03,.8,2,2)$passed)
+  expect_false(aqt_habitat_physical_gate(bench,.03,.05,.8,3,2)$passed)
+  bench$per_trial$valid_fraction[2]<-1
+  expect_error(aqt_habitat_physical_gate(bench,.03,.05,.8,2,2),"fractions")
+})

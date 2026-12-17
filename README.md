@@ -12,12 +12,15 @@ An open-source **R-first scientific-analysis and visualization package for traje
 [![Official release](https://img.shields.io/badge/release-v0.2.1-169D91)](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24262905.svg)](https://doi.org/10.5281/zenodo.24262905)
 [![License](https://img.shields.io/badge/license-MIT-177D82)](LICENSE)
-[![Development API](https://img.shields.io/badge/main-188%20R%20functions-147F97)](NAMESPACE)
+[![Development API](https://img.shields.io/badge/development-205%20R%20functions-147F97)](NAMESPACE)
 [![Site](https://img.shields.io/badge/docs-pkgdown%20website-1E647F)](https://stefanosbalaskas.github.io/AquaTrajectories/)
 
 **[Evidence safeguards (main)](docs/EVIDENCE_SAFEGUARDS_V1.md)** · **[Historical v0.1.1 Zenodo DOI](https://doi.org/10.5281/zenodo.24262905)** · **[GitHub v0.2.1 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)** · **[Cite this software](CITATION.cff)** · **[Documentation website](https://stefanosbalaskas.github.io/AquaTrajectories/)** · **[R reference](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.html)** · **[Research articles](https://stefanosbalaskas.github.io/AquaTrajectories/articles/index.html)** · **[Interactive synthetic explorer](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.html)** · **[Release](https://github.com/stefanosbalaskas/AquaTrajectories/releases)**
 
 </div>
+
+> [!NOTE]
+> **Development source 0.3.0.9000 (205 documented R exports):** Habitat interoperability and exploratory cloud-validation workflows are distinct from the immutable v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
 
 > [!NOTE]
 > **Research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).

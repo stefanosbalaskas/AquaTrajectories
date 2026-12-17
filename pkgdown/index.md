@@ -12,6 +12,8 @@
 
 <div class="aqt-note"><strong>Scientific safeguards:</strong> The eight-part safeguards upgrade from <a href="https://github.com/stefanosbalaskas/AquaTrajectories/pull/109">PR #109</a> is included in v0.2.1, including estimator-specification comparisons, measurement-unit contracts, independent-unit checks, spatial support and source-linked reporting. These diagnostics can reveal unsupported interpretation; they do not independently establish a fish's biological identity or a causal response. <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md">Methods and assumptions</a>.</div>
 
+<div class="aqt-note"><strong>Development source 0.3.0.9000:</strong> 205 documented R exports, including habitat interoperability and reviewed anatomical geometry. This is not a new qualified release or CRAN publication. Exploratory FishSizing processing increased bilateral segmentation eligibility to 5/6 pairs, but all six failed final measurement acceptance. No physical length estimate or biological accuracy is established. <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md">Development evidence, source provenance and limitations</a>. Released v0.2.1 coverage and qualification do not transfer to development code.</div>
+
 ## Evidence safeguards — know what your trajectory data can support
 
 The new evidence layer is designed to expose specification sensitivity, unverified units, pseudoreplication and weak spatial comparisons before they become publication claims. It builds on existing QC 2.0, source-row provenance and publication graphics, and **does not require automatic fish detection or video input**.

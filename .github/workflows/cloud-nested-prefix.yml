@@ -1,0 +1,36 @@
+name: Cloud nested recording prefix probe
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/remote_zip/nested_prefix.py"
+      - "research/remote_zip/test_nested_prefix.py"
+      - ".github/workflows/cloud-nested-prefix.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        index: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python research/remote_zip/test_nested_prefix.py
+      - run: |
+          mkdir -p prefix-evidence
+          python research/remote_zip/nested_prefix.py ${{ matrix.index }} prefix-evidence/prefix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-nested-prefix-${{ matrix.index }}
+          path: prefix-evidence/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,61 @@
+name: Cloud FishSizing segmentation diagnostics
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - ".github/workflows/cloud-fishsizing-segmentation-diagnostics.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Execute bounded segmentation diagnosis once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: fishsizing-bounded-pilot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fishsizing-bounded-pilot
+          run-id: 49893760570
+          github-token: ${{ github.token }}
+          path: original-pilot
+      - name: Verify the original negative experiment
+        run: |
+          node research/validation_closure/verify_fishsizing.cjs --self-test
+          node research/validation_closure/verify_fishsizing.cjs original-pilot | tee original-closure.json
+          python -c 'import json; assert json.load(open("original-closure.json"))["outcome"]=="completed_no_estimate"'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - run: python -m pip install numpy==2.2.6 PyYAML==6.0.2 rosbags==0.10.11 ultralytics==8.4.28 opencv-python==4.12.0.88 matplotlib==3.10.1
+      - name: Verify diagnostic implementation without downloading recording
+        run: |
+          python -m py_compile research/segmentation_diagnostics/diagnose.py
+          python research/segmentation_diagnostics/test_diagnostics.py
+      - name: Single bounded exploratory reacquisition and inference
+        env:
+          TMPDIR: ${{ runner.temp }}
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/aqt-yolo-config
+          WANDB_MODE: disabled
+        run: |
+          mkdir -p "$YOLO_CONFIG_DIR"
+          python research/segmentation_diagnostics/diagnose.py segmentation-evidence
+          python -m pip freeze > segmentation-evidence/python-requirements.txt
+          git rev-parse HEAD > segmentation-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-segmentation-diagnostics
+          path: |
+            segmentation-evidence/
+            original-closure.json
+          if-no-files-found: warn
+          retention-days: 30

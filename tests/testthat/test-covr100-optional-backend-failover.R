@@ -79,8 +79,10 @@ test_that("base raster graphics fallback is qualified without ragg installation"
 })
 
 test_that("base SVG fallback works when native Cairo graphics is available", {
-  if(identical(Sys.info()[["sysname"]],"Darwin") || !capabilities("cairo"))
-    testthat::skip("Native SVG needs working Cairo, not guaranteed on macOS")
+  if(!capabilities("cairo"))
+    testthat::skip("Native Cairo SVG capability unavailable")
+  if(!.cov100_native_device_works("svg"))
+    testthat::skip("Native SVG device failed actual rendering probe")
   parent <- tempfile("cov100_svg_fallback_");dir.create(parent)
   on.exit(unlink(parent,recursive=TRUE,force=TRUE),add=TRUE)
   path <- file.path(parent,"svg")

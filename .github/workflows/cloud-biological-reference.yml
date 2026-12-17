@@ -1,0 +1,55 @@
+name: Cloud biological reference audit
+on:
+  push:
+    branches: [research/cloud-validation-v030]
+    paths:
+      - "research/cloud_validation/**"
+      - ".github/workflows/cloud-biological-reference.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-aquapose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy==2.2.6 h5py==3.13.0
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("jsonlite","digest"))'
+      - run: R CMD INSTALL .
+      - name: Fetch fixed version to runner temporary storage
+        shell: bash
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 600 --max-filesize 314572800 -o "$RUNNER_TEMP/aquapose.zip" https://zenodo.org/records/22264079/files/aquapose-tutorial-data.zip
+      - name: Verify published file hashes and inspect reference HDF5
+        shell: bash
+        run: |
+          mkdir -p cloud-evidence
+          python research/cloud_validation/aquapose_reference_audit.py "$RUNNER_TEMP/aquapose.zip" cloud-evidence/aquapose-reference.json --derived-dir "$RUNNER_TEMP/aquapose-derived"
+          python -m pip freeze > cloud-evidence/python-requirements.txt
+          git rev-parse HEAD > cloud-evidence/source-commit.txt
+      - name: Native R movement analysis and independent Python parity
+        shell: bash
+        run: |
+          Rscript research/cloud_validation/aquapose_downstream.R "$RUNNER_TEMP/aquapose-derived" cloud-evidence
+          python research/cloud_validation/verify_downstream.py "$RUNNER_TEMP/aquapose-derived" cloud-evidence
+      - name: Delete only temporary source download
+        if: always()
+        shell: bash
+        run: |
+          rm -f "$RUNNER_TEMP/aquapose.zip"
+          rm -rf "$RUNNER_TEMP/aquapose-derived"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquapose-reference-audit
+          path: cloud-evidence/
+          if-no-files-found: warn
+          retention-days: 30
