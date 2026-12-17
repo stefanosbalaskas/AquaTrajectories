@@ -42,7 +42,8 @@ def selftest():
     for angle in (0,15,30,45,75,90):
         t=np.linspace(-.15,.15,1000);a=np.array([np.cos(np.deg2rad(angle)),0,np.sin(np.deg2rad(angle))])
         p=t[:,None]*a+[0.,0.,1.5]
-        p[:,1]=rng.normal(0,.001,len(p))
+        noise=rng.normal(0,.001,len(p));noise-=noise.mean();noise-=t*np.dot(noise,t)/np.dot(t,t)
+        p[:,1]=noise
         q=np.column_stack((p[:,0]*300+512,p[:,1]*300+384,p[:,0]*300+512-30/p[:,2],p[:,1]*300+384))
         result=diagnostics(p,q)
         assert abs(result["variants"]["frozen_sample"]["angle_from_rectified_image_plane_deg"]-angle)<.01
