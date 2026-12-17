@@ -1,7 +1,7 @@
 name: AquaTrajectories research documentation website
 on:
   push:
-    branches: [main]
+    branches: [main, docs/v030-evidence-portal-20261217]
     paths:
       - "_pkgdown.yml"
       - "pkgdown/**"
@@ -191,7 +191,7 @@ jobs:
     # Enable this job ONLY after switching Settings > Pages > Source to GitHub Actions
     # and setting repository variable AQT_PAGES_ACTIONS_ENABLED=true.
     # This prevents a merge from interfering with the existing live gh-pages site.
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && vars.AQT_PAGES_ACTIONS_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && vars.AQT_PAGES_ACTIONS_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
