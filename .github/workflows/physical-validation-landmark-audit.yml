@@ -1,0 +1,32 @@
+name: Reviewed anatomical landmark known-answer audit
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths:
+      - "research/physical_validation/landmark_audit.py"
+      - ".github/workflows/physical-validation-landmark-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy==2.2.6
+      - name: Execute synthetic landmark and equal-specimen weighting contracts
+        run: |
+          python research/physical_validation/landmark_audit.py --self-test --out landmark-evidence
+          git rev-parse HEAD > landmark-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-validation-landmark-contract
+          path: landmark-evidence/
+          if-no-files-found: warn
