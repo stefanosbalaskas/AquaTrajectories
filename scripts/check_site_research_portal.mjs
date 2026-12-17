@@ -91,7 +91,9 @@ assert.match(home,/articles\/reproducible-research-release\.html/);
 assert.match(home,/experiment-starter-kit/);
 assert.match(home,/capabilities-and-validation/);
 // New development evidence is separately scoped to the exact integration commit.
-const cloud=read("articles/cloud-validation.html");
+// Pandoc wraps prose at arbitrary column boundaries. Normalize whitespace only;
+// preserve exact claim text and all link/asset checks.
+const cloud=read("articles/cloud-validation.html").replace(/\s+/g," ");
 for(const claim of [/0\.3\.0\.9000/,/205 documented exports/,/8,768 instrumented records/,/48 actual CPU inferences/,/0\/6 accepted frames/,/No frame was accepted/,/one independent specimen/,/not detection precision/i]) {
   assert.match(cloud,claim,"Missing bounded development evidence: "+claim);
 }
@@ -101,7 +103,7 @@ assert.match(read("articles/research-evidence-dashboard.html"),/cloud-validation
 for(const fn of ["aqt_habitat_scene","aqt_habitat_register","aqt_habitat_render_gaussians","aqt_habitat_body_reconstruct","aqt_habitat_physical_gate"]) {
   assert.ok(fs.existsSync(path.join(site,"reference",fn+".html")),"Missing habitat reference: "+fn);
 }
-assert.match(read("articles/function-atlas.html"),/205 exported functions/);
+assert.match(read("articles/function-atlas.html").replace(/\s+/g," "),/205 exported functions/);
 assert.match(read("cloud-validation-eligibility.svg"),/0\/6 accepted/);
 
 const releaseGuide=read("articles/reproducible-research-release.html");
