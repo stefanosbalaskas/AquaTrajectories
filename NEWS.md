@@ -1,5 +1,7 @@
-# aquaTrajectories 0.3.0.9000 (isolated habitat development)
+# aquaTrajectories 0.3.0.9000 (habitat and cloud-validation development)
 
+- Records bounded public-data cloud experiments, including paired Bayer segmentation recovery and a negative physical-reference stereo pilot (0/6 accepted). Research scripts remain outside the R source archive. See `docs/V030_CLOUD_INTEGRATION.md`.
+- Preserves the v0.2.2 CRAN candidate on its dedicated ref; no new release or CRAN submission is implied.
 - Adds a local configuration-driven field workflow with source/output hashes,
   holdout rejection, optional projection and a complete integration oracle.
 - Uses direct validated JSON in the offline viewer and checks full coordinates
