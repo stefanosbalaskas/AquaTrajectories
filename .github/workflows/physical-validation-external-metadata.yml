@@ -1,0 +1,30 @@
+name: External fish morphometry metadata discovery
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths: [".github/workflows/physical-validation-external-metadata.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test metadata parsing and bounded source discovery
+        run: |
+          python research/physical_validation/external_metadata.py --self-test
+          python research/physical_validation/external_metadata.py external-evidence/metadata.json
+          git rev-parse HEAD > external-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-validation-external-metadata
+          path: external-evidence/
+          if-no-files-found: warn

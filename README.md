@@ -20,12 +20,14 @@ An open-source **R-first scientific-analysis and visualization package for traje
 </div>
 
 > [!NOTE]
-> **Development source 0.3.0.9000 (205 documented R exports):** Habitat interoperability and exploratory cloud-validation workflows are distinct from the immutable v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
+> **Version 0.3.0 engineering release candidate (205 documented R exports):** Habitat interoperability and exploratory cloud-validation workflows are distinct from the immutable v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
 
 > [!NOTE]
 > **Research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
 
-## Development research — v0.3.0.9000
+## Development research — v0.3.0.9000 baseline
+
+The 0.3.0 candidate is feature-frozen. See the [complete research closure and evidence register](docs/V030_RESEARCH_CLOSURE.md) and [optional Keypoint Draft interoperability guide](docs/KEYPOINT_DRAFT_INTEROP.md). These research scripts remain outside the R package archive. Independent physical accuracy and CUDA validation are not established. The latest published version remains v0.2.1 until the candidate passes exact-source qualification and publication is authorized.
 
 | Research milestone | Verified outcome |
 |:--|:--|

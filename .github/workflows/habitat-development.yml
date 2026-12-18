@@ -54,13 +54,15 @@ jobs:
           Rscript -e 'roxygen2::roxygenise()'
           git diff --exit-code -- NAMESPACE man
           git show HEAD:DESCRIPTION > DESCRIPTION
-          Rscript -e 'stopifnot(read.dcf("DESCRIPTION")[1,"Version"]=="0.3.0.9000",length(grep("^export",readLines("NAMESPACE")))==205L)'
+          Rscript -e 'stopifnot(read.dcf("DESCRIPTION")[1,"Version"] %in% c("0.3.0.9000","0.3.0"),length(grep("^export",readLines("NAMESPACE")))==205L)'
       - name: Build and check entire package (existing and new tests)
         shell: bash
         run: |
+          version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1,"Version"])')
+          archive="aquaTrajectories_${version}.tar.gz"
           R CMD build .
-          Rscript -e 'x<-rcmdcheck::rcmdcheck("aquaTrajectories_0.3.0.9000.tar.gz",args=c("--no-manual"),error_on="never",check_dir="habitat-check");stopifnot(length(x$errors)==0L,length(x$warnings)==0L,length(x$notes)==0L)'
-          R CMD INSTALL aquaTrajectories_0.3.0.9000.tar.gz
+          Rscript -e 'x<-rcmdcheck::rcmdcheck(commandArgs(TRUE)[1],args=c("--no-manual"),error_on="never",check_dir="habitat-check");stopifnot(length(x$errors)==0L,length(x$warnings)==0L,length(x$notes)==0L)' "$archive"
+          R CMD INSTALL "$archive"
       - name: Independent binary fixtures and numerical replay
         shell: bash
         run: |
@@ -98,6 +100,6 @@ jobs:
         with:
           name: habitat-${{ matrix.os }}-${{ matrix.r }}
           path: |
-            aquaTrajectories_0.3.0.9000.tar.gz
+            aquaTrajectories_0.3.0*.tar.gz
             habitat-check/
             habitat-evidence/

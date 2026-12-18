@@ -1,0 +1,30 @@
+name: Bounded BezierFusion stereo annotation inventory
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths: [".github/workflows/physical-validation-bezier-inventory.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test archive parser and inspect selected smaller public archive
+        run: |
+          python research/physical_validation/bezier_inventory.py --self-test
+          python research/physical_validation/bezier_inventory.py bezier-evidence/inventory.json
+          git rev-parse HEAD > bezier-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-validation-bezier-inventory
+          path: bezier-evidence/
+          if-no-files-found: warn

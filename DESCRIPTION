@@ -1,6 +1,6 @@
 Package: aquaTrajectories
 Title: Aquatic Animal Movement and Multiview Trajectories
-Version: 0.3.0.9000
+Version: 0.3.0
 Authors@R: person("Stefanos", "Balaskas", email = "s.balaskas@ac.upatras.gr", role = c("aut", "cre"), comment = c(ORCID = "0000-0003-2444-9796"))
 Description: Imports and validates time-stamped two- and three-dimensional
     aquatic-animal trajectories; computes swimming and group movement

@@ -1,0 +1,73 @@
+name: Cloud FishSizing optical-axis diagnostic replay
+on:
+  push:
+    branches: [research/physical-validation-v030]
+    paths: [".github/workflows/cloud-fishsizing-axis-diagnostics.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Execute bounded optical-axis diagnostics once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: fishsizing-bounded-pilot
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fishsizing-bayer-recovery
+          run-id: 49936765226
+          github-token: ${{ github.token }}
+          path: prior-bayer
+      - uses: actions/download-artifact@v4
+        with:
+          name: fishsizing-prefix-stereo
+          run-id: 49939829280
+          github-token: ${{ github.token }}
+          path: prior-stereo
+      - name: Verify both prior evidence contracts
+        shell: bash
+        run: |
+          node research/validation_closure/verify_bayer.cjs prior-bayer
+          old=$(find prior-stereo -name pilot.json -type f)
+          test "$(printf '%s\n' "$old" | wc -l)" -eq 1
+          node research/validation_closure/verify_prefix_stereo.cjs "$(dirname "$old")" prior-bayer/results.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PyYAML==6.0.2 rosbags==0.10.11 ultralytics==8.4.28 opencv-python==4.12.0.88
+      - run: python -m pip install --force-reinstall --no-deps opencv-contrib-python==4.12.0.88
+      # Known-angle fixtures use exactly orthogonal perturbations and endpoint-stable diagnostics.
+      - name: Known-answer geometry and diagnostic qualification
+        run: |
+          python research/physical_validation/replay_axis.py --self-test
+          python research/physical_validation/axis_diagnostics.py
+          python research/bayer_recovery/decode.py
+          python research/bayer_recovery/test_prefix.py
+          python research/fishsizing_pilot/test_geometry.py
+          python research/bayer_recovery/stereo_extent.py --self-test
+      - name: Reproduce frozen rejection and report optical-axis diagnostics
+        env:
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/aqt-yolo-config
+          WANDB_MODE: disabled
+        shell: bash
+        run: |
+          mkdir -p "$YOLO_CONFIG_DIR"
+          old=$(find prior-stereo -name pilot.json -type f)
+          python research/physical_validation/replay_axis.py axis-evidence prior-bayer/results.json "$old"
+          python -m pip freeze > axis-evidence/python-requirements.txt
+          git rev-parse HEAD > axis-evidence/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fishsizing-optical-axis-diagnostics
+          path: axis-evidence/
+          if-no-files-found: warn
+          retention-days: 30
