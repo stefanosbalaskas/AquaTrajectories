@@ -17,6 +17,7 @@ def parse(text):
 def audit(remote):
     with zipfile.ZipFile(remote) as z:
         groups={k:{} for k in ("images","depth","labels")}
+        opaque_rows=0;opaque_columns=[{"min":None,"max":None,"integer_count":0,"count":0} for _ in range(17)]
         other=[]
         names=set()
         for x in z.infolist():
@@ -24,8 +25,8 @@ def audit(remote):
             if p.is_absolute() or ".." in p.parts or "\\" in x.filename or x.filename in names:raise ValueError("unsafe or duplicate path")
             names.add(x.filename)
             if x.is_dir():continue
-            if len(p.parts)==3 and p.parts[0]=="dataset2" and p.parts[1] in groups:
-                g=groups[p.parts[1]]
+            if len(p.parts)==3 and p.parts[0]=="dataset2" and p.parts[1] in ("rbg","images","depth","labels"):
+                g=groups["images" if p.parts[1]=="rbg" else p.parts[1]]
                 if p.stem in g:raise ValueError("duplicate stem")
                 g[p.stem]=x
             else:other.append(x.filename)
@@ -39,6 +40,18 @@ def audit(remote):
             try:
                 s=b.decode("utf8")
                 fields.update(len(l.split()) for l in s.splitlines() if l.strip())
+                # A 17-field record is undocumented by the publisher. Report only
+                # numeric column properties; never infer coordinates or visibility.
+                for line in s.splitlines():
+                    parts=line.split()
+                    if len(parts)!=17:continue
+                    values=[float(q) for q in parts]
+                    if not all(math.isfinite(q) for q in values):continue
+                    opaque_rows+=1
+                    for stat,q in zip(opaque_columns,values):
+                        stat["min"]=q if stat["min"] is None else min(stat["min"],q)
+                        stat["max"]=q if stat["max"] is None else max(stat["max"],q)
+                        stat["count"]+=1;stat["integer_count"]+=int(q.is_integer())
                 v=parse(s)
                 row.update(status="valid",instances=len(v),paired_image=stem in groups["images"],paired_depth=stem in groups["depth"])
                 classes.update(str(int(a[0])) for a in v)
@@ -49,6 +62,8 @@ def audit(remote):
             "exact_stem_join":keys==set(groups["images"])==set(groups["depth"]),
             "valid_label_files":len(valid),"invalid_label_files":len(records)-len(valid),
             "valid_instances":sum(r["instances"] for r in valid),"class_counts":dict(classes),"observed_row_field_counts":dict(fields),
+            "opaque_17_field_finite_rows":opaque_rows,"opaque_17_field_column_statistics":opaque_columns,
+            "opaque_17_field_semantics_verified":False,"documented_schema_fields":13,
             "records":records,"metric_calibration_verified":False,"physical_reference_verified":False}
 def main(out):
     result={"dataset_doi":"10.17632/b249zyfswk.1","file_id":FILE_ID,"published_sha256":EXPECTED_SHA,"whole_file_sha256_verified":False,
@@ -72,6 +87,14 @@ def selftest():
         try:parse(bad)
         except ValueError:pass
         else:raise AssertionError("invalid row accepted")
+    import io
+    b=io.BytesIO()
+    with zipfile.ZipFile(b,"w") as z:
+        z.writestr("dataset2/rbg/a.jpg",b"fixture");z.writestr("dataset2/depth/a.jpg",b"fixture")
+        z.writestr("dataset2/labels/a.txt"," ".join(["0"]+["0.5"]*16))
+    a=audit(b)
+    assert a["exact_stem_join"] and a["opaque_17_field_finite_rows"]==1 and a["invalid_label_files"]==1
+    assert a["opaque_17_field_semantics_verified"] is False
     print("AQT_BEZIER_LABEL_SELFTEST_PASS")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("out",nargs="?",type=pathlib.Path);p.add_argument("--self-test",action="store_true");a=p.parse_args()
