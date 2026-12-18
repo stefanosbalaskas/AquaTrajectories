@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Test schema and audit source labels
+      - name: Test documented schema and record opaque 17-field discrepancies
         run: |
           python research/physical_validation/bezier_labels.py --self-test
           python research/physical_validation/bezier_labels.py bezier-label-evidence/audit.json
