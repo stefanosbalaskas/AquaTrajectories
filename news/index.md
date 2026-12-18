@@ -1,5 +1,22 @@
 # Changelog
 
+## aquaTrajectories 0.3.0 (engineering release candidate)
+
+- Freezes the 205-function R API and 17 habitat additions from the
+  0.3.0.9000 development series; requires new exact-source qualification
+  before publication.
+- Consolidates bounded physical-validation research and optional
+  Keypoint Draft v0.9.1 annotation interchange in the Git repository,
+  outside the R package archive. No new R runtime dependency.
+- Records the completed negative physical-reference pilot, failed remote
+  replay and unused-specimen acquisition, synthetic depth-contamination
+  results, CPU DLT oracle and external annotation schema discrepancy.
+  See `docs/V030_RESEARCH_CLOSURE.md`.
+- No independent biological or physical fish-length validation, CUDA
+  qualification, CRAN acceptance or new archival DOI is claimed. The
+  previous official release and CRAN candidate remain unchanged pending
+  publication approval.
+
 ## aquaTrajectories 0.3.0.9000 (habitat and cloud-validation development)
 
 - Records bounded public-data cloud experiments, including paired Bayer

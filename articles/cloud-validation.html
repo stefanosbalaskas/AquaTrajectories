@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">AquaTrajectories — aquatic movement science</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,9 +82,10 @@
 <div class="section level2">
 <h2 id="development-research-evidence">Development research evidence<a class="anchor" aria-label="anchor" href="#development-research-evidence"></a>
 </h2>
-<p><strong>Evidence snapshot: 17 December 2026.</strong> This page
-documents the development series 0.3.0.9000. It is not a new release,
-CRAN acceptance, or biological validation claim. The immutable <a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1" class="external-link">v0.2.1
+<p><strong>Evidence snapshot: 18 December 2026.</strong> This page
+documents the development series 0.3.0.9000 and subsequent engineering
+release candidate 0.3.0. It is not a new release, CRAN acceptance, or
+biological validation claim. The immutable <a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1" class="external-link">v0.2.1
 release</a> remains the recommended released software. The <a href="https://github.com/stefanosbalaskas/AquaTrajectories/tree/cran/resubmission-0.2.2" class="external-link">v0.2.2
 CRAN candidate</a> is preserved separately.</p>
 <div class="aqt-statusbar" role="group" aria-label="Development qualification and scientific limits">
@@ -177,8 +178,9 @@ source-linked verifier</a></p>
 </h3>
 <p>Configuration D was frozen before stereo measurement. All 12
 segmentation categories reproduced; five pairs passed stereo-support
-gates, but their longitudinal axes exceeded the 30-degree elevation
-limit. Frame 5 failed bilateral segmentation.</p>
+gates, but their longitudinal axes exceeded the 30-degree optical-axis
+tilt limit (angle from the rectified image plane; not elevation relative
+to gravity). Frame 5 failed bilateral segmentation.</p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -197,31 +199,31 @@ limit. Frame 5 failed bilateral segmentation.</p>
 <td align="right">0</td>
 <td align="right">1,073</td>
 <td align="right">76.32%</td>
-<td align="left">Axis elevation &gt;30 degrees</td>
+<td align="left">Optical-axis tilt &gt;30 degrees</td>
 </tr>
 <tr class="even">
 <td align="right">1</td>
 <td align="right">1,155</td>
 <td align="right">75.79%</td>
-<td align="left">Axis elevation &gt;30 degrees</td>
+<td align="left">Optical-axis tilt &gt;30 degrees</td>
 </tr>
 <tr class="odd">
 <td align="right">2</td>
 <td align="right">1,479</td>
 <td align="right">76.55%</td>
-<td align="left">Axis elevation &gt;30 degrees</td>
+<td align="left">Optical-axis tilt &gt;30 degrees</td>
 </tr>
 <tr class="even">
 <td align="right">3</td>
 <td align="right">2,080</td>
 <td align="right">82.38%</td>
-<td align="left">Axis elevation &gt;30 degrees</td>
+<td align="left">Optical-axis tilt &gt;30 degrees</td>
 </tr>
 <tr class="odd">
 <td align="right">4</td>
 <td align="right">2,610</td>
 <td align="right">84.25%</td>
-<td align="left">Axis elevation &gt;30 degrees</td>
+<td align="left">Optical-axis tilt &gt;30 degrees</td>
 </tr>
 <tr class="even">
 <td align="right">5</td>
@@ -287,6 +289,25 @@ original thresholds to obtain a favourable result.</p>
 <p><a href="research-evidence-dashboard.html">Released-software evidence
 dashboard</a> · <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/integration/v030-main-20261217/docs/V030_CLOUD_INTEGRATION.md" class="external-link">Development
 evidence ledger</a></p>
+</div>
+<div class="section level3">
+<h3 id="research-closure-and-optional-annotation-interchange">5. Research closure and optional annotation interchange<a class="anchor" aria-label="anchor" href="#research-closure-and-optional-annotation-interchange"></a>
+</h3>
+<p>Subsequent bounded research produced a CPU DLT oracle (6,000
+coordinate comparisons), a 600-cloud synthetic depth-contamination
+experiment, a two-reviewer anatomical chord contract, and an executed <a href="https://github.com/stefanosbalaskas/AquaTrajectories/actions/runs/50165972530" class="external-link">Keypoint
+Draft interoperability qualification</a> using four actual upstream
+projects on synthetic images. No real fish annotation performance or
+CUDA qualification is implied. A replay of rejected stereo geometry was
+blocked by a remote range timeout; neither selected unused specimen
+could be accessed within the nested ZIP cap. The final <a href="https://github.com/stefanosbalaskas/AquaTrajectories/actions/runs/50201790879" class="external-link">BézierFusion
+annotation audit</a> matched 159 image/depth/label sets, but found 390
+undocumented 17-field rows rather than the stated 13-field format. No
+metric reconstruction was attempted.</p>
+<p>The bounded research phase is closed. Consult the <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md" class="external-link">final
+evidence register</a> and <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/KEYPOINT_DRAFT_INTEROP.md" class="external-link">Keypoint
+Draft usage guide</a>. Independent physical validation remains future
+research, not a software certification claim.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

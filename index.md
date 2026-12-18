@@ -55,16 +55,24 @@ interpretation; they do not independently establish a fish’s biological
 identity or a causal response. [Methods and
 assumptions](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md).
 
-**Development source 0.3.0.9000:** 205 documented R exports, including
-habitat interoperability and reviewed anatomical geometry. This is not a
-new qualified release or CRAN publication. Exploratory FishSizing
-processing increased bilateral segmentation eligibility to 5/6 pairs,
-but all six failed final measurement acceptance. No physical length
-estimate or biological accuracy is established. [Development evidence,
-source provenance and
+**Version 0.3.0 engineering release candidate:** 205 documented R
+exports, including habitat interoperability and reviewed anatomical
+geometry. This is not a new qualified release or CRAN publication.
+Exploratory FishSizing processing increased bilateral segmentation
+eligibility to 5/6 pairs, but all six failed final measurement
+acceptance. No physical length estimate or biological accuracy is
+established. [Development evidence, source provenance and
 limitations](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md).
 Released v0.2.1 coverage and qualification do not transfer to
 development code.
+
+**Feature freeze:** The 0.3.0 candidate consolidates the 205-function
+development API, independent CPU numerical oracle, documented negative
+data-access outcomes and optional Keypoint Draft review interchange. See
+the [research closure and evidence
+register](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md).
+Candidate qualification is distinct from the current v0.2.1 release; no
+physical accuracy or CUDA qualification is claimed.
 
 ## Explore the development research
 

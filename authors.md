@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/DESCRIPTION)
 
 Balaskas S (2026). *aquaTrajectories: Aquatic Animal Movement and
-Multiview Trajectories*. R package version 0.3.0.9000,
+Multiview Trajectories*. R package version 0.3.0,
 <https://stefanosbalaskas.github.io/AquaTrajectories/>.
 
     @Manual{,
       title = {aquaTrajectories: Aquatic Animal Movement and Multiview Trajectories},
       author = {Stefanos Balaskas},
       year = {2026},
-      note = {R package version 0.3.0.9000},
+      note = {R package version 0.3.0},
       url = {https://stefanosbalaskas.github.io/AquaTrajectories/},
     }

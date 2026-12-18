@@ -2,9 +2,10 @@
 
 ## Development research evidence
 
-**Evidence snapshot: 17 December 2026.** This page documents the
-development series 0.3.0.9000. It is not a new release, CRAN acceptance,
-or biological validation claim. The immutable [v0.2.1
+**Evidence snapshot: 18 December 2026.** This page documents the
+development series 0.3.0.9000 and subsequent engineering release
+candidate 0.3.0. It is not a new release, CRAN acceptance, or biological
+validation claim. The immutable [v0.2.1
 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 remains the recommended released software. The [v0.2.2 CRAN
 candidate](https://github.com/stefanosbalaskas/AquaTrajectories/tree/cran/resubmission-0.2.2)
@@ -79,16 +80,17 @@ verifier](https://github.com/stefanosbalaskas/AquaTrajectories/blob/research/clo
 
 Configuration D was frozen before stereo measurement. All 12
 segmentation categories reproduced; five pairs passed stereo-support
-gates, but their longitudinal axes exceeded the 30-degree elevation
-limit. Frame 5 failed bilateral segmentation.
+gates, but their longitudinal axes exceeded the 30-degree optical-axis
+tilt limit (angle from the rectified image plane; not elevation relative
+to gravity). Frame 5 failed bilateral segmentation.
 
 | Left ordinal | Supported 3D points | Left mask stereo support | Final decision |
 |---:|---:|---:|:---|
-| 0 | 1,073 | 76.32% | Axis elevation \>30 degrees |
-| 1 | 1,155 | 75.79% | Axis elevation \>30 degrees |
-| 2 | 1,479 | 76.55% | Axis elevation \>30 degrees |
-| 3 | 2,080 | 82.38% | Axis elevation \>30 degrees |
-| 4 | 2,610 | 84.25% | Axis elevation \>30 degrees |
+| 0 | 1,073 | 76.32% | Optical-axis tilt \>30 degrees |
+| 1 | 1,155 | 75.79% | Optical-axis tilt \>30 degrees |
+| 2 | 1,479 | 76.55% | Optical-axis tilt \>30 degrees |
+| 3 | 2,080 | 82.38% | Optical-axis tilt \>30 degrees |
+| 4 | 2,610 | 84.25% | Optical-axis tilt \>30 degrees |
 | 5 | NA | NA | Segmentation rejected |
 
 **No frame was accepted.** No robust PCA extent or comparison with the
@@ -134,3 +136,27 @@ original thresholds to obtain a favourable result.
 dashboard](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md)
 · [Development evidence
 ledger](https://github.com/stefanosbalaskas/AquaTrajectories/blob/integration/v030-main-20261217/docs/V030_CLOUD_INTEGRATION.md)
+
+### 5. Research closure and optional annotation interchange
+
+Subsequent bounded research produced a CPU DLT oracle (6,000 coordinate
+comparisons), a 600-cloud synthetic depth-contamination experiment, a
+two-reviewer anatomical chord contract, and an executed [Keypoint Draft
+interoperability
+qualification](https://github.com/stefanosbalaskas/AquaTrajectories/actions/runs/50165972530)
+using four actual upstream projects on synthetic images. No real fish
+annotation performance or CUDA qualification is implied. A replay of
+rejected stereo geometry was blocked by a remote range timeout; neither
+selected unused specimen could be accessed within the nested ZIP cap.
+The final [BézierFusion annotation
+audit](https://github.com/stefanosbalaskas/AquaTrajectories/actions/runs/50201790879)
+matched 159 image/depth/label sets, but found 390 undocumented 17-field
+rows rather than the stated 13-field format. No metric reconstruction
+was attempted.
+
+The bounded research phase is closed. Consult the [final evidence
+register](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md)
+and [Keypoint Draft usage
+guide](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/KEYPOINT_DRAFT_INTEROP.md).
+Independent physical validation remains future research, not a software
+certification claim.
