@@ -1,0 +1,183 @@
+name: v0.3.0 exact-source engineering release qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "DESCRIPTION"
+      - "CITATION.cff"
+      - "NAMESPACE"
+      - "R/**"
+      - "man/**"
+      - "tests/**"
+      - "inst/**"
+      - ".Rbuildignore"
+      - ".github/workflows/release-v030-candidate.yml"
+      - "scripts/core2_execution_coverage.R"
+      - "scripts/coverage100_audit.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aqt-v030-candidate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'release/v0.3.0-candidate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: local::.
+          extra-packages: any::roxygen2
+      - name: Freeze version and regenerate reference documentation
+        shell: bash
+        run: |
+          grep -qx 'Version: 0.3.0' DESCRIPTION
+          grep -qx 'version: 0.3.0' CITATION.cff
+          Rscript -e 'stopifnot(length(grep("^export\\(",readLines("NAMESPACE")))==205L);roxygen2::roxygenise()'
+          git show HEAD:DESCRIPTION > DESCRIPTION
+          git diff --exit-code -- R NAMESPACE man DESCRIPTION
+          R CMD build .
+          test -s aquaTrajectories_0.3.0.tar.gz
+      - name: Verify source archive and write exact-source manifest
+        shell: bash
+        run: |
+          mkdir candidate-source
+          mv aquaTrajectories_0.3.0.tar.gz candidate-source/
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess,tarfile
+          root=pathlib.Path("candidate-source")
+          p=root/"aquaTrajectories_0.3.0.tar.gz"
+          sha=hashlib.sha256(p.read_bytes()).hexdigest()
+          with tarfile.open(p) as t:
+              names=t.getnames()
+              assert len(names)==len(set(names))
+              assert all(n=="aquaTrajectories" or n.startswith("aquaTrajectories/") for n in names)
+              assert not any(".." in pathlib.PurePosixPath(n).parts for n in names)
+              assert not any(n.startswith(("aquaTrajectories/research/","aquaTrajectories/docs/","aquaTrajectories/.github/","aquaTrajectories/pkgdown/")) for n in names)
+              d=t.extractfile("aquaTrajectories/DESCRIPTION").read().decode()
+              ns=t.extractfile("aquaTrajectories/NAMESPACE").read().decode()
+              assert "Version: 0.3.0" in d.splitlines()
+              assert sum(l.startswith("export(") for l in ns.splitlines())==205
+          manifest={"version":"0.3.0","source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"exports":205,"tarball":p.name,"sha256":sha,"archive_members":len(names),"physical_accuracy_verified":False,"cuda_qualified":False}
+          (root/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          print("AQT_V030_SOURCE_MANIFEST",json.dumps(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v030-exact-source
+          path: candidate-source/
+          if-no-files-found: error
+  check:
+    needs: source
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            r: devel
+          - os: windows-latest
+            r: release
+          - os: macos-latest
+            r: release
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r }}
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: local::.
+          extra-packages: any::rcmdcheck, any::RANN
+      - uses: actions/download-artifact@v4
+        with:
+          name: v030-exact-source
+          path: candidate-source
+      - name: Verify identical source tarball on this platform
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          p=pathlib.Path("candidate-source")
+          m=json.loads((p/"manifest.json").read_text())
+          assert m["source_commit"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          assert hashlib.sha256((p/m["tarball"]).read_bytes()).hexdigest()==m["sha256"]
+          print("AQT_V030_IDENTICAL_SOURCE",m["sha256"])
+          PY
+      - name: Strict whole-package R check and installation
+        shell: bash
+        run: |
+          Rscript --vanilla -e 'x<-rcmdcheck::rcmdcheck("candidate-source/aquaTrajectories_0.3.0.tar.gz",args=c("--no-manual"),error_on="never",check_dir="candidate-check");m<-list(errors=length(x$errors),warnings=length(x$warnings),notes=length(x$notes),R=R.version.string,platform=R.version$platform);jsonlite::write_json(m,"candidate-check-result.json",auto_unbox=TRUE,pretty=TRUE);print(m);stopifnot(sum(m$errors,m$warnings,m$notes)==0L)'
+          R CMD INSTALL candidate-source/aquaTrajectories_0.3.0.tar.gz
+          Rscript --vanilla -e 'stopifnot(as.character(packageVersion("aquaTrajectories"))=="0.3.0",length(getNamespaceExports("aquaTrajectories"))==205L)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v030-check-${{ matrix.os }}-${{ matrix.r }}
+          path: |
+            candidate-source/manifest.json
+            candidate-check-result.json
+            candidate-check/
+          if-no-files-found: warn
+  coverage:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            local::.
+            any::covr
+            any::testthat
+            any::svglite
+            any::ragg
+      - name: Measure exact candidate's executed R expressions
+        shell: bash
+        run: |
+          grep -qx 'Version: 0.3.0' DESCRIPTION
+          Rscript --vanilla -e 'testthat::test_local(filter="covr100",reporter="summary",stop_on_failure=TRUE)'
+          Rscript --vanilla scripts/core2_execution_coverage.R coverage100-real
+          python scripts/coverage100_audit.py coverage100-real --output coverage100-report --target 100
+          git rev-parse HEAD > coverage100-report/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v030-coverage-exact-source
+          path: |
+            coverage100-real/EXECUTED_COVERAGE.csv
+            coverage100-real/EXECUTION_COVERAGE_SUMMARY.json
+            coverage100-report/
+          if-no-files-found: warn
