@@ -81,6 +81,12 @@
   Version-specific software qualification, paired FishSizing
   segmentation evidence, and explicit physical-measurement limitations.
 
+- [Version 0.3.0 — qualified source and
+  reproducibility](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md):
+
+  Exact-source engineering qualification, installation, scientific
+  boundaries and annotation interoperability.
+
 ### From pixels to trajectories
 
 - [Fish video tracking and time-faithful data

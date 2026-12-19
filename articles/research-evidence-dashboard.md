@@ -2,6 +2,15 @@
 
 ## Scientific evidence and release status
 
+> **Qualified source update (18 December 2026):** The [v0.3.0
+> qualification
+> page](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md)
+> records all 19 active checks passed, 205 documented exports, 100%
+> measured R expression coverage and the exact installation commit. This
+> is engineering qualification on main, not a published tag or a new
+> biological-validation claim. The following v0.2.1 release evidence
+> remains historically scoped.
+
 **Evidence snapshot: 23 November 2026.** The current published software
 is [AquaTrajectories
 v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1).

@@ -533,7 +533,7 @@ reporting.
 - [`aqt_spatial_support()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_spatial_support.md)
   : Compare spatial occupancy with explicit equal-window coverage checks
 
-## Underwater habitat interoperability (development)
+## Underwater habitat interoperability (0.3.0)
 
 Framed point scenes, camera poses, registration, proximity and visual
 overlays.

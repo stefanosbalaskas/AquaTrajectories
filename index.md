@@ -1,114 +1,139 @@
-# From aquatic observations to reproducible movement science
+# Explore aquatic movement with AquaTrajectories 0.3.0
 
-Open-source aquatic movement science · current qualified release v0.2.1
+AQUATRAJECTORIES / SCIENTIFIC RESEARCH SOFTWARE
 
-Analyze, validate and visualize 2D/3D aquatic-animal trajectories
-already in hand, using R. Video and Python tracker adapters are
-optional. Start with source-linked synthetic examples, then supply
-original records, declared units and—where applicable—independent camera
-calibration and identity evidence.
+From tracked observations to reproducible aquatic movement science.
+Analyze 2D and 3D trajectories, reconstruct calibrated scenes, review
+anatomical landmarks, quantify uncertainty and generate
+publication-ready results.
 
-[Reproduce
-v0.2.1](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md)[Run
+[Explore v0.3.0
+qualification](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md)[Browse
+all 205
+functions](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.md)[Start
 a five-minute
-example](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstart-five-minutes.md)[Open
-interactive
-lab](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.md)[Plan
-your
-experiment](https://stefanosbalaskas.github.io/AquaTrajectories/articles/plan-your-experiment.md)
+analysis](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstart-five-minutes.md)
 
-v0.2.1 · 188 documented R exports15 reference categories in v0.2.1100%
-measured R expression coverageLinux · Windows · macOS qualified
+**205**documented R functions
 
-**Current software:** The [AquaTrajectories v0.2.1 GitHub
-release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
-contains 188 documented R exports. Its exact source archive passed
-strict R package checks on Linux, Windows and macOS, with 100.0000%
-measured instrumented R code coverage and zero uncovered expressions.
-Download the source and qualification evidence from the versioned
-release; code coverage is not a measure of fish-detection or biological
-accuracy. The [Zenodo DOI
-10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905)
-belongs to historical v0.1.1, not v0.2.1. Neither CRAN publication nor a
-new v0.2.1 DOI is claimed.
+**100%**measured R expression coverage
 
-**Real-data analytical replay (M10):** An exact-v0.2.1 Windows R replay
-of frozen five-sequence BrackishMOT analytical inputs reproduced **65/65
-independent R–Python comparisons**: 59 identical finite values and six
-jointly undefined values. The replay reused archived publisher-reference
-matching and external model/tracker observations; it did **not** rerun
-YOLO/ByteTrack inference, independently reannotate fish, or certify
-physical underwater 3D, camera exposure clocks, welfare or treatment
-effects. [Read the evidence scope and
-limitations](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/M10_ANALYTICAL_V021_REPLAY_SUMMARY.md)
-and [research-evidence
-dashboard](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md).
-Source videos, model weights and restricted research inputs are not
-distributed by this site.
+**3**operating systems passed
 
-**Scientific safeguards:** The eight-part safeguards upgrade from [PR
-\#109](https://github.com/stefanosbalaskas/AquaTrajectories/pull/109) is
-included in v0.2.1, including estimator-specification comparisons,
-measurement-unit contracts, independent-unit checks, spatial support and
-source-linked reporting. These diagnostics can reveal unsupported
-interpretation; they do not independently establish a fish’s biological
-identity or a causal response. [Methods and
-assumptions](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md).
+**19/19**active qualification checks passed
 
-**Version 0.3.0 engineering release candidate:** 205 documented R
-exports, including habitat interoperability and reviewed anatomical
-geometry. This is not a new qualified release or CRAN publication.
-Exploratory FishSizing processing increased bilateral segmentation
-eligibility to 5/6 pairs, but all six failed final measurement
-acceptance. No physical length estimate or biological accuracy is
-established. [Development evidence, source provenance and
-limitations](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md).
-Released v0.2.1 coverage and qualification do not transfer to
-development code.
+**Qualified source on main:** 0.3.0 · **Current qualified release
+v0.2.1:** latest published GitHub tag. Version 0.3.0 publication is
+pending; independent physical accuracy and CUDA validation are not
+established.
 
-**Feature freeze:** The 0.3.0 candidate consolidates the 205-function
-development API, independent CPU numerical oracle, documented negative
-data-access outcomes and optional Keypoint Draft review interchange. See
-the [research closure and evidence
-register](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md).
-Candidate qualification is distinct from the current v0.2.1 release; no
-physical accuracy or CUDA qualification is claimed.
+**Use qualified source**
 
-## Explore the development research
+Install the exact qualified v0.3.0 commit, not an unpinned moving
+branch.
 
-[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.md)
+[Version-specific
+installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html#install)
 
-Development · empirical evidence
+**Use published release**
 
-### Cloud validation and habitat research
+v0.2.1 · 188 documented R exports · 15 reference categories in that
+release.
 
-48 actual paired CPU inferences, source hashes and a transparent
-negative physical-reference result.
+[Download official
+v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
+
+**Interpret evidence correctly**
+
+Software tests are not physical fish-length validation. Historical
+Zenodo DOI: 10.5281/zenodo.24262905 (v0.1.1).
+
+[Read evidence
+boundaries](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md)
+
+## What’s new in 0.3.0
 
 [](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_scene.md)
 
-Development · scene analysis
+17 new R functions · habitat
 
-### Underwater habitat interoperability
+### Underwater habitat and spatial geometry
 
-Point scenes, holdout registration, proximity, Gaussian previews and
-reviewed anatomical geometry.
+Import point scenes, register coordinate frames using holdouts,
+calculate proximity, and inspect external-render overlays and Gaussian
+previews.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_reconstruct.md)
+
+Anatomical geometry
+
+### Reconstruct reviewed body landmarks
+
+Use calibrated multiview observations, temporal and geometric rejection
+gates, explicit missingness and conditional body measurements.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html#annotation)
+
+Optional Python interoperability
+
+### Keypoint Draft review interchange
+
+Five-landmark fish template, original pixel coordinates, review
+provenance and paired-camera fork-chord audit. Tested with four upstream
+synthetic projects.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.md)
+
+Evidence · real and synthetic
+
+### Research validation and negative results
+
+48 actual CPU inferences, 6,000 numerical comparisons, 600 synthetic
+contamination clouds and explicit acquisition limits.
 
 [](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.md)
 
-Development · API
+Complete API
 
-### 205 documented R functions
+### 205 documented functions
 
-Explore the complete development reference, including 17 habitat
-additions; released v0.2.1 has 188 exports.
+Browse 16 scientific reference categories from data import through
+statistical analysis, visualization and habitat research.
+
+[](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-laboratory.md)
+
+Interactive browser laboratory
+
+### Explore methods before collecting data
+
+Inspect refracted rays, synchronized local video and trajectory CSVs, or
+execute bounded R examples via webR.
+
+## Evidence at a glance
+
+**Software qualification**100% measured R expression coverage; 8,768
+instrumented records; zero uncovered expressions. [Exact source and
+CI](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md).
+
+**Numerical oracle**6,000 CPU coordinate comparisons; maximum
+discrepancy 2.18e-14 m in a synthetic rectified DLT fixture.
+
+**Physical validation**0/6 accepted stereo frames in one specimen. No
+length estimate; CUDA not executed.
 
 ![Bilateral segmentation eligibility in six stereo pairs increased from
 2/6 in baseline to 5/6 in configuration D; final physical acceptance was
 0/6.](cloud-validation-eligibility.svg)
 
-Actual same-specimen exploratory segmentation experiment, not labelled
-detection or physical measurement accuracy.
+Actual same-specimen segmentation eligibility; not labelled detection
+precision or physical measurement accuracy.
+
+**Historical real-data analytical replay (M10):** v0.2.1 reproduced
+65/65 R–Python comparisons on frozen BrackishMOT analytical inputs,
+without rerunning detector/tracker inference. [Read the evidence
+dashboard](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md)
+· [Reproduce
+v0.2.1](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md).
 
 ## Evidence safeguards — know what your trajectory data can support
 
@@ -165,7 +190,7 @@ manifests from a source-linked synthetic research example.
 
 [Read the evidence-safeguards
 guide](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md)[Browse
-the development reference (205
+the v0.3.0 reference (205
 functions)](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)[View
 verified
 implementation](https://github.com/stefanosbalaskas/AquaTrajectories/pull/109)
@@ -433,8 +458,8 @@ interpreter from a public CDN only after you choose to initialize it.
 
 Explore deterministic examples that separate **what software computes**
 from **what real biological observations establish**. Each exercise runs
-locally in the browser, uses invented inputs, and links to the current
-v0.2.1 R documentation. Browser simulations remain separate from the
+locally in the browser, uses invented inputs, and links to
+version-scoped R examples. Browser simulations remain separate from the
 installed package.
 
 [](https://stefanosbalaskas.github.io/AquaTrajectories/scientific-tracking-lab.md)
@@ -493,7 +518,7 @@ analysis](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstar
 **Explore**[Complete workflow
 atlas](https://stefanosbalaskas.github.io/AquaTrajectories/articles/workflows-atlas.md)
 
-**Reference**[205-function development guided
+**Reference**[205-function guided
 index](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.md)
 
 **Research**[Evidence and validation
@@ -565,15 +590,22 @@ interpretation limits.
 
 ## Project and release information
 
+- [Qualified v0.3.0 source and
+  evidence](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md)
+
 - [GitHub source](https://github.com/stefanosbalaskas/AquaTrajectories)
+
 - [Official v0.2.1 GitHub
   release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
+
 - [Historical v0.1.1 Zenodo DOI:
   10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) ·
   [Download
   BibTeX](https://stefanosbalaskas.github.io/AquaTrajectories/AquaTrajectories-v0.1.1.bib)
+
 - [Current scientific methods and validation
   protocols](https://github.com/stefanosbalaskas/AquaTrajectories/tree/v0.2.1/docs)
+
 - [Function
   documentation](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)
   · [Publication
