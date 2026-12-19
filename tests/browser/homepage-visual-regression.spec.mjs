@@ -49,3 +49,20 @@ test("homepage secondary CTA readable in dark theme",async({page})=>{
  expect(result.label).toBeTruthy();
  expect(contrast(result.color,result.background),"Dark mode CTA contrast").toBeGreaterThanOrEqual(4.5);
 });
+
+test("qualified v0.3.0 is primary and released v0.2.1 remains distinct",async({page})=>{
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:900});
+  await page.goto("/index.html");
+  const hero=page.locator(".aqt-v030-hero");
+  await expect(hero.getByRole("heading",{level:1})).toContainText("AquaTrajectories 0.3.0");
+  await expect(hero.locator(".aqt-v030-metrics strong")).toHaveText(["205","100%","3","19/19"]);
+  await expect(hero.locator(".aqt-v030-boundary")).toContainText("publication is pending");
+  await expect(page.locator(".aqt-version-strip")).toContainText("Download official v0.2.1");
+  const bounds=await hero.locator(".aqt-v030-metrics > div").evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right};}));
+  for(const b of bounds){expect(b.left).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual(width+1);}
+  await hero.getByRole("link",{name:"Explore v0.3.0 qualification"}).click();
+  await expect(page).toHaveURL(/v030-qualification\.html/);
+  await expect(page.locator("body")).toContainText("fff8b9e13a3d7fb595f8f7554951514bdb610fc5");
+ }
+});
