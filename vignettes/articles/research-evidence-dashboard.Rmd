@@ -5,6 +5,8 @@ description: "AquaTrajectories v0.2.1 release qualification, M10 exact-version R
 
 # Scientific evidence and release status
 
+> **Qualified source update (18 December 2026):** The [v0.3.0 qualification page](v030-qualification.html) records all 19 active checks passed, 205 documented exports, 100% measured R expression coverage and the exact installation commit. This is engineering qualification on main, not a published tag or a new biological-validation claim. The following v0.2.1 release evidence remains historically scoped.
+
 **Evidence snapshot: 23 November 2026.** The current published software is [AquaTrajectories v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1). The source archive, qualification ZIP and SHA-256 checksums are versioned release assets. This page distinguishes cross-platform **software qualification** from the later **M10 real-data R analytical replay**, and both from biological or physical validation.
 
 <div class="aqt-statusbar" role="group" aria-label="Release and empirical numerical verification">

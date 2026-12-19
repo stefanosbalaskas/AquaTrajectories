@@ -1,27 +1,33 @@
-<section class="aqt-hero">
-<p class="aqt-eyebrow">Open-source aquatic movement science · current qualified release v0.2.1</p>
-<h1>From aquatic observations to reproducible movement science</h1>
-<p>Analyze, validate and visualize 2D/3D aquatic-animal trajectories already in hand, using R. Video and Python tracker adapters are optional. Start with source-linked synthetic examples, then supply original records, declared units and—where applicable—independent camera calibration and identity evidence.</p>
-<div class="aqt-cta"><a href="articles/reproducible-research-release.html">Reproduce v0.2.1</a><a href="articles/quickstart-five-minutes.html">Run a five-minute example</a><a href="synthetic-explorer.html">Open interactive lab</a><a href="articles/plan-your-experiment.html">Plan your experiment</a></div>
-<div class="aqt-badges"><span>v0.2.1 · 188 documented R exports</span><span>15 reference categories in v0.2.1</span><span>100% measured R expression coverage</span><span>Linux · Windows · macOS qualified</span></div>
+<section class="aqt-hero aqt-v030-hero" aria-label="Qualified AquaTrajectories version 0.3.0">
+<p class="aqt-eyebrow">AQUATRAJECTORIES / SCIENTIFIC RESEARCH SOFTWARE</p>
+<h1>Explore aquatic movement with AquaTrajectories 0.3.0</h1>
+<p>From tracked observations to reproducible aquatic movement science. Analyze 2D and 3D trajectories, reconstruct calibrated scenes, review anatomical landmarks, quantify uncertainty and generate publication-ready results.</p>
+<div class="aqt-cta"><a href="articles/v030-qualification.html">Explore v0.3.0 qualification</a><a href="articles/function-atlas.html">Browse all 205 functions</a><a href="articles/quickstart-five-minutes.html">Start a five-minute analysis</a></div>
+<div class="aqt-v030-metrics" aria-label="Exact-source engineering qualification"><div><strong>205</strong><span>documented R functions</span></div><div><strong>100%</strong><span>measured R expression coverage</span></div><div><strong>3</strong><span>operating systems passed</span></div><div><strong>19/19</strong><span>active qualification checks passed</span></div></div>
+<p class="aqt-v030-boundary"><strong>Qualified source on main:</strong> 0.3.0 · <strong>Current qualified release v0.2.1:</strong> latest published GitHub tag. Version 0.3.0 publication is pending; independent physical accuracy and CUDA validation are not established.</p>
 </section>
 
-<div class="aqt-note"><strong>Current software:</strong> The <a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1">AquaTrajectories v0.2.1 GitHub release</a> contains 188 documented R exports. Its exact source archive passed strict R package checks on Linux, Windows and macOS, with 100.0000% measured instrumented R code coverage and zero uncovered expressions. Download the source and qualification evidence from the versioned release; code coverage is not a measure of fish-detection or biological accuracy. The <a href="https://doi.org/10.5281/zenodo.24262905">Zenodo DOI 10.5281/zenodo.24262905</a> belongs to historical v0.1.1, not v0.2.1. Neither CRAN publication nor a new v0.2.1 DOI is claimed.</div>
+<div class="aqt-version-strip" aria-label="Version and evidence boundaries"><div><strong>Use qualified source</strong><p>Install the exact qualified v0.3.0 commit, not an unpinned moving branch.</p><a href="articles/v030-qualification.html#install">Version-specific installation</a></div><div><strong>Use published release</strong><p>v0.2.1 · 188 documented R exports · 15 reference categories in that release.</p><a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1">Download official v0.2.1</a></div><div><strong>Interpret evidence correctly</strong><p>Software tests are not physical fish-length validation. Historical Zenodo DOI: 10.5281/zenodo.24262905 (v0.1.1).</p><a href="articles/research-evidence-dashboard.html">Read evidence boundaries</a></div></div>
 
-<div class="aqt-note"><strong>Real-data analytical replay (M10):</strong> An exact-v0.2.1 Windows R replay of frozen five-sequence BrackishMOT analytical inputs reproduced <strong>65/65 independent R–Python comparisons</strong>: 59 identical finite values and six jointly undefined values. The replay reused archived publisher-reference matching and external model/tracker observations; it did <strong>not</strong> rerun YOLO/ByteTrack inference, independently reannotate fish, or certify physical underwater 3D, camera exposure clocks, welfare or treatment effects. <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/M10_ANALYTICAL_V021_REPLAY_SUMMARY.md">Read the evidence scope and limitations</a> and <a href="articles/research-evidence-dashboard.html">research-evidence dashboard</a>. Source videos, model weights and restricted research inputs are not distributed by this site.</div>
+## What's new in 0.3.0
 
-<div class="aqt-note"><strong>Scientific safeguards:</strong> The eight-part safeguards upgrade from <a href="https://github.com/stefanosbalaskas/AquaTrajectories/pull/109">PR #109</a> is included in v0.2.1, including estimator-specification comparisons, measurement-unit contracts, independent-unit checks, spatial support and source-linked reporting. These diagnostics can reveal unsupported interpretation; they do not independently establish a fish's biological identity or a causal response. <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md">Methods and assumptions</a>.</div>
+<div class="aqt-cardgrid aqt-v030-featuregrid">
+<a class="aqt-card" href="reference/aqt_habitat_scene.html"><div class="aqt-kicker">17 new R functions · habitat</div><h3>Underwater habitat and spatial geometry</h3><p>Import point scenes, register coordinate frames using holdouts, calculate proximity, and inspect external-render overlays and Gaussian previews.</p></a>
+<a class="aqt-card" href="reference/aqt_habitat_body_reconstruct.html"><div class="aqt-kicker">Anatomical geometry</div><h3>Reconstruct reviewed body landmarks</h3><p>Use calibrated multiview observations, temporal and geometric rejection gates, explicit missingness and conditional body measurements.</p></a>
+<a class="aqt-card" href="articles/v030-qualification.html#annotation"><div class="aqt-kicker">Optional Python interoperability</div><h3>Keypoint Draft review interchange</h3><p>Five-landmark fish template, original pixel coordinates, review provenance and paired-camera fork-chord audit. Tested with four upstream synthetic projects.</p></a>
+<a class="aqt-card" href="articles/cloud-validation.html"><div class="aqt-kicker">Evidence · real and synthetic</div><h3>Research validation and negative results</h3><p>48 actual CPU inferences, 6,000 numerical comparisons, 600 synthetic contamination clouds and explicit acquisition limits.</p></a>
+<a class="aqt-card" href="articles/function-atlas.html"><div class="aqt-kicker">Complete API</div><h3>205 documented functions</h3><p>Browse 16 scientific reference categories from data import through statistical analysis, visualization and habitat research.</p></a>
+<a class="aqt-card" href="articles/research-laboratory.html"><div class="aqt-kicker">Interactive browser laboratory</div><h3>Explore methods before collecting data</h3><p>Inspect refracted rays, synchronized local video and trajectory CSVs, or execute bounded R examples via webR.</p></a>
+</div>
 
-<div class="aqt-note"><strong>Version 0.3.0 engineering release candidate:</strong> 205 documented R exports, including habitat interoperability and reviewed anatomical geometry. This is not a new qualified release or CRAN publication. Exploratory FishSizing processing increased bilateral segmentation eligibility to 5/6 pairs, but all six failed final measurement acceptance. No physical length estimate or biological accuracy is established. <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/V030_CLOUD_INTEGRATION.md">Development evidence, source provenance and limitations</a>. Released v0.2.1 coverage and qualification do not transfer to development code.</div>
+## Evidence at a glance
 
-<div class="aqt-note"><strong>Feature freeze:</strong> The 0.3.0 candidate consolidates the 205-function development API, independent CPU numerical oracle, documented negative data-access outcomes and optional Keypoint Draft review interchange. See the <a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md">research closure and evidence register</a>. Candidate qualification is distinct from the current v0.2.1 release; no physical accuracy or CUDA qualification is claimed.</div>
-
-## Explore the development research
-
-<div class="aqt-cardgrid"><a class="aqt-card" href="articles/cloud-validation.html"><div class="aqt-kicker">Development · empirical evidence</div><h3>Cloud validation and habitat research</h3><p>48 actual paired CPU inferences, source hashes and a transparent negative physical-reference result.</p></a><a class="aqt-card" href="reference/aqt_habitat_scene.html"><div class="aqt-kicker">Development · scene analysis</div><h3>Underwater habitat interoperability</h3><p>Point scenes, holdout registration, proximity, Gaussian previews and reviewed anatomical geometry.</p></a><a class="aqt-card" href="articles/function-atlas.html"><div class="aqt-kicker">Development · API</div><h3>205 documented R functions</h3><p>Explore the complete development reference, including 17 habitat additions; released v0.2.1 has 188 exports.</p></a></div>
+<div class="aqt-statusbar" role="group" aria-label="Bounded v0.3.0 evidence"><div><strong>Software qualification</strong><span>100% measured R expression coverage; 8,768 instrumented records; zero uncovered expressions. <a href="articles/v030-qualification.html">Exact source and CI</a>.</span></div><div><strong>Numerical oracle</strong><span>6,000 CPU coordinate comparisons; maximum discrepancy 2.18e-14 m in a synthetic rectified DLT fixture.</span></div><div><strong>Physical validation</strong><span>0/6 accepted stereo frames in one specimen. No length estimate; CUDA not executed.</span></div></div>
 
 <div class="aqt-figure"><img src="cloud-validation-eligibility.svg" alt="Bilateral segmentation eligibility in six stereo pairs increased from 2/6 in baseline to 5/6 in configuration D; final physical acceptance was 0/6." loading="lazy"></div>
-<p class="aqt-figure-caption">Actual same-specimen exploratory segmentation experiment, not labelled detection or physical measurement accuracy.</p>
+<p class="aqt-figure-caption">Actual same-specimen segmentation eligibility; not labelled detection precision or physical measurement accuracy.</p>
+
+<div class="aqt-note"><strong>Historical real-data analytical replay (M10):</strong> v0.2.1 reproduced 65/65 R–Python comparisons on frozen BrackishMOT analytical inputs, without rerunning detector/tracker inference. <a href="articles/research-evidence-dashboard.html">Read the evidence dashboard</a> · <a href="articles/reproducible-research-release.html">Reproduce v0.2.1</a>.</div>
 
 ## Evidence safeguards — know what your trajectory data can support
 
@@ -35,7 +41,7 @@ The new evidence layer is designed to expose specification sensitivity, unverifi
 <a class="aqt-card" href="reference/aqt_evidence_report.html"><div class="aqt-kicker">05 · Reproduce</div><h3>Export evidence-aware reports</h3><p>Produce cautious interpretation statements, graphics and SHA-256 manifests from a source-linked synthetic research example.</p></a>
 </div>
 
-<div class="aqt-cta"><a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md">Read the evidence-safeguards guide</a><a href="reference/index.html">Browse the development reference (205 functions)</a><a href="https://github.com/stefanosbalaskas/AquaTrajectories/pull/109">View verified implementation</a></div>
+<div class="aqt-cta"><a href="https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/docs/EVIDENCE_SAFEGUARDS_V1.md">Read the evidence-safeguards guide</a><a href="reference/index.html">Browse the v0.3.0 reference (205 functions)</a><a href="https://github.com/stefanosbalaskas/AquaTrajectories/pull/109">View verified implementation</a></div>
 
 **Availability:** Install the immutable v0.2.1 release (`remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")`). Historical v0.1.1, v0.1.2 and v0.2.0 releases remain unchanged. The safeguards are scientific diagnostics—not certification of biological identity, causal feeding effects or physically validated underwater 3D kinematics.
 
@@ -104,7 +110,7 @@ These modules are research aids and synthetic teaching tools, **not** empirical 
 
 ## Scientific teaching: four interactive laboratories
 
-Explore deterministic examples that separate **what software computes** from **what real biological observations establish**. Each exercise runs locally in the browser, uses invented inputs, and links to the current v0.2.1 R documentation. Browser simulations remain separate from the installed package.
+Explore deterministic examples that separate **what software computes** from **what real biological observations establish**. Each exercise runs locally in the browser, uses invented inputs, and links to version-scoped R examples. Browser simulations remain separate from the installed package.
 
 <div class="aqt-cardgrid aqt-teaching-grid">
 <a class="aqt-card" href="scientific-tracking-lab.html"><div class="aqt-kicker">01 · Evaluate</div><h3>Detector and tracker lab</h3><p>Move detection noise, missingness, false positives and ID switches; inspect computed synthetic precision, recall, F1 and identity changes.</p></a>
@@ -123,7 +129,7 @@ These are **synthetic teaching labs**, not real-video benchmark results or a ful
 <div class="aqt-steps">
 <div class="aqt-step"><strong>Start</strong><a href="articles/quickstart-five-minutes.html">Five-minute reproducible analysis</a></div>
 <div class="aqt-step"><strong>Explore</strong><a href="articles/workflows-atlas.html">Complete workflow atlas</a></div>
-<div class="aqt-step"><strong>Reference</strong><a href="articles/function-atlas.html">205-function development guided index</a></div>
+<div class="aqt-step"><strong>Reference</strong><a href="articles/function-atlas.html">205-function guided index</a></div>
 <div class="aqt-step"><strong>Research</strong><a href="articles/research-evidence-dashboard.html">Evidence and validation status</a></div>
 </div>
 
@@ -161,6 +167,8 @@ The new [complete plotting-function visual atlas](articles/all-plot-functions.ht
 The [five-figure reproducible workbook](articles/five-figure-workbook.html) exercises actual native plotting functions with openly labeled **synthetic** data for feeding phases, physical XYZ error illustrations, replicated-tank occupancy, event-aligned speed, and heading roses. All five plots include source code and retain their scientific interpretation limits.
 
 ## Project and release information
+
+- [Qualified v0.3.0 source and evidence](articles/v030-qualification.html)
 
 - [GitHub source](https://github.com/stefanosbalaskas/AquaTrajectories)
 - [Official v0.2.1 GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
