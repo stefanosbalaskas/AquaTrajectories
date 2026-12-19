@@ -26,8 +26,16 @@ navbar:
       text: "Research lab"
       href: "articles/research-laboratory.html"
     evidence:
-      text: "Reproducibility"
-      href: "articles/reproducible-research-release.html"
+      text: "Evidence & v0.3.0"
+      menu:
+        - text: "v0.3.0 qualification"
+          href: "articles/v030-qualification.html"
+        - text: "Research evidence dashboard"
+          href: "articles/research-evidence-dashboard.html"
+        - text: "Cloud validation and habitat"
+          href: "articles/cloud-validation.html"
+        - text: "Historical v0.2.1 reproducibility"
+          href: "articles/reproducible-research-release.html"
     plan:
       text: "Plan an experiment"
       href: "articles/plan-your-experiment.html"
@@ -265,7 +273,7 @@ reference:
       - aqt_placebo_boundaries
       - aqt_source_3axis_preview
       - aqt_spatial_support
-  - title: "Underwater habitat interoperability (development)"
+  - title: "Underwater habitat interoperability (0.3.0)"
     desc: "Framed point scenes, camera poses, registration, proximity and visual overlays."
   - contents:
       - aqt_habitat_dataset_catalog
@@ -300,6 +308,7 @@ articles:
       - articles/reproducible-research-release
       - articles/research-evidence-dashboard
       - articles/cloud-validation
+      - articles/v030-qualification
   - title: "From pixels to trajectories"
     contents:
       - articles/video-tracking
