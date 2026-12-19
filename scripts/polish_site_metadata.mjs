@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const path="site/index.html";
 assert.ok(fs.existsSync(path),"Run pkgdown build before metadata cleanup");
 let s=fs.readFileSync(path,"utf8");
-const desc="AquaTrajectories v0.3.0 qualified source: 205 R functions, 100% measured R expression coverage, three-platform checks and habitat geometry. Published release: v0.2.1.";
+const desc="AquaTrajectories v0.3.0 qualified release: 205 R functions, 100% measured R expression coverage, three-platform checks and habitat geometry. Published 19 December 2026.";
 const meta=/<meta name="description" content="[^"]*"\s*\/?\s*>/i;
 const og=/<meta property="og:description" content="[^"]*"\s*\/?\s*>/i;
 assert.ok(meta.test(s)&&og.test(s),"Expected homepage metadata");
