@@ -26,6 +26,7 @@ const pages = [
   "articles/identity-occlusion-tutorial.html",
   "articles/research-evidence-dashboard.html",
   "articles/cloud-validation.html",
+  "articles/v030-qualification.html",
   "articles/function-atlas.html",
   "articles/reproducible-research-release.html",
   "articles/all-plot-functions.html",
@@ -73,6 +74,12 @@ for(const f of [...pages,...extras]) {
   assert.ok(fs.statSync(path.join(site,f)).size > 0,"Empty site resource: "+f);
 }
 const home=read("index.html");
+const qualification=read("articles/v030-qualification.html").replace(/\s+/g," ");
+assert.match(home,/Explore aquatic movement with AquaTrajectories 0\.3\.0/);
+assert.match(home,/aqt-v030-metrics/);
+assert.match(home,/19\/19/);
+assert.match(home,/articles\/v030-qualification\.html/);
+for(const claim of [/8,768 instrumented records/,/205 documented exports/,/fff8b9e13a3d7fb595f8f7554951514bdb610fc5/,/Keypoint Draft/,/0\/6 accepted/,/CUDA numerical qualification was not executed/,/latest published GitHub release is still v0\.2\.1/]) assert.match(qualification,claim,"Missing exact qualification boundary: "+claim);
 assert.match(home,/current qualified release v0\.2\.1/i);
 assert.doesNotMatch(home,/official v0\.1\.2 release/i, "Homepage must not promote historical v0.1.2 as current");
 // Scientific-safeguard homepage content must be qualified on the exact site artifact.
@@ -216,7 +223,7 @@ for(const id of ["one-camera","two-cameras","existing-recordings","before-record
 }
 assert.match(home,/plan-your-experiment/);
 assert.match(home,/synthetic-explorer/);
-assert.ok(home.includes('<meta name="description" content="AquaTrajectories v0.2.1:'),"Homepage concise description missing");
+assert.ok(home.includes('<meta name="description" content="AquaTrajectories v0.3.0 qualified source:'),"Homepage concise description missing");
 assert.equal((home.match(/name="viewport"/g)||[]).length,1);
 assert.equal([...gallery.matchAll(/id="code-plot-[a-z0-9-]+"/g)].length,22);
 assert.equal([...gallery.matchAll(/data-code-link="true"/g)].length,22);
