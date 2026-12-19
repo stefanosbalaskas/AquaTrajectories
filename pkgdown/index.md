@@ -22,7 +22,7 @@
 
 ## Evidence at a glance
 
-<div class="aqt-statusbar" role="group" aria-label="Bounded v0.3.0 evidence"><div><strong>Software qualification</strong><span>8,768 instrumented records; zero uncovered expressions. <a href="articles/v030-qualification.html">Exact source and CI</a>.</span></div><div><strong>Numerical oracle</strong><span>6,000 CPU coordinate comparisons; maximum discrepancy 2.18e-14 m in a synthetic rectified DLT fixture.</span></div><div><strong>Physical validation</strong><span>0/6 accepted stereo frames in one specimen. No length estimate; CUDA not executed.</span></div></div>
+<div class="aqt-statusbar" role="group" aria-label="Bounded v0.3.0 evidence"><div><strong>Software qualification</strong><span>100% measured R expression coverage; 8,768 instrumented records; zero uncovered expressions. <a href="articles/v030-qualification.html">Exact source and CI</a>.</span></div><div><strong>Numerical oracle</strong><span>6,000 CPU coordinate comparisons; maximum discrepancy 2.18e-14 m in a synthetic rectified DLT fixture.</span></div><div><strong>Physical validation</strong><span>0/6 accepted stereo frames in one specimen. No length estimate; CUDA not executed.</span></div></div>
 
 <div class="aqt-figure"><img src="cloud-validation-eligibility.svg" alt="Bilateral segmentation eligibility in six stereo pairs increased from 2/6 in baseline to 5/6 in configuration D; final physical acceptance was 0/6." loading="lazy"></div>
 <p class="aqt-figure-caption">Actual same-specimen segmentation eligibility; not labelled detection precision or physical measurement accuracy.</p>
