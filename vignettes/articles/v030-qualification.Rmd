@@ -5,7 +5,7 @@ description: "Exact-source engineering qualification, installation, scientific b
 
 # Official v0.3.0 release
 
-**Version 0.3.0 was officially published on GitHub on 19 December 2026.** The [latest published GitHub release is v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0), tagged at the exact qualified commit. A version-specific archival DOI and CRAN publication are not claimed. The preserved v0.2.2 CRAN candidate is separate. This page provides the exact qualified source, not a moving branch or a new biological-validation claim.
+**Version 0.3.0 was officially published on GitHub on 19 December 2026.** The [latest published GitHub release is v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0), tagged at the exact qualified commit. The GitHub–Zenodo integration assigned the version-specific DOI [10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639). CRAN publication is not claimed. The preserved v0.2.2 CRAN candidate is separate. This page provides the exact qualified source, not a moving branch or a new biological-validation claim.
 
 <div class="aqt-statusbar" role="group" aria-label="Version 0.3.0 engineering evidence">
 <div><strong>R API</strong><span>205 documented exports · 17 habitat additions</span></div>
@@ -61,6 +61,6 @@ The [cloud validation article](cloud-validation.html) retains the original real-
 
 ## Publication and citation
 
-The official published GitHub release is [v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0). The original CI artifacts remain linked above. The historical [Zenodo DOI 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) belongs to v0.1.1. Cite the exact source you used; no v0.3.0 DOI is claimed. [Current citation metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/CITATION.cff).
+The official published GitHub release is [v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0). The original CI artifacts remain linked above. The historical [Zenodo DOI 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) belongs to v0.1.1. Cite v0.3.0 using [10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639). The GitHub release includes the qualified R source archive, engineering qualification evidence and SHA-256 manifest. The Zenodo integration archives the tagged source; do not assume that GitHub attachments are also in the Zenodo record. [Current citation metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/CITATION.cff).
 
 [Complete function atlas](function-atlas.html) · [Research evidence dashboard](research-evidence-dashboard.html) · [Scientific safeguards](capabilities-and-validation.html)
