@@ -66,4 +66,4 @@ The original [scientific validation registry](https://github.com/stefanosbalaska
 
 **Publication practice:** cite the exact software tag used in an analysis; preserve source input hashes, full-denominator exclusion records, camera/track scopes and measurement units; distinguish synthetic figures from real observations. A GitHub source release is not a CRAN publication or an independently peer-reviewed paper.
 
-**DOI boundary:** Zenodo [10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) belongs to **historical v0.1.1**, not v0.2.1. No new v0.2.1 DOI or accepted MDPI article is claimed.
+**Version-specific software DOIs:** [v0.3.0: 10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639); [v0.2.1: 10.5281/zenodo.24460617](https://doi.org/10.5281/zenodo.24460617); [v0.1.1: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905). Software archival registration does not imply journal acceptance or biological validation.

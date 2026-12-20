@@ -10,12 +10,12 @@ An open-source **R-first scientific-analysis and visualization package for traje
 
 [![R](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white)](DESCRIPTION)
 [![Official release](https://img.shields.io/badge/release-v0.3.0-169D91)](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24262905.svg)](https://doi.org/10.5281/zenodo.24262905)
+[![Zenodo v0.3.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25429639.svg)](https://doi.org/10.5281/zenodo.25429639)
 [![License](https://img.shields.io/badge/license-MIT-177D82)](LICENSE)
 [![Development API](https://img.shields.io/badge/API-205%20R%20functions-147F97)](NAMESPACE)
 [![Site](https://img.shields.io/badge/docs-pkgdown%20website-1E647F)](https://stefanosbalaskas.github.io/AquaTrajectories/)
 
-**[Evidence safeguards (main)](docs/EVIDENCE_SAFEGUARDS_V1.md)** · **[Historical v0.1.1 Zenodo DOI](https://doi.org/10.5281/zenodo.24262905)** · **[GitHub v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)** · **[Cite this software](CITATION.cff)** · **[Documentation website](https://stefanosbalaskas.github.io/AquaTrajectories/)** · **[R reference](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.html)** · **[Research articles](https://stefanosbalaskas.github.io/AquaTrajectories/articles/index.html)** · **[Interactive synthetic explorer](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.html)** · **[Release](https://github.com/stefanosbalaskas/AquaTrajectories/releases)**
+**[Evidence safeguards (main)](docs/EVIDENCE_SAFEGUARDS_V1.md)** · **[Zenodo v0.3.0 DOI](https://doi.org/10.5281/zenodo.25429639)** · **[GitHub v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)** · **[Cite this software](CITATION.cff)** · **[Documentation website](https://stefanosbalaskas.github.io/AquaTrajectories/)** · **[R reference](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.html)** · **[Research articles](https://stefanosbalaskas.github.io/AquaTrajectories/articles/index.html)** · **[Interactive synthetic explorer](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.html)** · **[Release](https://github.com/stefanosbalaskas/AquaTrajectories/releases)**
 
 </div>
 
@@ -23,11 +23,11 @@ An open-source **R-first scientific-analysis and visualization package for traje
 > **Official [v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0) (205 documented R exports):** Published 19 December 2026 at the exact qualified source commit `fff8b9e13a3d7fb595f8f7554951514bdb610fc5`. Habitat interoperability and exploratory cloud-validation workflows extend the historical v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
 
 > [!NOTE]
-> **Historical research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
+> **Historical research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [v0.2.1 Zenodo DOI: 10.5281/zenodo.24460617](https://doi.org/10.5281/zenodo.24460617) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
 
 ## v0.3.0 engineering qualification and research evidence
 
-The exact 0.3.0 candidate passed 19 active checks and ten workflows and was merged without changing its Git tree. [Version-specific qualification and installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html). See the [complete research closure and evidence register](docs/V030_RESEARCH_CLOSURE.md) and [optional Keypoint Draft interoperability guide](docs/KEYPOINT_DRAFT_INTEROP.md). These research scripts remain outside the R package archive. Independent physical accuracy and CUDA validation are not established. The latest published version is v0.3.0. No new archival DOI is claimed.
+The exact 0.3.0 candidate passed 19 active checks and ten workflows and was merged without changing its Git tree. [Version-specific qualification and installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html). See the [complete research closure and evidence register](docs/V030_RESEARCH_CLOSURE.md) and [optional Keypoint Draft interoperability guide](docs/KEYPOINT_DRAFT_INTEROP.md). These research scripts remain outside the R package archive. Independent physical accuracy and CUDA validation are not established. The latest published version is v0.3.0. The version-specific archival DOI is [10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639).
 
 | Research milestone | Verified outcome |
 |:--|:--|

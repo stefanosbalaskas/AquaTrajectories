@@ -36,6 +36,7 @@ const pages = [
 const extras = [
   "AquaTrajectories-research-starter-v1.zip",
   "AquaTrajectories-v0.1.1.bib",
+  "AquaTrajectories-v0.3.0.bib",
   "starter-README.txt",
   "starter-tracks.csv",
   "starter-events.csv",
@@ -95,6 +96,10 @@ assert.match(home,/releases\/tag\/v0\.3\.0/, "Homepage must point to current pub
 assert.match(home,/M10/, "Homepage must distinguish exact-version real-data replay");
 assert.match(home,/65\/65/, "Homepage must report bounded M10 R/Python checks");
 assert.match(home,/10\.5281\/zenodo\.24262905/i);
+assert.match(home,/10\.5281\/zenodo\.25429639/);
+assert.match(qualification,/10\.5281\/zenodo\.25429639/);
+assert.match(read("AquaTrajectories-v0.3.0.bib"),/doi = \{10\.5281\/zenodo\.25429639\}/);
+assert.match(read("AquaTrajectories-v0.3.0.bib"),/version = \{0\.3\.0\}/);
 assert.match(home,/quickstart-five-minutes/);
 assert.match(home,/articles\/reproducible-research-release\.html/);
 assert.match(home,/experiment-starter-kit/);

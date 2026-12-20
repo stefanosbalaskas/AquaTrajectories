@@ -3,6 +3,7 @@ title: "AquaTrajectories: Aquatic Animal Movement and Multiview Trajectories"
 type: software
 version: 0.3.0
 date-released: 2026-12-19
+doi: "10.5281/zenodo.25429639"
 message: "If you use AquaTrajectories in research or teaching, please cite the software release you used."
 authors:
   - family-names: Balaskas
@@ -21,8 +22,10 @@ abstract: >-
   coordinate units, independent-unit interpretation, spatial support,
   measurement-geometry associations and descriptive falsification checks.
   Version 0.2.1 includes 100-percent real executed-code coverage qualification
-  and expanded boundary regressions. Version 0.2.2 addresses CRAN documentation
-  feedback without changing analytical implementations. Synthetic numerical
+  and expanded boundary regressions. Version 0.3.0 provides 205 documented R
+  exports including 17 habitat and anatomical geometry functions, optional
+  Keypoint Draft interoperability, and exact-source cross-platform qualification.
+  The separate 0.2.2 CRAN candidate is not a published release. Synthetic numerical
   oracles and cross-platform software qualification do not
   certify biological identity, real-video tracking generalization, physical
   underwater XYZ metrology, causal feeding responses, fish welfare outcomes
