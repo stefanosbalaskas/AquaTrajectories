@@ -7,7 +7,7 @@
 <p class="aqt-v030-boundary"><strong>Latest published and engineering-qualified release:</strong> <a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0" style="color:#a6f1ee">v0.3.0</a> · 19 December 2026. Independent physical accuracy and CUDA validation are not established.</p>
 </section>
 
-<div class="aqt-version-strip" aria-label="Version and evidence boundaries"><div><strong>Use the qualified release</strong><p>Install immutable tag v0.3.0, which points to the exact qualified source commit.</p><a href="articles/v030-qualification.html#install">Version-specific installation</a></div><div><strong>Use published release</strong><p>v0.3.0 · 205 documented R exports · 16 reference categories.</p><a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0">Download official v0.3.0</a></div><div><strong>Interpret evidence correctly</strong><p>Software tests are not physical fish-length validation. Historical Zenodo DOI: 10.5281/zenodo.24262905 (v0.1.1).</p><a href="articles/research-evidence-dashboard.html">Read evidence boundaries</a></div></div>
+<div class="aqt-version-strip" aria-label="Version and evidence boundaries"><div><strong>Use the qualified release</strong><p>Install immutable tag v0.3.0, which points to the exact qualified source commit.</p><a href="articles/v030-qualification.html#install">Version-specific installation</a></div><div><strong>Use published release</strong><p>v0.3.0 · 205 documented R exports · 16 reference categories.</p><a href="https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0">Download official v0.3.0</a></div><div><strong>Interpret evidence correctly</strong><p>Software tests are not physical fish-length validation. Cite the published v0.3.0 archive: <a href="https://doi.org/10.5281/zenodo.25429639">10.5281/zenodo.25429639</a>.</p><a href="articles/research-evidence-dashboard.html">Read evidence boundaries</a></div></div>
 
 ## What's new in 0.3.0
 
@@ -173,6 +173,7 @@ The [five-figure reproducible workbook](articles/five-figure-workbook.html) exer
 - [GitHub source](https://github.com/stefanosbalaskas/AquaTrajectories)
 - [Official v0.3.0 GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
 - [Historical v0.2.1 GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
+- [Current v0.3.0 Zenodo DOI: 10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639) · [Download BibTeX](AquaTrajectories-v0.3.0.bib)
 - [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Download BibTeX](AquaTrajectories-v0.1.1.bib)
 - [Current scientific methods and validation protocols](https://github.com/stefanosbalaskas/AquaTrajectories/tree/v0.3.0/docs)
 - [Function documentation](reference/index.html) · [Publication figures](articles/publication-figures.html)
