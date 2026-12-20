@@ -77,19 +77,21 @@ const home=read("index.html");
 const qualification=read("articles/v030-qualification.html").replace(/\s+/g," ");
 assert.match(home,/Explore aquatic movement with AquaTrajectories 0\.3\.0/);
 assert.match(home,/aqt-v030-metrics/);
+assert.match(home,/releases\/tag\/v0\.3\.0/);
+assert.doesNotMatch(home,/Version 0\.3\.0 publication is pending/);
 assert.match(home,/19\/19/);
 assert.match(home,/articles\/v030-qualification\.html/);
-for(const claim of [/8,768 instrumented records/,/205 documented exports/,/fff8b9e13a3d7fb595f8f7554951514bdb610fc5/,/Keypoint Draft/,/0\/6 accepted/,/CUDA numerical qualification was not executed/,/latest published GitHub release is still v0\.2\.1/]) assert.match(qualification,claim,"Missing exact qualification boundary: "+claim);
-assert.match(home,/current qualified release v0\.2\.1/i);
+for(const claim of [/8,768 instrumented records/,/205 documented exports/,/fff8b9e13a3d7fb595f8f7554951514bdb610fc5/,/Keypoint Draft/,/0\/6 accepted/,/CUDA numerical qualification was not executed/,/latest published GitHub release is v0\.3\.0/]) assert.match(qualification,claim,"Missing exact qualification boundary: "+claim);
+assert.match(home,/Latest published and engineering-qualified release:/i);
 assert.doesNotMatch(home,/official v0\.1\.2 release/i, "Homepage must not promote historical v0.1.2 as current");
 // Scientific-safeguard homepage content must be qualified on the exact site artifact.
-for (const claim of [/v0\.2\.1 · 188 documented R exports/,/15 reference categories/,/100% measured R expression coverage/,/Evidence safeguards/,/aqt_compare_specifications\.html/,/aqt_measurement_contract\.html/,/aqt_inference_readiness\.html/,/aqt_evidence_report\.html/]) {
+for (const claim of [/v0\.3\.0 · 205 documented R exports/,/16 reference categories/,/100% measured R expression coverage/,/Evidence safeguards/,/aqt_compare_specifications\.html/,/aqt_measurement_contract\.html/,/aqt_inference_readiness\.html/,/aqt_evidence_report\.html/]) {
   assert.match(home, claim, "Missing scientific-safeguard or release-boundary content: " + claim);
 }
 for (const fn of ["aqt_compare_specifications", "aqt_measurement_contract", "aqt_inference_readiness", "aqt_evidence_report"]) {
   assert.ok(fs.existsSync(path.join(site, "reference", fn + ".html")), "Missing safeguard reference page: " + fn);
 }
-assert.match(home,/releases\/tag\/v0\.2\.1/, "Homepage must point to current published GitHub release");
+assert.match(home,/releases\/tag\/v0\.3\.0/, "Homepage must point to current published GitHub release");
 assert.match(home,/M10/, "Homepage must distinguish exact-version real-data replay");
 assert.match(home,/65\/65/, "Homepage must report bounded M10 R/Python checks");
 assert.match(home,/10\.5281\/zenodo\.24262905/i);
@@ -117,15 +119,16 @@ const releaseGuide=read("articles/reproducible-research-release.html");
 for(const claim of [/100\.0000%/,/17 rows/,/24 workloads/,/10 cm/,/macOS/,/Windows/,/Linux/,/v0\.2\.1/,/65\/65/]) {
   assert.match(releaseGuide, claim, "Missing exact-source release evidence: "+claim);
 }
-for(const page of ["articles/quickstart-five-minutes.html","articles/capabilities-and-validation.html","articles/scientific-status.html","articles/research-evidence-dashboard.html"]) {
-  assert.match(read(page),/v0\.2\.1/, "Expected current v0.2.1 release description: "+page);
+assert.match(read("articles/quickstart-five-minutes.html"),/v0\.3\.0/);
+for(const page of ["articles/capabilities-and-validation.html","articles/scientific-status.html","articles/research-evidence-dashboard.html"]) {
+  assert.match(read(page),/v0\.2\.1/, "Expected historical v0.2.1 evidence description: "+page);
 }
 const dashboard=read("articles/research-evidence-dashboard.html");
 for(const claim of [/v0\.2\.1/,/188/,/100\.0000%/,/65\/65/,/frozen/i,/underwater XYZ/i]) {
   assert.match(dashboard,claim,"Research evidence dashboard missing bounded current-release statement: "+claim);
 }
 const start=read("articles/aquaTrajectories.html");
-assert.match(start,/v0\.2\.1/);
+assert.match(start,/v0\.3\.0/);
 assert.doesNotMatch(start, /ref\s*=\s*(?:(?:<[^>]*>)*[\s"]*)?v0\.1\.0/, "Get-started guide still asks for old release");
 const demo=read("synthetic-explorer.html");
 for(const id of ["occlusion-demo","idswitch-demo","learningStatus","frame","fishfilters","lessonPreset","cameraXY","cameraXZ","speedChart","focusFish","quizYes","quizNo","exportCsv","exportSvg"]) {
@@ -223,7 +226,7 @@ for(const id of ["one-camera","two-cameras","existing-recordings","before-record
 }
 assert.match(home,/plan-your-experiment/);
 assert.match(home,/synthetic-explorer/);
-assert.ok(home.includes('<meta name="description" content="AquaTrajectories v0.3.0 qualified source:'),"Homepage concise description missing");
+assert.ok(home.includes('<meta name="description" content="AquaTrajectories v0.3.0 qualified release:'),"Homepage concise description missing");
 assert.equal((home.match(/name="viewport"/g)||[]).length,1);
 assert.equal([...gallery.matchAll(/id="code-plot-[a-z0-9-]+"/g)].length,22);
 assert.equal([...gallery.matchAll(/data-code-link="true"/g)].length,22);

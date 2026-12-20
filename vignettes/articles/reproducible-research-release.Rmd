@@ -5,6 +5,8 @@ description: "Reproduce AquaTrajectories v0.2.1 release qualification, inspect i
 
 # Reproduce AquaTrajectories v0.2.1
 
+For the current published v0.3.0 release and exact installation instructions, see the [v0.3.0 qualification guide](v030-qualification.html). This article retains the independent v0.2.1 evidence unchanged.
+
 **Official immutable source release:** [AquaTrajectories v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1), published **23 November 2026**. The released analytical core accepts externally supplied 2D/3D trajectories and does **not** require a video detector or identity tracker. The complete source archive and qualification evidence are attached to the release.
 
 <div class="aqt-statusbar" role="group" aria-label="v0.2.1 release qualification">
@@ -25,7 +27,7 @@ The exact v0.2.1 source archive passed strict `R CMD check` without errors, warn
 | 04 — Publication visualization | Gap-aware figures, provenance and SVG/PDF/PNG/TIFF outputs; [PR #105](https://github.com/stefanosbalaskas/AquaTrajectories/pull/105) |
 | 05 — Research reproducibility | Versioned synthetic known-truth example, independent Python oracle and measured performance workloads; [PR #106](https://github.com/stefanosbalaskas/AquaTrajectories/pull/106) |
 
-The v0.2.1 tag also contains nine additional public evidence-safeguard functions and strict coverage/boundary regression tests. Older v0.1.2 results remain historical milestones, not the current release's published version numbers.
+The v0.2.1 tag also contains nine additional public evidence-safeguard functions and strict coverage/boundary regression tests. Older v0.1.2 results remain historical milestones, not the historical v0.2.1 release's version numbers.
 
 ## Reproduce the locked synthetic 17 rows example
 
@@ -64,12 +66,12 @@ Read the [bounded M10 evidence summary](https://github.com/stefanosbalaskas/Aqua
 
 The release ran **24 workloads per OS**, including 2D/3D trajectory path summaries, group geometry, source-row QC and publication figure specifications. Actual benchmark elapsed times and memory allocations depend on the runner environment. A historical v0.1.2 benchmark recorded, for example, 20,000-row 2D group geometry medians of 3.2856 seconds (Linux), 2.2616 seconds (Windows) and 2.0713 seconds (macOS); these are **not controlled platform comparisons** and are **not claimed as newly collected v0.2.1 run times**. Allocated R memory is not maximum process-resident memory.
 
-For source-specific performance measurement, consult the [current v0.2.1 qualification evidence archive](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1). For the earlier numerical source fixture and historical benchmark methodology, see the [v0.1.2 Release05 protocol](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.1.2/docs/RELEASE05_REPRODUCIBLE_RESEARCH.md).
+For source-specific performance measurement, consult the [historical v0.2.1 qualification evidence archive](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1). For the earlier numerical source fixture and historical benchmark methodology, see the [v0.1.2 Release05 protocol](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.1.2/docs/RELEASE05_REPRODUCIBLE_RESEARCH.md).
 
 ## Evidence, versions and citation
 
 - [Official v0.2.1 source archive, checksums and cross-platform qualification](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
-- [Current package citation metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/CITATION.cff)
+- [Historical package citation metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/CITATION.cff)
 - [Research evidence dashboard](research-evidence-dashboard.html), [validation matrix](capabilities-and-validation.html), [scientific status](scientific-status.html)
 - [Website build and Chromium-based browser qualification](https://github.com/stefanosbalaskas/AquaTrajectories/actions/workflows/pkgdown-research-portal.yml)
 

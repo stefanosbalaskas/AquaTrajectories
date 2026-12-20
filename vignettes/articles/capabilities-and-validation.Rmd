@@ -1,13 +1,13 @@
 ---
 title: "Capability and scientific validation matrix"
-description: "What AquaTrajectories v0.2.1 actually implements, what evidence is required, and which fish detection, identity, stereo, uncertainty and ACI claims remain unverified."
+description: "What AquaTrajectories actually implements, what evidence is required, and which fish detection, identity, stereo, uncertainty and ACI claims remain unverified."
 ---
 
 # What the package can and cannot establish
 
-The official [v0.2.1 GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) is **published and source-citable**. The [Zenodo v0.1.1 DOI](https://doi.org/10.5281/zenodo.24262905) identifies an earlier, separate release and must not be attributed to v0.2.1. It is not an independently certified fish observation, welfare, metrology or device-control system. A software function existing and passing tests is **not** evidence that its biological prediction is accurate.
+The historical [v0.2.1 GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) is **published and source-citable**. The [Zenodo v0.1.1 DOI](https://doi.org/10.5281/zenodo.24262905) identifies an earlier, separate release and must not be attributed to v0.2.1. It is not an independently certified fish observation, welfare, metrology or device-control system. A software function existing and passing tests is **not** evidence that its biological prediction is accurate.
 
-The table below summarizes software capabilities and independent-evidence requirements, based on the repository's [scientific validation gate registry](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/inst/evidence/scientific-validation-gates.json) (development evidence dated 2026-11-12). This is a **source-linked research-readiness matrix**, not a live certification service.
+The current [v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0) has 205 functions; see its [exact qualification](v030-qualification.html) for the habitat and anatomical geometry additions. The table below summarizes software capabilities and independent-evidence requirements, based on the repository's [scientific validation gate registry](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/inst/evidence/scientific-validation-gates.json) (development evidence dated 2026-11-12). This is a **source-linked research-readiness matrix**, not a live certification service.
 
 | Capability | Implemented software / demonstration | Must be supplied externally | Independent scientific claim |
 |---|---|---|---|

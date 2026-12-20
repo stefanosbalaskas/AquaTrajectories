@@ -9,25 +9,25 @@
 An open-source **R-first scientific-analysis and visualization package for trajectories that researchers already have**: unit-aware 2D/3D movement, trajectory quality control, schooling geometry, functional and statistical methods, conditional uncertainty, publication figures and reproducibility. Optional Python video/tracker adapters are available but **no detector, tracker or video file is required to use the analytical core**.
 
 [![R](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white)](DESCRIPTION)
-[![Official release](https://img.shields.io/badge/release-v0.2.1-169D91)](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
+[![Official release](https://img.shields.io/badge/release-v0.3.0-169D91)](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24262905.svg)](https://doi.org/10.5281/zenodo.24262905)
 [![License](https://img.shields.io/badge/license-MIT-177D82)](LICENSE)
-[![Development API](https://img.shields.io/badge/development-205%20R%20functions-147F97)](NAMESPACE)
+[![Development API](https://img.shields.io/badge/API-205%20R%20functions-147F97)](NAMESPACE)
 [![Site](https://img.shields.io/badge/docs-pkgdown%20website-1E647F)](https://stefanosbalaskas.github.io/AquaTrajectories/)
 
-**[Evidence safeguards (main)](docs/EVIDENCE_SAFEGUARDS_V1.md)** · **[Historical v0.1.1 Zenodo DOI](https://doi.org/10.5281/zenodo.24262905)** · **[GitHub v0.2.1 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)** · **[Cite this software](CITATION.cff)** · **[Documentation website](https://stefanosbalaskas.github.io/AquaTrajectories/)** · **[R reference](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.html)** · **[Research articles](https://stefanosbalaskas.github.io/AquaTrajectories/articles/index.html)** · **[Interactive synthetic explorer](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.html)** · **[Release](https://github.com/stefanosbalaskas/AquaTrajectories/releases)**
+**[Evidence safeguards (main)](docs/EVIDENCE_SAFEGUARDS_V1.md)** · **[Historical v0.1.1 Zenodo DOI](https://doi.org/10.5281/zenodo.24262905)** · **[GitHub v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)** · **[Cite this software](CITATION.cff)** · **[Documentation website](https://stefanosbalaskas.github.io/AquaTrajectories/)** · **[R reference](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.html)** · **[Research articles](https://stefanosbalaskas.github.io/AquaTrajectories/articles/index.html)** · **[Interactive synthetic explorer](https://stefanosbalaskas.github.io/AquaTrajectories/synthetic-explorer.html)** · **[Release](https://github.com/stefanosbalaskas/AquaTrajectories/releases)**
 
 </div>
 
 > [!NOTE]
-> **Version 0.3.0 qualified source on main (205 documented R exports):** Habitat interoperability and exploratory cloud-validation workflows are distinct from the immutable v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
+> **Official [v0.3.0 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0) (205 documented R exports):** Published 19 December 2026 at the exact qualified source commit `fff8b9e13a3d7fb595f8f7554951514bdb610fc5`. Habitat interoperability and exploratory cloud-validation workflows extend the historical v0.2.1 release. The v0.2.2 CRAN candidate remains on `cran/resubmission-0.2.2`. The FishSizing stereo pilot retained zero of six frames; no physical fish-length accuracy is established. See the [development evidence and limitations](docs/V030_CLOUD_INTEGRATION.md).
 
 > [!NOTE]
-> **Research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
+> **Historical research-software release v0.2.1: source-qualified code and an independently reproducible synthetic trajectory-to-report example (not biological validation).** [Historical v0.1.1 Zenodo DOI: 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) · [Versioned GitHub release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1) · [Citation metadata](CITATION.cff).
 
-## Development research — v0.3.0.9000 baseline
+## v0.3.0 engineering qualification and research evidence
 
-The exact 0.3.0 candidate passed 19 active checks and ten workflows and was merged without changing its Git tree. [Version-specific qualification and installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html). See the [complete research closure and evidence register](docs/V030_RESEARCH_CLOSURE.md) and [optional Keypoint Draft interoperability guide](docs/KEYPOINT_DRAFT_INTEROP.md). These research scripts remain outside the R package archive. Independent physical accuracy and CUDA validation are not established. The latest published version remains v0.2.1 until version 0.3.0 publication is completed.
+The exact 0.3.0 candidate passed 19 active checks and ten workflows and was merged without changing its Git tree. [Version-specific qualification and installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html). See the [complete research closure and evidence register](docs/V030_RESEARCH_CLOSURE.md) and [optional Keypoint Draft interoperability guide](docs/KEYPOINT_DRAFT_INTEROP.md). These research scripts remain outside the R package archive. Independent physical accuracy and CUDA validation are not established. The latest published version is v0.3.0. No new archival DOI is claimed.
 
 | Research milestone | Verified outcome |
 |:--|:--|
@@ -38,7 +38,7 @@ The exact 0.3.0 candidate passed 19 active checks and ten workflows and was merg
 
 **[Development research page](https://stefanosbalaskas.github.io/AquaTrajectories/articles/cloud-validation.html)** · **[Source evidence and limitations](docs/V030_CLOUD_INTEGRATION.md)** · **[Development function atlas](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.html)** · **[Integration checks](https://github.com/stefanosbalaskas/AquaTrajectories/pull/119/checks)**.
 
-The published v0.2.1 release remains distinct from the development source. The v0.2.2 CRAN candidate is preserved on its own branch. These same-specimen segmentation and geometry results do not establish independently validated fish-length accuracy.
+Historical v0.2.1 evidence remains distinct from the v0.3.0 qualification. The v0.2.2 CRAN candidate is preserved on its own branch. These same-specimen segmentation and geometry results do not establish independently validated fish-length accuracy.
 
 > [!IMPORTANT]
 > **Scientific accuracy and welfare claims require independent validation.** Implemented software and synthetic checks do **not** establish independently verified fish identities, real-video accuracy across species, physically calibrated underwater XYZ accuracy, biological welfare or stress states, empirically validated joint uncertainty, or safe hardware actuation. The video runner requires **externally supplied fish-trained weights**; multiview workflows require measured calibration, clock evidence and justified correspondences. Read the [scientific roadmap](docs/SCIENTIFIC_ROADMAP.md) and [release audit](docs/RELEASE_CANDIDATE_0_1_0.md).
@@ -96,13 +96,13 @@ source(system.file("examples", "evidence_guardrails.R",
 
 ### The research documentation portal
 
-The v0.2.1 pkgdown site documents **188 exported R functions** in **15 scientific reference categories**,  reproducible research articles, original scientific illustrations, and a **browser-only five-fish synthetic explorer with a teachable identity/occlusion mode** with XY, XZ, YZ and conceptual 3D views. Synthetic examples demonstrate software behaviour, not real fish-tracking accuracy or tank measurement precision.
+The current pkgdown site documents **205 exported R functions** in **16 scientific reference categories**,  reproducible research articles, original scientific illustrations, and a **browser-only five-fish synthetic explorer with a teachable identity/occlusion mode** with XY, XZ, YZ and conceptual 3D views. Synthetic examples demonstrate software behaviour, not real fish-tracking accuracy or tank measurement precision.
 
 **[All 22 plotting functions — illustrated](https://stefanosbalaskas.github.io/AquaTrajectories/articles/all-plot-functions.html)** · **[All functions](https://stefanosbalaskas.github.io/AquaTrajectories/articles/function-atlas.html)** · **[Workflows](https://stefanosbalaskas.github.io/AquaTrajectories/articles/workflows-atlas.html)** · **[Five-figure workbook](https://stefanosbalaskas.github.io/AquaTrajectories/articles/five-figure-workbook.html)** · **[Dataset structures](docs/REAL_DATASET_STRUCTURE_AUDIT.md)**
 
 ## Scientific Core 2.0 — bring your own trajectory data
 
-Historical v0.1.1 (155 R exports) and v0.1.2 (179 exports) remain immutable. The **current v0.2.1 release contains 188 documented exports**, with QC2, scientific safeguards and reproducible numerical examples. Video recording and fish detection are not prerequisites for analysis.
+Historical v0.1.1 (155 R exports) and v0.1.2 (179 exports) remain immutable. The **current v0.3.0 release contains 205 documented exports**, with QC2, scientific safeguards and reproducible numerical examples. Video recording and fish detection are not prerequisites for analysis.
 
 ```r
 library(aquaTrajectories)
@@ -145,7 +145,7 @@ Actual `covr` execution coverage and 24 measured two-/three-dimensional
 runtime and memory-allocation workloads on Linux, Windows and macOS are
 retained as GitHub Actions evidence. The measurements are **environment-specific
 performance baselines, not promises of elapsed time on all hardware**.
-[Historical Release05 protocol, original source and benchmark limitations](docs/RELEASE05_REPRODUCIBLE_RESEARCH.md) · [Current v0.2.1 reproducibility guide](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.html).
+[Historical Release05 protocol, original source and benchmark limitations](docs/RELEASE05_REPRODUCIBLE_RESEARCH.md) · [Historical v0.2.1 reproducibility guide](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.html).
 
 ## Genuine fish-video research demonstration (Milestone 05)
 
@@ -174,11 +174,11 @@ authentic model inference run rather than claiming a new model forward pass.
 
 ## Quick start
 
-Install the published **v0.2.1 GitHub release** (CRAN availability is not claimed):
+Install the published **v0.3.0 GitHub release** (CRAN availability is not claimed):
 
 ~~~r
 install.packages("remotes")
-remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")
+remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.3.0")
 
 library(aquaTrajectories)
 
@@ -197,7 +197,7 @@ For real footage, independently validate detection weights, original video times
 
 | Scope | Current meaning |
 | :--- | :--- |
-| **Public R API** | 188 documented R exports in the v0.2.1 tag; exact-source `covr` instrumented execution coverage 100%, zero uncovered expressions |
+| **Public R API** | 205 documented R exports in the v0.3.0 tag; exact-source `covr` instrumented execution coverage 100%, zero uncovered expressions |
 | **Visualizations** | Five publication figure families, descriptive 2D/3D plotting, tank storyboards and explicitly synthetic demonstrations |
 | **Video ingestion** | Optional runner and native R import/benchmark contracts; model training and real-video detector accuracy are not supplied or certified |
 | **Multiview reconstruction** | Calibrated-geometry and refraction-aware algorithms; independent underwater XYZ accuracy and reliable biological ID recovery remain unverified |
