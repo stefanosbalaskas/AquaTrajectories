@@ -3,11 +3,11 @@
 ## Development research evidence
 
 **Evidence snapshot: 18 December 2026.** This page documents the
-development series 0.3.0.9000 and subsequent engineering release
-candidate 0.3.0. It is not a new release, CRAN acceptance, or biological
-validation claim. The immutable [v0.2.1
-release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
-remains the recommended released software. The [v0.2.2 CRAN
+development series 0.3.0.9000 and subsequent engineering-qualified
+[v0.3.0
+release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0),
+published 19 December 2026. This is not a CRAN acceptance or biological
+validation claim. The [v0.2.2 CRAN
 candidate](https://github.com/stefanosbalaskas/AquaTrajectories/tree/cran/resubmission-0.2.2)
 is preserved separately.
 
@@ -155,8 +155,8 @@ rows rather than the stated 13-field format. No metric reconstruction
 was attempted.
 
 The bounded research phase is closed. Consult the [final evidence
-register](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/V030_RESEARCH_CLOSURE.md)
+register](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.3.0/docs/V030_RESEARCH_CLOSURE.md)
 and [Keypoint Draft usage
-guide](https://github.com/stefanosbalaskas/AquaTrajectories/blob/release/v0.3.0-candidate/docs/KEYPOINT_DRAFT_INTEROP.md).
+guide](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.3.0/docs/KEYPOINT_DRAFT_INTEROP.md).
 Independent physical validation remains future research, not a software
 certification claim.

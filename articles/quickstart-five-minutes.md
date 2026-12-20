@@ -12,13 +12,13 @@ identification or tank measurements.
 ### Step 1 — Install the published release
 
 Use R 4.1 or later. Until CRAN acceptance is independently confirmed,
-install the **published GitHub tag v0.2.1**; do not assume a CRAN binary
+install the **published GitHub tag v0.3.0**; do not assume a CRAN binary
 is available.
 
 ``` r
 
 install.packages("remotes")
-remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")
+remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.3.0")
 library(aquaTrajectories)
 packageVersion("aquaTrajectories")
 ```

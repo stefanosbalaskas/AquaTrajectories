@@ -5,13 +5,13 @@
 - [Get started with
   AquaTrajectories](https://stefanosbalaskas.github.io/AquaTrajectories/articles/aquaTrajectories.md):
 
-  Install the official v0.2.1 GitHub release, follow a first
+  Install the official v0.3.0 GitHub release, follow a first
   reproducible analysis, and understand research evidence limits.
 
 - [Five-minute quick start: tracks to scientific
   outputs](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstart-five-minutes.md):
 
-  Install released AquaTrajectories v0.2.1; generate explicitly
+  Install released AquaTrajectories v0.3.0; generate explicitly
   synthetic fish tracks; calculate kinematics, align an event, and
   export reproducible CSV outputs.
 
@@ -57,9 +57,9 @@
 - [Capability and scientific validation
   matrix](https://stefanosbalaskas.github.io/AquaTrajectories/articles/capabilities-and-validation.md):
 
-  What AquaTrajectories v0.2.1 actually implements, what evidence is
-  required, and which fish detection, identity, stereo, uncertainty and
-  ACI claims remain unverified.
+  What AquaTrajectories actually implements, what evidence is required,
+  and which fish detection, identity, stereo, uncertainty and ACI claims
+  remain unverified.
 
 - [Reproducible Research v0.2.1 — source-to-report and M10
   evidence](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md):
@@ -201,6 +201,6 @@
 - [Scientific validation status and research
   limitations](https://stefanosbalaskas.github.io/AquaTrajectories/articles/scientific-status.md):
 
-  Current published v0.2.1 software release versus independent fish
-  identity, underwater XYZ, and welfare evidence, with historical v0.1.0
+  Historical v0.2.1 software release versus independent fish identity,
+  underwater XYZ, and welfare evidence, with historical v0.1.0
   qualification preserved.

@@ -9,11 +9,10 @@ current pkgdown-rendered function reference, including the authoritative
 arguments, value description and examples drawn from the package source.
 
 **Coverage:** 205 exported functions in 16 mutually exclusive research
-families in development source 0.3.0.9000. The immutable v0.2.1 release
-has 188 exports in 15 families; the 17 habitat functions are development
-additions. An automated website build audit compares the reference index
-against `NAMESPACE` and verifies that an `.Rd` manual exists for every
-export.
+families in the published v0.3.0 release. Historical v0.2.1 has 188
+exports in 15 families; 17 habitat functions were added in v0.3.0. An
+automated website build audit compares the reference index against
+`NAMESPACE` and verifies that an `.Rd` manual exists for every export.
 
 [Browse the reference
 index](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)
@@ -308,8 +307,9 @@ metric reconstruction.
 
 Framed point scenes, camera poses, similarity registration with holdout
 residuals, sampled-point proximity, bounded rendering and reviewed
-anatomical geometry. These development APIs are not part of the v0.2.1
-release, and do not establish independently verified physical accuracy.
+anatomical geometry. These v0.3.0 APIs are not part of the historical
+v0.2.1 release, and do not establish independently verified physical
+accuracy.
 
 - [`aqt_habitat_archive_audit()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_archive_audit.md)
 - [`aqt_habitat_body_metrics()`](https://stefanosbalaskas.github.io/AquaTrajectories/reference/aqt_habitat_body_metrics.md)

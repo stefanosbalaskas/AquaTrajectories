@@ -22,26 +22,25 @@ analysis](https://stefanosbalaskas.github.io/AquaTrajectories/articles/quickstar
 
 **19/19**active qualification checks passed
 
-**Qualified source on main:** 0.3.0 · **Current qualified release
-v0.2.1:** latest published GitHub tag. Version 0.3.0 publication is
-pending; independent physical accuracy and CUDA validation are not
-established.
+**Latest published and engineering-qualified release:**
+[v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
+· 19 December 2026. Independent physical accuracy and CUDA validation
+are not established.
 
-**Use qualified source**
+**Use the qualified release**
 
-Install the exact qualified v0.3.0 commit, not an unpinned moving
-branch.
+Install immutable tag v0.3.0, which points to the exact qualified source
+commit.
 
 [Version-specific
 installation](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.html#install)
 
 **Use published release**
 
-v0.2.1 · 188 documented R exports · 15 reference categories in that
-release.
+v0.3.0 · 205 documented R exports · 16 reference categories.
 
 [Download official
-v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
+v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
 
 **Interpret evidence correctly**
 
@@ -195,12 +194,11 @@ functions)](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.
 verified
 implementation](https://github.com/stefanosbalaskas/AquaTrajectories/pull/109)
 
-**Availability:** Install the immutable v0.2.1 release
-(`remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")`).
-Historical v0.1.1, v0.1.2 and v0.2.0 releases remain unchanged. The
-safeguards are scientific diagnostics—not certification of biological
-identity, causal feeding effects or physically validated underwater 3D
-kinematics.
+**Availability:** Install the immutable v0.3.0 release
+(`remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.3.0")`).
+Historical releases remain unchanged. The safeguards are scientific
+diagnostics—not certification of biological identity, causal feeding
+effects or physically validated underwater 3D kinematics.
 
 ## Choose your path
 
@@ -258,8 +256,8 @@ Interactive laboratory
 Five invented tracks, two camera projections, occlusions, identity
 switches, event markers and exportable teaching outputs.
 
-**Released**[v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
-· 188 exported R functions
+**Released**[v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
+· 205 exported R functions
 
 **Release evidence**100% executed R coverage · [M10: 65/65 R–Python
 checks](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md)
@@ -275,16 +273,17 @@ retained in the published v0.2.1 GitHub release: stable 2D/3D scientific
 architecture; source-preserving QC2; numerical/metamorphic validation;
 QC-aware publication figures; and cross-platform reproducible research.
 
-**Current release evidence:** 188 exported R functions; **100.0000%
-measured instrumented R code coverage** with zero uncovered expressions;
-strict source-archive checks on Linux, Windows and macOS; 24 measured
-2D/3D workloads per operating system; and a 17-row synthetic trajectory
-example (10 eligible movements, 10 cm). M10 adds a bounded exact-v0.2.1
-Windows replay of historical real analytical inputs (65/65 R–Python
-comparisons). These are distinct software and numerical-evidence claims,
-not biological accuracy percentages or measured peak resident memory.
+**Historical v0.2.1 release evidence:** 188 exported R functions;
+**100.0000% measured instrumented R code coverage** with zero uncovered
+expressions; strict source-archive checks on Linux, Windows and macOS;
+24 measured 2D/3D workloads per operating system; and a 17-row synthetic
+trajectory example (10 eligible movements, 10 cm). M10 adds a bounded
+exact-v0.2.1 Windows replay of historical real analytical inputs (65/65
+R–Python comparisons). These are distinct software and
+numerical-evidence claims, not biological accuracy percentages or
+measured peak resident memory.
 
-**[Current reproducibility
+**[Historical v0.2.1 reproducibility
 guide](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md)**
 · **[v0.2.1 source and qualification
 evidence](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)**
@@ -530,7 +529,7 @@ status](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-ev
 
 # Install the official versioned GitHub release (not yet on CRAN)
 install.packages("remotes")
-remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")
+remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.3.0")
 
 library(aquaTrajectories)
 x <- aqt_simulate_tracks(n_fish = 5, n_frames = 200)
@@ -595,7 +594,10 @@ interpretation limits.
 
 - [GitHub source](https://github.com/stefanosbalaskas/AquaTrajectories)
 
-- [Official v0.2.1 GitHub
+- [Official v0.3.0 GitHub
+  release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
+
+- [Historical v0.2.1 GitHub
   release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 
 - [Historical v0.1.1 Zenodo DOI:
@@ -604,7 +606,7 @@ interpretation limits.
   BibTeX](https://stefanosbalaskas.github.io/AquaTrajectories/AquaTrajectories-v0.1.1.bib)
 
 - [Current scientific methods and validation
-  protocols](https://github.com/stefanosbalaskas/AquaTrajectories/tree/v0.2.1/docs)
+  protocols](https://github.com/stefanosbalaskas/AquaTrajectories/tree/v0.3.0/docs)
 
 - [Function
   documentation](https://stefanosbalaskas.github.io/AquaTrajectories/reference/index.md)

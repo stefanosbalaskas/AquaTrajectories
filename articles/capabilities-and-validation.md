@@ -2,7 +2,7 @@
 
 ## What the package can and cannot establish
 
-The official [v0.2.1 GitHub
+The historical [v0.2.1 GitHub
 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 is **published and source-citable**. The [Zenodo v0.1.1
 DOI](https://doi.org/10.5281/zenodo.24262905) identifies an earlier,
@@ -11,9 +11,13 @@ independently certified fish observation, welfare, metrology or
 device-control system. A software function existing and passing tests is
 **not** evidence that its biological prediction is accurate.
 
-The table below summarizes software capabilities and
-independent-evidence requirements, based on the repository’s [scientific
-validation gate
+The current [v0.3.0
+release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
+has 205 functions; see its [exact
+qualification](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md)
+for the habitat and anatomical geometry additions. The table below
+summarizes software capabilities and independent-evidence requirements,
+based on the repository’s [scientific validation gate
 registry](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/inst/evidence/scientific-validation-gates.json)
 (development evidence dated 2026-11-12). This is a **source-linked
 research-readiness matrix**, not a live certification service.

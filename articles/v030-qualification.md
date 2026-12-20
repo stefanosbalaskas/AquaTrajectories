@@ -1,12 +1,14 @@
 # Version 0.3.0 — qualified source and reproducibility
 
-## Qualified source, not a published tag
+## Official v0.3.0 release
 
-**Version 0.3.0 is qualified and integrated on main.** The latest
-published GitHub release is still v0.2.1; the v0.3.0 tag, archive
-deposit and CRAN publication have not been made. The preserved v0.2.2
-CRAN candidate is separate. This page provides the exact qualified
-source, not a moving branch or a new biological-validation claim.
+**Version 0.3.0 was officially published on GitHub on 19 December
+2026.** The [latest published GitHub release is
+v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0),
+tagged at the exact qualified commit. A version-specific archival DOI
+and CRAN publication are not claimed. The preserved v0.2.2 CRAN
+candidate is separate. This page provides the exact qualified source,
+not a moving branch or a new biological-validation claim.
 
 **R API**205 documented exports · 17 habitat additions
 
@@ -22,13 +24,14 @@ errors, warnings and notes
 install.packages("remotes")
 remotes::install_github(
   "stefanosbalaskas/AquaTrajectories",
-  ref = "fff8b9e13a3d7fb595f8f7554951514bdb610fc5"
+  ref = "v0.3.0"
 )
 library(aquaTrajectories)
 packageVersion("aquaTrajectories")
 ```
 
-The expected version is 0.3.0. The source commit above passed the ten
+The expected version is 0.3.0. The tag points to exact source commit
+`fff8b9e13a3d7fb595f8f7554951514bdb610fc5`, which passed the ten
 candidate workflows and 19 active checks in [PR
 \#121](https://github.com/stefanosbalaskas/AquaTrajectories/pull/121/checks).
 Two production-only jobs were intentionally skipped on the PR. Its Git
@@ -37,7 +40,7 @@ tree is identical to the merged [main source
 Subsequent website-only changes do not constitute a new measured
 coverage run.
 
-If you need a published tag, install
+To reproduce the earlier research release, install historical
 [v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 instead. New habitat interfaces are not part of that tag.
 
@@ -117,9 +120,10 @@ undocumented 17-field rows, not verified anatomical coordinates.
 
 ### Publication and citation
 
-The official published GitHub release remains v0.2.1. The historical
-[Zenodo DOI
-10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905)
+The official published GitHub release is
+[v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0).
+The original CI artifacts remain linked above. The historical [Zenodo
+DOI 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905)
 belongs to v0.1.1. Cite the exact source you used; no v0.3.0 DOI is
 claimed. [Current citation
 metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/main/CITATION.cff).

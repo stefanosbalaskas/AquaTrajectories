@@ -6,13 +6,15 @@
 > qualification
 > page](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md)
 > records all 19 active checks passed, 205 documented exports, 100%
-> measured R expression coverage and the exact installation commit. This
-> is engineering qualification on main, not a published tag or a new
-> biological-validation claim. The following v0.2.1 release evidence
-> remains historically scoped.
+> measured R expression coverage and the exact installation commit. The
+> exact qualified source is now [official release
+> v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0),
+> published 19 December 2026; no new biological-validation claim is
+> made. The following v0.2.1 release evidence remains historically
+> scoped.
 
-**Evidence snapshot: 23 November 2026.** The current published software
-is [AquaTrajectories
+**Evidence snapshot: 23 November 2026.** The historical release examined
+below is [AquaTrajectories
 v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1).
 The source archive, qualification ZIP and SHA-256 checksums are
 versioned release assets. This page distinguishes cross-platform
@@ -51,8 +53,8 @@ proof that every statistical assumption holds.** The earlier [v0.1.2
 reproducibility
 protocol](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.1.2/docs/RELEASE05_REPRODUCIBLE_RESEARCH.md)
 describes the historical introduction of the 17-row example and earlier
-performance baselines; the current-release qualification is that of
-v0.2.1.
+performance baselines; the historical qualification described here is
+that of v0.2.1.
 
 ### 2. M10: exact-version historical M07–M08 R analytical replay
 
@@ -112,7 +114,8 @@ biological/physical claim to certification.
 
 ### 4. Reproduce and cite the appropriate evidence
 
-- [Current v0.2.1 source release, source SHA-256 checksums and three-OS
+- [Historical v0.2.1 source release, source SHA-256 checksums and
+  three-OS
   evidence](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 - [Current reproducibility
   walkthrough](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md),

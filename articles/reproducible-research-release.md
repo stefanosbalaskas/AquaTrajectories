@@ -2,6 +2,11 @@
 
 ## Reproduce AquaTrajectories v0.2.1
 
+For the current published v0.3.0 release and exact installation
+instructions, see the [v0.3.0 qualification
+guide](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md).
+This article retains the independent v0.2.1 evidence unchanged.
+
 **Official immutable source release:** [AquaTrajectories
 v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1),
 published **23 November 2026**. The released analytical core accepts
@@ -37,8 +42,8 @@ calibrated underwater XYZ error rates.
 
 The v0.2.1 tag also contains nine additional public evidence-safeguard
 functions and strict coverage/boundary regression tests. Older v0.1.2
-results remain historical milestones, not the current release’s
-published version numbers.
+results remain historical milestones, not the historical v0.2.1
+release’s version numbers.
 
 ### Reproduce the locked synthetic 17 rows example
 
@@ -116,8 +121,8 @@ these are **not controlled platform comparisons** and are **not claimed
 as newly collected v0.2.1 run times**. Allocated R memory is not maximum
 process-resident memory.
 
-For source-specific performance measurement, consult the [current v0.2.1
-qualification evidence
+For source-specific performance measurement, consult the [historical
+v0.2.1 qualification evidence
 archive](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1).
 For the earlier numerical source fixture and historical benchmark
 methodology, see the [v0.1.2 Release05
@@ -127,7 +132,7 @@ protocol](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.1.2/docs/
 
 - [Official v0.2.1 source archive, checksums and cross-platform
   qualification](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
-- [Current package citation
+- [Historical package citation
   metadata](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/CITATION.cff)
 - [Research evidence
   dashboard](https://stefanosbalaskas.github.io/AquaTrajectories/articles/research-evidence-dashboard.md),

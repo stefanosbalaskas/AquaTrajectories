@@ -8,12 +8,12 @@ movement and multiview trajectories. The public package is named
 `AquaTrajectories`.
 
 **Current published GitHub software:**
-[v0.2.1](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1),
+[v0.3.0](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0),
 including a [fully reproducible scientific
 example](https://stefanosbalaskas.github.io/AquaTrajectories/articles/reproducible-research-release.md).
 The [Zenodo DOI
 10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) is
-specific to historical **v0.1.1**, not v0.2.1. This source release is
+specific to historical **v0.1.1**, not v0.3.0. This source release is
 engineering-qualified but is not an independently certified
 fish-identification or underwater-metrology system. CRAN availability is
 not asserted.
@@ -23,7 +23,7 @@ not asserted.
 ``` r
 
 install.packages("remotes")
-remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.2.1")
+remotes::install_github("stefanosbalaskas/AquaTrajectories", ref = "v0.3.0")
 library(aquaTrajectories)
 packageVersion("aquaTrajectories")
 ```

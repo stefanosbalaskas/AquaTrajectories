@@ -2,6 +2,12 @@
 
 ## Scientific status of the published v0.2.1 release
 
+The latest published [v0.3.0
+release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.3.0)
+is documented in the [version-specific qualification
+guide](https://stefanosbalaskas.github.io/AquaTrajectories/articles/v030-qualification.md).
+The historical v0.2.1 evidence below remains version-scoped.
+
 **AquaTrajectories v0.2.1 is a published, engineering-qualified
 reproducibility release, not an independently certified fish-welfare or
 underwater physical metrology system.**
@@ -35,7 +41,7 @@ passes.
   comparisons). These are engineering tests, not biological validity
   rates.
 
-**Current software citation:** [v0.2.1 on
+**Historical v0.2.1 software citation:** [v0.2.1 on
 GitHub](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 ·
 [CITATION.cff](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.2.1/CITATION.cff).
@@ -98,7 +104,7 @@ for a function-by-function and claim-by-claim orientation.
 - [source
   protocol](https://github.com/stefanosbalaskas/AquaTrajectories/blob/v0.1.0/docs/RELEASE_CANDIDATE_0_1_0.md)
 
-See the [current v0.2.1
+See the [historical v0.2.1
 release](https://github.com/stefanosbalaskas/AquaTrajectories/releases/tag/v0.2.1)
 and the [historical v0.1.0 source methods
 library](https://github.com/stefanosbalaskas/AquaTrajectories/tree/v0.1.0/docs).
