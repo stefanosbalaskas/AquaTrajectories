@@ -75,6 +75,6 @@ For source-specific performance measurement, consult the [historical v0.2.1 qual
 - [Research evidence dashboard](research-evidence-dashboard.html), [validation matrix](capabilities-and-validation.html), [scientific status](scientific-status.html)
 - [Website build and Chromium-based browser qualification](https://github.com/stefanosbalaskas/AquaTrajectories/actions/workflows/pkgdown-research-portal.yml)
 
-**Release boundary:** the historical Zenodo DOI [10.5281/zenodo.24262905](https://doi.org/10.5281/zenodo.24262905) belongs to **v0.1.1**, not v0.2.1. GitHub publication does not imply CRAN availability or journal acceptance.
+**Release boundary:** the version-specific DOI for **v0.2.1** is [10.5281/zenodo.24460617](https://doi.org/10.5281/zenodo.24460617). The current v0.3.0 DOI is [10.5281/zenodo.25429639](https://doi.org/10.5281/zenodo.25429639); the older v0.1.1 DOI identifies that historical version. GitHub publication does not imply CRAN availability or journal acceptance.
 
 **Scientific boundary:** neither the synthetic examples nor the bounded real-source numerical replay establish independently verified persistent fish identities, general fish detection accuracy, physically surveyed underwater XYZ error, externally calibrated uncertainty coverage, stress/welfare diagnoses, treatment causality or hardware safety.
